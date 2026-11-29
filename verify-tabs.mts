@@ -1,17 +1,18 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { posts, routeFromUrl, views } from './src/core/routing';
+import { existsSync, readFileSync } from 'node:fs';
+import { postSlugs, routeFromUrl, views } from './src/core/routing';
+import { postList } from './src/data/posts';
 
 assert.deepEqual(routeFromUrl('https://example.test/'), { view: 'home', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/?view=portfolio'), { view: 'home', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/#proyectos'), { view: 'projects', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/#contacto'), { view: 'about', post: null });
-assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=api&lang=ja'), { view: 'blog', post: 'api' });
+assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=napi-vm&lang=ja'), { view: 'blog', post: 'napi-vm' });
 assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=invalid'), { view: 'blog', post: null });
-assert.deepEqual(routeFromUrl('https://example.test/?view=home&post=api'), { view: 'home', post: null });
+assert.deepEqual(routeFromUrl('https://example.test/?view=home&post=napi-vm'), { view: 'home', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/#blog'), { view: 'blog', post: null });
 
-// The Vue shell must preserve the four tab panels, the three article routes,
+// The Vue shell must preserve the four tab panels, the article routes,
 // and the ?view= / ?post= URL contract from the legacy page.
 const viewSource = readFileSync(new URL('./src/views/PortfolioView.vue', import.meta.url), 'utf8');
 for (const v of views) {
@@ -19,11 +20,15 @@ for (const v of views) {
   assert(viewSource.includes(`aria-labelledby="tab-${v}"`), `Missing tab label link: ${v}`);
 }
 assert(viewSource.includes("navigate('blog', slug)"), 'Blog previews must route to article views');
-for (const slug of Object.keys(posts)) {
-  assert(
-    readFileSync(new URL('./src/components/BlogSection.vue', import.meta.url), 'utf8').includes(`slug: '${slug}'`),
-    `Missing article route: ${slug}`,
-  );
+assert.equal(postList.length, postSlugs.length, 'Every article slug needs exactly one metadata entry');
+for (const slug of postSlugs) {
+  assert(postList.some((post) => post.slug === slug), `Missing article metadata: ${slug}`);
+  for (const language of ['es', 'en']) {
+    assert(
+      existsSync(new URL(`./src/content/blog/${slug}.${language}.md`, import.meta.url)),
+      `Missing ${language} article: ${slug}`,
+    );
+  }
 }
 const header = readFileSync(new URL('./src/components/SiteHeader.vue', import.meta.url), 'utf8');
 assert(header.includes('role="tablist"'), 'Tabs must keep the tablist pattern');
@@ -49,4 +54,4 @@ assert(cvSource.includes('cvProfile') && cvSource.includes('cvSkills'), 'CV must
 const about = readFileSync(new URL('./src/components/AboutSection.vue', import.meta.url), 'utf8');
 assert(about.includes('to="/cv"'), 'About must link to the printable CV');
 
-console.log('Verified four tab panels, three article routes, keyboard tabs, the ?view=/?post= URL contract, and the /cv printable view.');
+console.log('Verified four tab panels, article routes, keyboard tabs, the ?view=/?post= URL contract, and the /cv printable view.');

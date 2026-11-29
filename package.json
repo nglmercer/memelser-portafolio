@@ -9,7 +9,7 @@
     "deploy": "void deploy --platform cloudflare",
     "typecheck": "vue-tsc --noEmit",
     "github:sync": "npx tsx scripts/sync-github-data.ts",
-    "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-fluid.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs"
+    "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-blog.mts && npx tsx verify-fluid.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",
@@ -24,6 +24,7 @@
     "node": ">=24.21.0"
   },
   "dependencies": {
+    "marked": "^18.3.0",
     "three": "^0.187.0",
     "vue": "^3.5.44",
     "vue-i18n": "^11.4.16",

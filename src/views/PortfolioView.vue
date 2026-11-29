@@ -14,7 +14,7 @@
       :hidden="view !== 'projects'"
     >
       <ProjectExplorer :store="github" />
-      <ProjectsSection />
+      <ProjectsSection :store="github" />
     </div>
     <div id="panel-blog" role="tabpanel" aria-labelledby="tab-blog" tabindex="0" :hidden="view !== 'blog'">
       <BlogSection :post="post" @open="(slug) => navigate('blog', slug)" @back="() => navigate('blog')" />
@@ -43,7 +43,8 @@ import SiteHeader from '../components/SiteHeader.vue';
 import { useGithub } from '../composables/useGithub';
 import { useLanguage } from '../composables/useLanguage';
 import { useTheme } from '../composables/useTheme';
-import { posts, routeFromUrl, views, type PostSlug, type View } from '../core/routing';
+import { hasPost, routeFromUrl, views, type PostSlug, type View } from '../core/routing';
+import { localized, postMeta } from '../data/posts';
 
 const route = useRoute();
 const router = useRouter();
@@ -51,12 +52,6 @@ const { t, locale } = useI18n();
 const { initTheme } = useTheme();
 const { setLanguage, initFromRoute } = useLanguage();
 const github = useGithub();
-
-const excerpts: Record<PostSlug, string> = {
-  api: 'blogApiExcerpt',
-  live: 'blogLiveExcerpt',
-  desktop: 'blogDesktopExcerpt',
-};
 
 const view = computed<View>(() => {
   const v = route.query.view;
@@ -66,7 +61,7 @@ const view = computed<View>(() => {
 
 const post = computed<PostSlug | null>(() => {
   const p = route.query.post;
-  return view.value === 'blog' && typeof p === 'string' && p in posts ? (p as PostSlug) : null;
+  return view.value === 'blog' && typeof p === 'string' && hasPost(p) ? p : null;
 });
 
 function navigate(next: View, nextPost: PostSlug | null = null): void {
@@ -78,17 +73,16 @@ function navigate(next: View, nextPost: PostSlug | null = null): void {
 }
 
 function updateMetadata(): void {
-  document.title = post.value
-    ? `${t(posts[post.value])} | memelser`
+  const article = post.value ? postMeta(post.value) : null;
+  document.title = article
+    ? `${localized(article.title, String(locale.value))} | memelser`
     : view.value === 'home'
       ? String(t('metaTitle'))
       : `${t(view.value)} | memelser`;
-  const description = post.value
-    ? excerpts[post.value]
-    : view.value === 'blog'
-      ? 'metaBlogDescription'
-      : 'metaDescription';
-  document.querySelector('meta[name="description"]')?.setAttribute('content', String(t(description)));
+  const description = article
+    ? localized(article.excerpt, String(locale.value))
+    : String(t(view.value === 'blog' ? 'metaBlogDescription' : 'metaDescription'));
+  document.querySelector('meta[name="description"]')?.setAttribute('content', description);
 }
 
 watch([view, post, locale], updateMetadata);
