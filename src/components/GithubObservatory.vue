@@ -11,7 +11,7 @@
     </button>
   </div>
   <div v-if="store.data.value" id="github-visuals">
-    <section class="github-observatory" aria-labelledby="github-activity-heading">
+    <section v-reveal class="github-observatory" aria-labelledby="github-activity-heading">
       <div class="visual-heading">
         <h2 id="github-activity-heading">{{ $t('githubActivity') }}</h2>
         <a href="https://github.com/nglmercer" target="_blank" rel="noopener noreferrer">{{ $t('viewGithub') }}</a>
@@ -112,6 +112,7 @@
                 type="button"
                 class="heat-day"
                 :data-level="day.level"
+                :style="{ '--c': Math.floor(i / 7) }"
                 :title="`${formatDate(day.date)} / ${formatNumber(day.count)} ${$t('contributionsCount')}`"
                 :aria-label="`${formatDate(day.date)} / ${formatNumber(day.count)} ${$t('contributionsCount')}`"
                 :tabindex="i === dayIndex ? 0 : -1"
@@ -127,7 +128,7 @@
             <span>{{ $t('highActivity') }}</span>
           </div>
           <div id="monthly-bars" role="img" :aria-label="monthlyLabel">
-            <div v-for="bar in monthlyBars" :key="bar.month" class="month-col">
+            <div v-for="(bar, bi) in monthlyBars" :key="bar.month" class="month-col" :style="{ '--i': bi }">
               <span class="month-bar" :style="{ height: bar.height + 'px' }" :title="`${bar.month} / ${formatNumber(bar.count)}`"></span>
               <span class="month-label">{{ bar.label }}</span>
             </div>
@@ -197,6 +198,7 @@
 </template>
 
 <script setup lang="ts">
+import { vReveal } from '../directives/reveal';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { GithubStore } from '../composables/useGithub';

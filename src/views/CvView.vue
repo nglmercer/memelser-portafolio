@@ -40,7 +40,7 @@
         </p>
       </section>
       <section class="cv-section">
-        <h2>{{ $t('selected') }}</h2>
+        <h2>{{ $t('featuredHeading') }}</h2>
         <ul class="cv-projects">
           <li v-for="project in projects" :key="project.repo">
             <strong>{{ project.repo }}</strong>
@@ -54,7 +54,7 @@
         <ul class="cv-projects">
           <li v-for="item in contributions" :key="item.repo">
             <strong>{{ item.repo }}</strong>
-            <span> — {{ $t(item.text) }} ({{ item.date }})</span>
+            <span> — {{ $t(item.text) }} ({{ latest(item) }})</span>
           </li>
         </ul>
       </section>
@@ -71,7 +71,7 @@ import '../cv.css';
 
 const { t } = useI18n();
 const github = useGithub();
-const projects = showcaseProjects;
+const projects = showcaseProjects.filter((project) => project.featured);
 const contributions = showcaseContributions;
 
 const topLanguages = computed(() =>
@@ -81,6 +81,10 @@ const topLanguages = computed(() =>
 function tagLabel(tag: string): string {
   if (tag === 'streamingTag') return String(t('streamingTag'));
   return tag;
+}
+
+function latest(item: (typeof showcaseContributions)[number]): string {
+  return item.items.map((entry) => entry.date).sort().at(-1) ?? '';
 }
 
 function print(): void {

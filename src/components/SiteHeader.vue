@@ -4,7 +4,8 @@
       <span class="brand-icon">m.</span> memelser<span class="brand-slash">/</span>
     </a>
     <nav aria-label="Navegación principal">
-      <div class="content-tabs" role="tablist" aria-label="Secciones" @keydown="onKeydown">
+      <div ref="tabsRef" class="content-tabs" :class="{ 'has-pill': pillReady }" role="tablist" aria-label="Secciones" @keydown="onKeydown">
+        <span class="tab-pill" aria-hidden="true"></span>
         <button
           v-for="item in tabs"
           :id="`tab-${item.view}`"
@@ -23,6 +24,15 @@
       </div>
     </nav>
     <div class="preference-controls">
+      <button
+        type="button"
+        class="palette-trigger"
+        :aria-label="String($t('paletteOpen'))"
+        :title="String($t('paletteOpen')) + ' (Ctrl+K)'"
+        @click="openPalette"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+      </button>
       <details
         v-for="menu in ['theme', 'language']"
         :id="menu === 'theme' ? 'theme-menu' : 'language-menu'"
@@ -93,7 +103,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { supportedLanguages, LANGUAGE_NAMES } from '../composables/useLanguage';
 import { useTheme } from '../composables/useTheme';
@@ -110,6 +120,34 @@ const { activeTheme, setTheme } = useTheme();
 
 const current = computed(() => String(locale.value));
 const localeCode = computed(() => current.value.toUpperCase());
+
+const tabsRef = ref<HTMLElement | null>(null);
+const pillReady = ref(false);
+
+function placePill(): void {
+  const tabs = tabsRef.value;
+  const selected = tabs?.querySelector<HTMLElement>('[aria-selected="true"]');
+  if (!tabs || !selected || !selected.offsetWidth) return;
+  tabs.style.setProperty('--x', `${selected.offsetLeft}px`);
+  tabs.style.setProperty('--w', `${selected.offsetWidth}px`);
+  pillReady.value = true;
+}
+
+let resizeObserver: ResizeObserver | null = null;
+onMounted(() => {
+  void nextTick(placePill);
+  if (typeof ResizeObserver !== 'undefined' && tabsRef.value) {
+    resizeObserver = new ResizeObserver(placePill);
+    resizeObserver.observe(tabsRef.value);
+  }
+  void document.fonts?.ready.then(placePill);
+});
+onBeforeUnmount(() => resizeObserver?.disconnect());
+watch([() => props.view, current], () => void nextTick(placePill));
+
+function openPalette(): void {
+  window.dispatchEvent(new CustomEvent('portfolio:open-palette'));
+}
 
 function setLanguage(code: string): void {
   emit('language', code);

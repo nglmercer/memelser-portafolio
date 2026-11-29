@@ -1,9 +1,8 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from 'vue-router';
-import CvView from '../views/CvView.vue';
 import PortfolioView from '../views/PortfolioView.vue';
 
 const routes: RouteRecordRaw[] = [
-  { path: '/cv', name: 'cv', component: CvView },
+  { path: '/cv', name: 'cv', component: () => import('../views/CvView.vue') },
   { path: '/:pathMatch(.*)*', name: 'portfolio', component: PortfolioView },
 ];
 

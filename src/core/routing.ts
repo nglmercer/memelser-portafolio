@@ -1,20 +1,23 @@
 export const views = ['home', 'projects', 'blog', 'about'] as const;
 export type View = (typeof views)[number];
 
-export const posts = {
-  api: 'blogApiTitle',
-  live: 'blogLiveTitle',
-  desktop: 'blogDesktopTitle',
-} as const;
-export type PostSlug = keyof typeof posts;
+export const postSlugs = [
+  'napi-vm',
+  'napi-bindings',
+  'obs-rs',
+  'ferrite',
+  'webdeck-pairing',
+  'tiktools-core',
+] as const;
+export type PostSlug = (typeof postSlugs)[number];
 
 export interface Route {
   view: View;
   post: PostSlug | null;
 }
 
-function hasPost(value: string | null): value is PostSlug {
-  return value !== null && Object.hasOwn(posts, value);
+export function hasPost(value: string | null): value is PostSlug {
+  return value !== null && (postSlugs as readonly string[]).includes(value);
 }
 
 export function routeFromUrl(value: string): Route {
