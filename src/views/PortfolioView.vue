@@ -3,7 +3,7 @@
   <SiteHeader :view="view" @navigate="navigate" @language="setLanguage" />
   <main>
     <div id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0" :hidden="view !== 'home'">
-      <HeroSection @projects="navigate('projects')" />
+      <HeroSection :store="github" @projects="navigate('projects')" />
       <GithubObservatory :store="github" />
     </div>
     <div

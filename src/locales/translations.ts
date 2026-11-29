@@ -6,6 +6,7 @@ import {expandedTranslations} from './expanded-translations';
 import {blogTranslations} from './blog-translations';
 import {blogUiTranslations} from './blog-ui-translations';
 import {portfolioTranslations} from './portfolio-translations';
+import {heroTranslations} from './hero-translations';
 // Keep each locale complete. Repository names and technology names are proper nouns.
 const sources = {
 es: `
@@ -702,5 +703,5 @@ export const translations: Record<string, Record<string, string>> = Object.fromE
     return [line.slice(0, separator), line.slice(separator + 1)];
   });
   if (new Set(entries.map(([key]) => key)).size !== entries.length) throw new Error(`Duplicate translation key: ${locale}`);
-  return [locale, {...Object.fromEntries(entries), ...Object.fromEntries(preferenceKeys.map((key, index) => [key, preferences[locale][index]])), ...blogTranslations[locale], ...Object.fromEntries(['portfolio','sections','metaBlogDescription'].map((key,index) => [key,tabCopy[locale][index]])), ...blogUiTranslations[locale], ...expandedTranslations[locale], ...fluidTranslations[locale], ...visualTranslations[locale], ...filterTranslations[locale], ...cvTranslations[locale], ...portfolioTranslations[locale]}];
+  return [locale, {...Object.fromEntries(entries), ...Object.fromEntries(preferenceKeys.map((key, index) => [key, preferences[locale][index]])), ...blogTranslations[locale], ...Object.fromEntries(['portfolio','sections','metaBlogDescription'].map((key,index) => [key,tabCopy[locale][index]])), ...blogUiTranslations[locale], ...expandedTranslations[locale], ...fluidTranslations[locale], ...visualTranslations[locale], ...filterTranslations[locale], ...cvTranslations[locale], ...portfolioTranslations[locale], ...heroTranslations[locale]}];
 }));

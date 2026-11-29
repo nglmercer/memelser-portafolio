@@ -3,7 +3,7 @@
 Personal portfolio of **memelser / nglmercer** — web, desktop and multiplatform
 developer from Perú. Same design as the original page: four tabbed sections
 (home, projects, blog, about), ten locales, five themes, an interactive
-Navier–Stokes vortex, a GitHub activity observatory, a project explorer and a
+3D contribution city, a GitHub activity observatory, a project explorer and a
 reading-list blog.
 
 Deployed as a Cloudflare Worker via the [Void SDK](https://void.cloud/guide/quickstart).
@@ -19,10 +19,10 @@ Deployed as a Cloudflare Worker via the [Void SDK](https://void.cloud/guide/quic
 
 - `index.html` — mounts `#app`, loads `src/main.ts`
 - `src/` — `App.vue`, `views/PortfolioView.vue`, `components/` (8 sections),
-  `composables/` (theme, language, GitHub store, fluid scene, portrait tilt),
+  `composables/` (theme, language, GitHub store, 3D contribution city, portrait tilt),
   `core/` (routing, i18n helpers, theme, activity ranges),
   `locales/` (per-module dictionaries merged in `translations.ts`),
-  `three/` (`Fluid` solver, Burgers-vortex model), `router/`, `i18n/`, `types.ts`
+  `router/`, `i18n/`, `types.ts`
 - `routes/api/github.ts` — serves the KV snapshot, falls back to the bundle
 - `crons/daily-github.ts` — 06:00 UTC refresh into KV (7-day TTL)
 - `scripts/` — `sync-github-data.ts` CLI + `lib/github.ts` aggregation
@@ -75,6 +75,6 @@ SITE_URL=https://your-domain npm run deploy
 ## Verification
 
 ```sh
-npm test        # 6 suites: i18n, tabs and routes, blog, fluid, sync mapping, data consistency
+npm test        # 5 suites: i18n, tabs and routes, blog, sync mapping, data consistency
 npm run check   # typecheck + tests + build (use it instead of CI)
 ```

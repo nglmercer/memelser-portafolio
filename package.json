@@ -9,7 +9,7 @@
     "deploy": "npm run build && void deploy --platform cloudflare --skip-build",
     "typecheck": "vue-tsc --noEmit",
     "github:sync": "npx tsx scripts/sync-github-data.ts",
-    "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-blog.mts && npx tsx verify-fluid.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs",
+    "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-blog.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs",
     "check": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
