@@ -13,14 +13,29 @@ function applyToDom(theme: Theme): void {
 
 export function useTheme() {
   function setTheme(value: unknown, announce = true): void {
-    activeTheme.value = normalizeTheme(value);
-    applyToDom(activeTheme.value);
-    persistTheme(activeTheme.value);
-    if (announce) {
-      const key = 'theme' + activeTheme.value[0].toUpperCase() + activeTheme.value.slice(1);
-      void key;
+    const next = normalizeTheme(value);
+    const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+    const animate =
+      announce &&
+      typeof doc.startViewTransition === 'function' &&
+      !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const commit = (): void => {
+      activeTheme.value = next;
+      applyToDom(next);
+      window.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: next } }));
+    };
+    if (animate) {
+      const root = document.documentElement;
+      const origin = document.querySelector('#theme-menu')?.getBoundingClientRect();
+      root.style.setProperty('--tx', `${origin ? origin.left + origin.width / 2 : window.innerWidth - 80}px`);
+      root.style.setProperty('--ty', `${origin ? origin.top + origin.height / 2 : 40}px`);
+      root.classList.add('theme-transition');
+      const transition = doc.startViewTransition!(commit) as { finished?: Promise<unknown> };
+      void transition.finished?.finally(() => root.classList.remove('theme-transition'));
+    } else {
+      commit();
     }
-    window.dispatchEvent(new CustomEvent('portfolio:themechange', { detail: { theme: activeTheme.value } }));
+    persistTheme(next);
   }
 
   function initTheme(): void {

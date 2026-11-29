@@ -5,6 +5,7 @@ import { router } from './router';
 import './style.css';
 import './showcase.css';
 import './blog.css';
+import './motion.css';
 
 createApp(App).use(router).use(i18n).mount('#app');
 

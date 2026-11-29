@@ -24,14 +24,16 @@
     </div>
   </main>
   <SiteFooter @home="navigate('home')" />
+  <CommandPalette @navigate="(next, slug) => navigate(next, slug ?? null)" />
   <div class="sr-only" id="theme-status" role="status" aria-live="polite"></div>
   <div class="sr-only" id="language-status" role="status" aria-live="polite"></div>
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, watch } from 'vue';
+import { computed, nextTick, onMounted, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useRoute, useRouter } from 'vue-router';
+import CommandPalette from '../components/CommandPalette.vue';
 import AboutSection from '../components/AboutSection.vue';
 import BlogSection from '../components/BlogSection.vue';
 import GithubObservatory from '../components/GithubObservatory.vue';
@@ -68,8 +70,17 @@ function navigate(next: View, nextPost: PostSlug | null = null): void {
   const query: Record<string, string> = { ...(route.query as Record<string, string>), view: next };
   if (next === 'blog' && nextPost) query.post = nextPost;
   else delete query.post;
-  router.push({ query }).catch(() => {});
-  window.scrollTo({ top: 0 });
+  const go = async (): Promise<void> => {
+    await router.push({ query }).catch(() => {});
+    await nextTick();
+    window.scrollTo({ top: 0 });
+  };
+  const doc = document as Document & { startViewTransition?: (cb: () => Promise<void>) => unknown };
+  if (doc.startViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    doc.startViewTransition(go);
+  } else {
+    void go();
+  }
 }
 
 function updateMetadata(): void {
