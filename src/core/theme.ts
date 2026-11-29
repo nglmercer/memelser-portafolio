@@ -7,6 +7,13 @@ export function normalizeTheme(value: unknown): Theme {
   return (themes as readonly string[]).includes(value as string) ? (value as Theme) : 'light';
 }
 
+/** First visit: follow the operating system (dark systems get the violet theme). */
+export function resolveTheme(saved: unknown): Theme {
+  if ((themes as readonly string[]).includes(saved as string)) return saved as Theme;
+  const dark = typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: dark)').matches;
+  return dark ? 'violet' : 'light';
+}
+
 export function readSavedTheme(): string | null {
   try {
     return localStorage.getItem(THEME_STORAGE_KEY);

@@ -35,6 +35,16 @@
         <div class="project-wordmark" aria-hidden="true">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" v-html="project.icon"></svg>
         </div>
+        <img
+          v-if="project.image"
+          class="project-shot"
+          :src="project.image"
+          :alt="project.repo"
+          width="640"
+          height="360"
+          loading="lazy"
+          decoding="async"
+        />
         <div class="project-body">
           <h3>
             <a class="project-link" :href="repoUrl(project)" target="_blank" rel="noopener noreferrer">{{

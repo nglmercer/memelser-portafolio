@@ -28,7 +28,7 @@ El proyecto define el término con cuidado: *Rust operativo* significa que el us
 | Vue 3.5.22 | Compilador oficial embebido en rquickjs | No por defecto (experimental) |
 | Svelte 5.39.6 | Compilador oficial embebido en rquickjs | No por defecto (experimental) |
 
-Para Vue y Svelte, el compilador oficial en JavaScript va comprimido dentro del binario y se ejecuta con un motor embebido. Para demostrar que no se usa uno del proyecto, las pruebas de aceptación borran los archivos del compilador instalados antes de compilar. El runtime de JavaScript tiene además un backend opcional basado en [napi-vm](?view=blog&post=napi-vm).
+Para Vue y Svelte, el compilador oficial en JavaScript va comprimido dentro del binario y se ejecuta con un motor embebido. Para demostrar que no se usa uno del proyecto, las pruebas de aceptación borran los archivos del compilador instalados antes de compilar. El runtime de JavaScript tiene además un backend opcional basado en [napi-vm](/blog/napi-vm).
 
 ## Probar de verdad
 

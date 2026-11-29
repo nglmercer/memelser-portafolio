@@ -9,8 +9,7 @@ const routes: RouteRecordRaw[] = [
 export const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior(to) {
-    if (to.query.view || to.query.post) return { top: 0 };
-    return undefined;
+  scrollBehavior(to, from) {
+    return to.path !== from.path ? { top: 0 } : undefined;
   },
 });

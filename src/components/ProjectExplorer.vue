@@ -93,12 +93,12 @@
           </a>
         </div>
         <div class="browser-window">
+          <!-- First-party static page. A sandbox with both allow-scripts and allow-same-origin adds no isolation, so none is declared. -->
           <iframe
             id="project-frame"
             :src="frameSrc"
             :title="frameTitle"
             loading="lazy"
-            sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
             referrerpolicy="no-referrer"
           ></iframe>
         </div>

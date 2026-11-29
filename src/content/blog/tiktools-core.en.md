@@ -25,4 +25,4 @@ That parity test exists so a registered method without its typed wrapper doesn't
 
 ## Extensible without recompiling
 
-JavaScript automations run in a sandbox with [napi-vm](?view=blog&post=napi-vm), and plugins are discovered at runtime (native, process and, optionally, WASM). Persistence uses SQLite, and the repository enforces `cargo clippy -D warnings`, Vitest and Playwright end-to-end tests.
+JavaScript automations run in a sandbox with [napi-vm](/blog/napi-vm), and plugins are discovered at runtime (native, process and, optionally, WASM). Persistence uses SQLite, and the repository enforces `cargo clippy -D warnings`, Vitest and Playwright end-to-end tests.

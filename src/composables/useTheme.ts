@@ -1,9 +1,9 @@
 import { ref } from 'vue';
-import { normalizeTheme, persistTheme, readSavedTheme, themes, type Theme } from '../core/theme';
+import { normalizeTheme, persistTheme, readSavedTheme, resolveTheme, themes, type Theme } from '../core/theme';
 
 export { themes, type Theme };
 
-const activeTheme = ref<Theme>(normalizeTheme(typeof document !== 'undefined' ? readSavedTheme() : null));
+const activeTheme = ref<Theme>(typeof document !== 'undefined' ? resolveTheme(readSavedTheme()) : 'light');
 
 function applyToDom(theme: Theme): void {
   document.documentElement.dataset.theme = theme;
@@ -39,7 +39,7 @@ export function useTheme() {
   }
 
   function initTheme(): void {
-    activeTheme.value = normalizeTheme(readSavedTheme());
+    activeTheme.value = resolveTheme(readSavedTheme());
     applyToDom(activeTheme.value);
   }
 

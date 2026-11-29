@@ -28,7 +28,7 @@ The project defines the term carefully: *operational Rust-only* means normal use
 | Vue 3.5.22 | Official compiler embedded in rquickjs | Not by default (experimental) |
 | Svelte 5.39.6 | Official compiler embedded in rquickjs | Not by default (experimental) |
 
-For Vue and Svelte, the official JavaScript compiler is compressed into the binary and run by an embedded engine. To prove no project-side compiler is used, the acceptance tests delete the installed compiler files before building. The JavaScript runtime also has an optional backend built on [napi-vm](?view=blog&post=napi-vm).
+For Vue and Svelte, the official JavaScript compiler is compressed into the binary and run by an embedded engine. To prove no project-side compiler is used, the acceptance tests delete the installed compiler files before building. The JavaScript runtime also has an optional backend built on [napi-vm](/blog/napi-vm).
 
 ## Actually testing it
 

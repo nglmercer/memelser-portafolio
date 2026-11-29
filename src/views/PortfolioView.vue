@@ -1,5 +1,5 @@
 <template>
-  <a class="skip" href="?view=projects" @click.prevent="navigate('projects')"><span>{{ $t('skip') }}</span></a>
+  <a class="skip" href="/projects" @click.prevent="navigate('projects')"><span>{{ $t('skip') }}</span></a>
   <SiteHeader :view="view" @navigate="navigate" @language="setLanguage" />
   <main>
     <div id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0" :hidden="view !== 'home'">
@@ -45,7 +45,7 @@ import SiteHeader from '../components/SiteHeader.vue';
 import { useGithub } from '../composables/useGithub';
 import { useLanguage } from '../composables/useLanguage';
 import { useTheme } from '../composables/useTheme';
-import { hasPost, routeFromUrl, views, type PostSlug, type View } from '../core/routing';
+import { pathFor, routeFromUrl, type PostSlug, type View } from '../core/routing';
 import { localized, postMeta } from '../data/posts';
 
 const route = useRoute();
@@ -55,23 +55,14 @@ const { initTheme } = useTheme();
 const { setLanguage, initFromRoute } = useLanguage();
 const github = useGithub();
 
-const view = computed<View>(() => {
-  const v = route.query.view;
-  if (v === 'portfolio') return 'home';
-  return (views as readonly string[]).includes(v as string) ? (v as View) : 'home';
-});
-
-const post = computed<PostSlug | null>(() => {
-  const p = route.query.post;
-  return view.value === 'blog' && typeof p === 'string' && hasPost(p) ? p : null;
-});
+const parsed = computed(() => routeFromUrl(new URL(route.fullPath, 'https://portfolio.invalid').href));
+const view = computed<View>(() => parsed.value.view);
+const post = computed<PostSlug | null>(() => parsed.value.post);
 
 function navigate(next: View, nextPost: PostSlug | null = null): void {
-  const query: Record<string, string> = { ...(route.query as Record<string, string>), view: next };
-  if (next === 'blog' && nextPost) query.post = nextPost;
-  else delete query.post;
+  const lang = route.query.lang;
   const go = async (): Promise<void> => {
-    await router.push({ query }).catch(() => {});
+    await router.push({ path: pathFor(next, nextPost), query: typeof lang === 'string' ? { lang } : {} }).catch(() => {});
     await nextTick();
     window.scrollTo({ top: 0 });
   };
@@ -101,19 +92,11 @@ watch([view, post, locale], updateMetadata);
 onMounted(() => {
   initTheme();
   initFromRoute();
-  // Honor legacy hash links (#proyectos, #sobre, #blog-*) on first load.
-  const initial = routeFromUrl(window.location.href);
-  const queryView = route.query.view;
-  if (!queryView || queryView === 'portfolio') {
-    router
-      .replace({
-        query: {
-          ...route.query,
-          view: initial.view,
-          ...(initial.post ? { post: initial.post } : {}),
-        },
-      })
-      .catch(() => {});
+  // Legacy ?view=, ?post= and #hash links redirect to the canonical path.
+  const canonical = pathFor(view.value, post.value);
+  if (route.path !== canonical && !route.path.startsWith('/cv')) {
+    const lang = route.query.lang;
+    router.replace({ path: canonical, query: typeof lang === 'string' ? { lang } : {} }).catch(() => {});
   }
   updateMetadata();
   void github.load();

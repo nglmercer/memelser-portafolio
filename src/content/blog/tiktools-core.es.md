@@ -25,4 +25,4 @@ Esa prueba de paridad existe para que un método registrado sin su envoltorio ti
 
 ## Extensible sin recompilar
 
-Las automatizaciones en JavaScript corren en un entorno aislado con [napi-vm](?view=blog&post=napi-vm), y los plugins se descubren en tiempo de ejecución (nativos, de proceso y, opcionalmente, WASM). La persistencia usa SQLite y el repositorio exige `cargo clippy -D warnings`, Vitest y pruebas de extremo a extremo con Playwright.
+Las automatizaciones en JavaScript corren en un entorno aislado con [napi-vm](/blog/napi-vm), y los plugins se descubren en tiempo de ejecución (nativos, de proceso y, opcionalmente, WASM). La persistencia usa SQLite y el repositorio exige `cargo clippy -D warnings`, Vitest y pruebas de extremo a extremo con Playwright.

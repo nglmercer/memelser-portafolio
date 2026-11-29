@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%2314243c'/%3E%3Cpath d='M8 28V12h5l7 9 7-9h5v16h-5V20l-7 8-7-8v8z' fill='%23e9edf3'/%3E%3C/svg%3E">
-  <script>try { const theme = localStorage.getItem('memelser.theme') || 'light'; if (['lime','violet','cyan','ember','light'].includes(theme)) document.documentElement.dataset.theme = theme; } catch {}</script>
+  <script>try { const saved = localStorage.getItem('memelser.theme'); const theme = ['lime','violet','cyan','ember','light'].includes(saved) ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'violet' : 'light'); document.documentElement.dataset.theme = theme; } catch {}</script>
   <style>
     #app-loader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;align-content:center;gap:18px;background:#e9edf3;color:#14243c;opacity:0;visibility:hidden;transition:opacity .3s ease,visibility 0s .3s}
     #app-loader.show{opacity:1;visibility:visible;transition:opacity .3s ease}

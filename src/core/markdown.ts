@@ -64,7 +64,7 @@ export function renderMarkdown(source: string, labels: MarkdownLabels): Rendered
       },
       link(this, token: Tokens.Link): string {
         const inner = this.parser.parseInline(token.tokens);
-        const internal = token.href.startsWith('?');
+        const internal = token.href.startsWith('/') && !token.href.startsWith('//');
         const external = /^https?:\/\//.test(token.href);
         const attrs = external ? ' target="_blank" rel="noopener noreferrer"' : '';
         return `<a href="${escapeHtml(token.href)}"${attrs}${internal ? ' data-internal' : ''}>${inner}</a>`;

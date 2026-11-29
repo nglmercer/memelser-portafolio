@@ -14,7 +14,7 @@
           :key="article.slug"
           v-reveal="i"
           class="article-preview"
-          :href="`?view=blog&post=${article.slug}`"
+          :href="`/blog/${article.slug}`"
           @click.prevent="open(article.slug)"
         >
           <span class="article-symbol" aria-hidden="true">
@@ -49,7 +49,7 @@
       </div>
       <div class="article-layout">
         <article class="article-reader" :aria-labelledby="`article-${current.slug}-title`">
-          <a class="reader-back" href="?view=blog" @click.prevent="back">
+          <a class="reader-back" href="/blog" @click.prevent="back">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 5-7 7 7 7M3 12h18" /></svg>
             <span>{{ $t('backBlog') }}</span>
           </a>
@@ -73,7 +73,7 @@
           <div v-else class="article-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="article-source">
             <span>{{ $t('relatedProject') }}</span>
-            <a :href="`https://github.com/nglmercer/${current.repo}`" target="_blank" rel="noopener noreferrer">
+            <a :href="`https://github.com/${current.repo.includes('/') ? current.repo : 'nglmercer/' + current.repo}`" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M9 19c-5 1-5-3-7-3M15 22v-4c0-1-.3-2-1-2 4-.5 6-2 6-6 0-1-.4-2-1-3 .2-1 .2-2-.2-3-2 0-3 1-3 1a12 12 0 0 0-7 0S7 4 5 4c-.4 1-.4 2-.2 3-.6 1-1 2-1 3 0 4 2 5.5 6 6-.7.5-1 1-1 2v4" />
               </svg>
@@ -102,9 +102,9 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { hasPost, type PostSlug } from '../core/routing';
+import { hasPost, routeFromPath, type PostSlug } from '../core/routing';
 import { renderMarkdown, type Heading } from '../core/markdown';
-import { localized, postList, postMeta } from '../data/posts';
+import { articleLanguages, localized, postList, postMeta } from '../data/posts';
 import { loadPostSource } from '../data/postSources';
 import { vReveal } from '../directives/reveal';
 
@@ -115,7 +115,7 @@ const emit = defineEmits<{
 }>();
 
 const { locale, t } = useI18n();
-const isNative = computed(() => locale.value === 'es' || locale.value === 'en');
+const isNative = computed(() => (articleLanguages as readonly string[]).includes(String(locale.value)));
 const current = computed(() => (props.post ? postMeta(props.post) : null));
 
 const html = ref('');
@@ -233,8 +233,8 @@ async function onProseClick(event: MouseEvent): Promise<void> {
   const link = target?.closest<HTMLAnchorElement>('a[data-internal]');
   if (link) {
     event.preventDefault();
-    const slug = new URLSearchParams(link.getAttribute('href') ?? '').get('post');
-    if (hasPost(slug)) emit('open', slug);
+    const route = routeFromPath(link.getAttribute('href') ?? '');
+    if (route?.post) emit('open', route.post);
   }
 }
 

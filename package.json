@@ -4,12 +4,13 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && tsx scripts/prerender.ts",
     "preview": "vite preview",
-    "deploy": "void deploy --platform cloudflare",
+    "deploy": "npm run build && void deploy --platform cloudflare --skip-build",
     "typecheck": "vue-tsc --noEmit",
     "github:sync": "npx tsx scripts/sync-github-data.ts",
-    "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-blog.mts && npx tsx verify-fluid.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs"
+    "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-blog.mts && npx tsx verify-fluid.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs",
+    "check": "npm run typecheck && npm test && npm run build"
   },
   "devDependencies": {
     "@types/three": "^0.187.0",

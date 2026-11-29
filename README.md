@@ -10,7 +10,7 @@ Deployed as a Cloudflare Worker via the [Void SDK](https://void.cloud/guide/quic
 
 ## Stack
 
-- **Vue 3 + TypeScript** (SFCs), **vue-router** (`?view=` / `?post=` URLs),
+- **Vue 3 + TypeScript** (SFCs), **vue-router** (paths `/`, `/projects`, `/blog`, `/blog/<slug>`, `/about`, `/cv`; legacy `?view=` / `?post=` links redirect),
   **vue-i18n** (10 locales), **three** from npm
 - **Vite + Void SDK** (`voidPlugin`), Cloudflare Workers target
 - **GitHub data**: daily-synced snapshot — REST fetch → KV cache → bundled JSON fallback
@@ -45,7 +45,7 @@ npm run dev        # http://localhost:5173 (or: bun run dev)
 ```sh
 GITHUB_TOKEN=ghp_... npm run github:sync   # refresh the bundled snapshot
 void secret put GITHUB_TOKEN               # enable the automatic daily cron
-npm run deploy                               # publish memelser-portfolio
+npm run deploy                               # build + prerender + publish to Cloudflare
 ```
 
 Unauthenticated sync works (60 req/hour); a token raises it to 5,000/hour.
@@ -55,10 +55,26 @@ Daily contribution history is carried forward — the REST API cannot rebuild it
 > cron file, just restart: Void's watcher read the file mid-save. Atomic save
 > in your editor prevents it.
 
+## Publishing
+
+`npm run build` runs Vite and then `scripts/prerender.ts`, which writes one HTML shell per route
+(title, description and Open Graph tags for every article). Set `SITE_URL` to also emit canonical
+links, `sitemap.xml`, `rss.xml` and `robots.txt`:
+
+```sh
+SITE_URL=https://your-domain npm run deploy
+```
+
+## Content
+
+- Articles live in `src/content/blog/<slug>.<es|en|pt|fr>.md`; other locales read English.
+  Register a new slug in `src/core/routing.ts`, `src/data/posts.ts` and `src/data/postTranslations.ts`.
+- Project cards accept an optional `image` (16:9, e.g. `/assets/projects/TikTools-app.webp`) in `src/data/portfolio.ts`.
+- Ctrl/⌘+K opens the quick-search palette.
+
 ## Verification
 
 ```sh
-npm test        # 5 suites: i18n, tabs, fluid, sync mapping, data consistency
-npm run typecheck
-npm run build
+npm test        # 6 suites: i18n, tabs and routes, blog, fluid, sync mapping, data consistency
+npm run check   # typecheck + tests + build (use it instead of CI)
 ```

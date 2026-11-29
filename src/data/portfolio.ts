@@ -9,6 +9,8 @@ export interface ShowcaseProject {
   description: string;
   tags: string[];
   featured: boolean;
+  /** Optional screenshot, for example `/assets/projects/TikTools-app.webp` (16:9). Cards without one keep the icon only. */
+  image?: string;
 }
 
 export interface ContributionItem {

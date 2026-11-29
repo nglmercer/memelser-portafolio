@@ -82,19 +82,19 @@
       </div>
       <div id="github-stat-grid">
         <div class="github-stat">
-          <strong>{{ formatNumber(store.data.value.stats.publicRepos) }}</strong>
+          <strong><CountUp :value="store.data.value.stats.publicRepos" :format="formatNumber" /></strong>
           <span>{{ $t('publicRepos') }}</span>
         </div>
         <div class="github-stat">
-          <strong>{{ formatNumber(store.data.value.stats.stars) }}</strong>
+          <strong><CountUp :value="store.data.value.stats.stars" :format="formatNumber" /></strong>
           <span>{{ $t('earnedStars') }}</span>
         </div>
         <div class="github-stat">
-          <strong>{{ formatNumber(store.totals.value.contributions) }}</strong>
+          <strong><CountUp :value="store.totals.value.contributions" :format="formatNumber" /></strong>
           <span>{{ $t('contributionsCount') }}</span>
         </div>
         <div class="github-stat">
-          <strong>{{ formatNumber(store.totals.value.activeDays) }}</strong>
+          <strong><CountUp :value="store.totals.value.activeDays" :format="formatNumber" /></strong>
           <span>{{ $t('activeDays') }}</span>
         </div>
       </div>
@@ -198,6 +198,7 @@
 </template>
 
 <script setup lang="ts">
+import CountUp from './CountUp.vue';
 import { vReveal } from '../directives/reveal';
 import { computed, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';

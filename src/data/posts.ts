@@ -1,10 +1,21 @@
-import { boltIcon, chipIcon, codeIcon, gridIcon, videoIcon, windowIcon } from './portfolio';
+import { boltIcon, chipIcon, codeIcon, gridIcon, playIcon, videoIcon, windowIcon } from './portfolio';
 import type { PostSlug } from '../core/routing';
+import { postTranslations } from './postTranslations';
 
-/** Articles are written in Spanish and English; other locales read the English version. */
+/** Articles are written in Spanish, English, Portuguese and French; other locales read the English version. */
 export interface Localized {
   es: string;
   en: string;
+  pt?: string;
+  fr?: string;
+}
+
+/** Languages that have their own article text; every other locale reads English. */
+export const articleLanguages = ['es', 'en', 'pt', 'fr'] as const;
+export type ArticleLanguage = (typeof articleLanguages)[number];
+
+export function articleLanguage(locale: string): ArticleLanguage {
+  return (articleLanguages as readonly string[]).includes(locale) ? (locale as ArticleLanguage) : 'en';
 }
 
 export interface PostMeta {
@@ -21,7 +32,7 @@ export interface PostMeta {
   excerpt: Localized;
 }
 
-export const postList: PostMeta[] = [
+const baseList: PostMeta[] = [
   {
     slug: 'napi-vm',
     repo: 'napi-vm',
@@ -101,11 +112,44 @@ export const postList: PostMeta[] = [
       en: 'How TikTools shares a single core between the desktop window, the CLI and agents through a schema-driven control API.',
     },
   },
+  {
+    slug: 'sonicboom',
+    repo: 'SonicBoom',
+    category: 'toolchainCategory',
+    icon: boltIcon,
+    minutes: 2,
+    title: { es: 'SonicBoom: un servidor de voz local en Rust', en: 'SonicBoom: a local speech server in Rust' },
+    excerpt: {
+      es: 'Supertonic 3 sobre ONNX Runtime, GPU con respaldo en CPU y una API compatible con OpenAI en un solo binario.',
+      en: 'Supertonic 3 on ONNX Runtime, GPU with CPU fallback and an OpenAI-compatible API in a single binary.',
+    },
+  },
+  {
+    slug: 'sonora-cli',
+    repo: 'sonorahq/sonora',
+    category: 'toolchainCategory',
+    icon: playIcon,
+    minutes: 2,
+    title: {
+      es: 'Mis aportes a Sonora: controlar un reproductor desde la terminal',
+      en: 'My contributions to Sonora: controlling a player from the terminal',
+    },
+    excerpt: {
+      es: 'Cola, letras, listas de reproducción y movimiento reducido: ocho aportes integrados en un cliente de música nativo.',
+      en: 'Queue, lyrics, playlists and reduced motion: eight merged contributions to a native music client.',
+    },
+  },
 ];
 
 export function localized(text: Localized, locale: string): string {
-  return locale === 'es' ? text.es : text.en;
+  return text[articleLanguage(locale)] ?? text.en;
 }
+
+export const postList: PostMeta[] = baseList.map((post) => ({
+  ...post,
+  title: { ...post.title, pt: postTranslations[post.slug].pt.title, fr: postTranslations[post.slug].fr.title },
+  excerpt: { ...post.excerpt, pt: postTranslations[post.slug].pt.excerpt, fr: postTranslations[post.slug].fr.excerpt },
+}));
 
 export function postMeta(slug: PostSlug): PostMeta {
   return postList.find((post) => post.slug === slug)!;

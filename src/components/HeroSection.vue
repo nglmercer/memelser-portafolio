@@ -6,7 +6,7 @@
         <span>{{ $t('headlineSecond') }}</span><span class="dimension">{{ $t('dimension') }}<span class="period">.</span></span>
       </h1>
       <p>{{ $t('intro') }}</p>
-      <a class="button primary" href="?view=projects" @click.prevent="goProjects">
+      <a class="button primary" href="/projects" @click.prevent="goProjects">
         <span>{{ $t('explore') }}</span>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="5" width="18" height="15" rx="3" />
@@ -31,6 +31,7 @@
           role="img"
           :aria-label="String($t('fluidLabel'))"
         ></canvas>
+        <canvas ref="inkRef" class="ink-layer" aria-hidden="true"></canvas>
         <div v-if="failed" class="vortex-fallback">{{ $t('fluidLabel') }}</div>
       </div>
       <div class="fluid-caption">
@@ -58,15 +59,26 @@
 <script setup lang="ts">
 import { onMounted, ref } from 'vue';
 import { useFluidScene } from '../composables/useFluidScene';
+import { useInkLayer } from '../composables/useInkLayer';
 
 const emit = defineEmits<{ (e: 'projects'): void }>();
 
 const canvasRef = ref<HTMLCanvasElement | null>(null);
 const hostRef = ref<HTMLElement | null>(null);
 const stageRef = ref<HTMLElement | null>(null);
-const { paused, failed, toggle, reset, init } = useFluidScene(canvasRef, hostRef);
+const inkRef = ref<HTMLCanvasElement | null>(null);
+const { paused, failed, toggle, reset: resetScene, init } = useFluidScene(canvasRef, hostRef);
+const ink = useInkLayer(inkRef, hostRef, paused);
 
-onMounted(() => init());
+function reset(): void {
+  resetScene();
+  ink.reset();
+}
+
+onMounted(() => {
+  void init();
+  ink.init();
+});
 
 function goProjects(): void {
   emit('projects');

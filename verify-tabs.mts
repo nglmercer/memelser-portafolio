@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
-import { postSlugs, routeFromUrl, views } from './src/core/routing';
+import { pathFor, postSlugs, routeFromPath, routeFromUrl, views } from './src/core/routing';
 import { postList } from './src/data/posts';
 
 assert.deepEqual(routeFromUrl('https://example.test/'), { view: 'home', post: null });
@@ -11,6 +11,15 @@ assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=napi-vm&lang
 assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=invalid'), { view: 'blog', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/?view=home&post=napi-vm'), { view: 'home', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/#blog'), { view: 'blog', post: null });
+// Canonical paths round-trip and take precedence over legacy query strings.
+assert.equal(pathFor('home'), '/');
+assert.equal(pathFor('blog', 'obs-rs'), '/blog/obs-rs');
+assert.deepEqual(routeFromUrl('https://example.test/blog/napi-vm?lang=en'), { view: 'blog', post: 'napi-vm' });
+assert.deepEqual(routeFromUrl('https://example.test/projects'), { view: 'projects', post: null });
+assert.equal(routeFromPath('/blog/unknown'), null);
+for (const v of views) for (const slug of v === 'blog' ? [null, ...postSlugs] : [null]) {
+  assert.deepEqual(routeFromPath(pathFor(v, slug)) ?? { view: 'home', post: null }, { view: v, post: slug });
+}
 
 // The Vue shell must preserve the four tab panels, the article routes,
 // and the ?view= / ?post= URL contract from the legacy page.
