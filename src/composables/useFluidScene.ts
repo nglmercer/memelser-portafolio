@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import type * as THREE from 'three';
 import { onBeforeUnmount, ref, type Ref } from 'vue';
 import { streamline } from '../three/vortexModel';
 
@@ -7,7 +7,7 @@ export interface FluidScene {
   failed: Ref<boolean>;
   toggle: () => void;
   reset: () => void;
-  init: () => void;
+  init: () => Promise<void>;
 }
 
 /** Interactive Navier–Stokes vortex field (Burgers vortex streamlines). Ported from the legacy fluid module to the npm `three` package. */
@@ -26,6 +26,7 @@ export function useFluidScene(
   let visible = true;
   let drag: { x: number; y: number } | null = null;
   let cleanup: (() => void) | null = null;
+  let disposed = false;
 
   const reduced =
     typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
@@ -63,11 +64,14 @@ export function useFluidScene(
     draw();
   }
 
-  function init(): void {
-    const canvas = canvasRef.value;
-    const host = hostRef.value;
-    if (!canvas || !host) return;
+  async function init(): Promise<void> {
     try {
+      // three.js is ~700 kB: load it on demand so it never blocks first paint.
+      // This local value namespace shadows the type-only import above.
+      const THREE = await import('three');
+      const canvas = canvasRef.value;
+      const host = hostRef.value;
+      if (disposed || !canvas || !host) return;
       renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
       const scene = new THREE.Scene();
@@ -214,7 +218,10 @@ export function useFluidScene(
     }
   }
 
-  onBeforeUnmount(() => cleanup?.());
+  onBeforeUnmount(() => {
+    disposed = true;
+    cleanup?.();
+  });
 
   return { paused, failed, toggle, reset, init };
 }

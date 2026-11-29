@@ -13,6 +13,12 @@
           <path d="M8 5V3h8v2M3 11h18M10 11v3h4v-3" />
         </svg>
       </a>
+      <div class="hero-links">
+        <router-link class="text-link" to="/cv"><span>{{ $t('cvViewCv') }}</span></router-link>
+        <a class="text-link" href="https://github.com/nglmercer" target="_blank" rel="noopener noreferrer">
+          <span>{{ $t('github') }}</span>
+        </a>
+      </div>
     </div>
     <div ref="stageRef" class="hero-visual fluid-stage">
       <div ref="hostRef" class="fluid-surface" :class="{ 'vortex-unavailable': failed }">

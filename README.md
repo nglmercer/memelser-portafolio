@@ -7,7 +7,6 @@ Navier–Stokes vortex, a GitHub activity observatory, a project explorer and a
 reading-list blog.
 
 Deployed as a Cloudflare Worker via the [Void SDK](https://void.cloud/guide/quickstart).
-Spanish docs live in [LEEME.md](LEEME.md).
 
 ## Stack
 

@@ -1,14 +1,19 @@
 <template>
   <section id="sobre" class="about section">
     <div ref="stageRef" class="about-label portrait-stage">
-      <img
-        ref="portraitRef"
-        class="about-avatar profile-portrait"
-        src="/assets/avatar-original.png"
-        width="460"
-        height="460"
-        alt="memelser"
-      />
+      <picture>
+        <source srcset="/assets/avatar-original.webp" type="image/webp" />
+        <img
+          ref="portraitRef"
+          class="about-avatar profile-portrait"
+          src="/assets/avatar-original.png"
+          width="460"
+          height="460"
+          loading="lazy"
+          decoding="async"
+          alt="memelser"
+        />
+      </picture>
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
         <circle cx="12" cy="8" r="4" /><path d="M4 21v-2a8 8 0 0 1 16 0v2" />
       </svg>
