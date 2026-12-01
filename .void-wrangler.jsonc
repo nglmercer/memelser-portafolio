@@ -1,4 +1,26 @@
+// void:published-traffic:v1:eyJ3b3JrZXJzX2RldiI6dHJ1ZSwicHJldmlld191cmxzIjp0cnVlLCJyb3V0ZXMiOlt7InBhdHRlcm4iOiJtZW1lc2VydmVyLnVrIiwiY3VzdG9tX2RvbWFpbiI6dHJ1ZX1dfQ
 {
   "name": "memelser-portfolio",
-  "compatibility_date": "2026-02-24"
+  "compatibility_date": "2026-02-24",
+  "account_id": "24fcb69c8725353fa12bdfb0cebb51ba",
+  "compatibility_flags": [
+    "nodejs_als"
+  ],
+  "kv_namespaces": [
+    {
+      "binding": "KV",
+      "id": "79e5e6616d33442599e4d92704dabe08"
+    }
+  ],
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    {
+      "pattern": "memeserver.uk",
+      "custom_domain": true
+    }
+  ],
+  "version_metadata": {
+    "binding": "__VOID_VERSION_METADATA"
+  }
 }
