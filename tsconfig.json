@@ -12,6 +12,7 @@
   },
   "include": [
     "vite.config.ts",
+    "vitest.config.ts",
     "void.config.ts",
     "env.ts",
     "routes/**/*.ts",
@@ -19,6 +20,6 @@
     "scripts/**/*.ts",
     "src/**/*.ts",
     "src/**/*.vue",
-    "verify-*.mts"
+    "tests/**/*.ts"
   ]
 }

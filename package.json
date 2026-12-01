@@ -13,7 +13,8 @@
     "lint": "vize lint",
     "check": "vize ready",
     "github:sync": "npx tsx scripts/sync-github-data.ts",
-    "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-blog.mts && npx tsx verify-terrain.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs"
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.9",
@@ -22,6 +23,7 @@
     "tsx": "^4.23.15",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",
+    "vitest": "^5.1.1",
     "vize": "^0.793.0",
     "void": "^1.12.2"
   },
