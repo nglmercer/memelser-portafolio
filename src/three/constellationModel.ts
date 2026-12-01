@@ -19,6 +19,8 @@ export interface ConstellationNode extends TerrainCell {
   orbitRadius: number;
   tiltX: number;
   tiltZ: number;
+  angle: number;
+  angularSpeed: number;
   height: number;
   radius: number;
   intensity: number;
@@ -34,8 +36,19 @@ export interface ConstellationLayout extends Terrain {
 
 export const CONSTELLATION_MIN_HEIGHT = 0.055;
 export const CONSTELLATION_MAX_HEIGHT = 1.62;
-export const CONSTELLATION_NODE_MIN_RADIUS = 0.012;
-export const CONSTELLATION_NODE_MAX_RADIUS = 0.062;
+export const CONSTELLATION_NODE_MIN_RADIUS = 0.009;
+export const CONSTELLATION_NODE_MAX_RADIUS = 0.038;
+export const CONSTELLATION_MIN_ORBIT_RADIUS = 1.02;
+export const CONSTELLATION_MAX_ORBIT_RADIUS = 1.72;
+export const CONSTELLATION_BASE_ANGULAR_SPEED = 0.000092;
+export const CONSTELLATION_ACTIVITY_ANGULAR_SPEED = 0.000018;
+
+const TAU = Math.PI * 2;
+const ORBIT_TILTS: readonly (readonly [number, number])[] = [
+  [0.88, -0.62],
+  [-0.88, 0.62],
+  [0.18, Math.PI / 2],
+];
 
 export function constellationOrbitPoint(
   radius: number,
@@ -58,7 +71,9 @@ export function constellationOrbitPoint(
 
 export function constellationHeightFor(count: number, max: number, scale: HeightScale = 'sqrt'): number {
   if (count === 0 || max === 0) return CONSTELLATION_MIN_HEIGHT;
-  return CONSTELLATION_MIN_HEIGHT + (CONSTELLATION_MAX_HEIGHT - CONSTELLATION_MIN_HEIGHT) * heightRatio(count, max, scale);
+  return (
+    CONSTELLATION_MIN_HEIGHT + (CONSTELLATION_MAX_HEIGHT - CONSTELLATION_MIN_HEIGHT) * heightRatio(count, max, scale)
+  );
 }
 
 export function buildConstellationLayout(days: ActivityDay[], scale: HeightScale = 'sqrt'): ConstellationLayout {
@@ -75,29 +90,30 @@ export function buildConstellationLayout(days: ActivityDay[], scale: HeightScale
     const ring = monthIndex.get(month) ?? 0;
     const [year, monthNumber, dayNumber] = cell.date.split('-').map(Number);
     const daysInMonth = new Date(Date.UTC(year, monthNumber, 0)).getUTCDate();
-    const centered = rows <= 1 ? 0 : (ring / (rows - 1)) * 2 - 1;
-    const latitude = centered * 1.04;
-    const y = Math.sin(latitude) * 1.18;
-    const ringRadius = Math.max(0.54, Math.cos(latitude) * 1.52);
+    const ringProgress = rows <= 1 ? 0 : ring / (rows - 1);
+    const ringRadius =
+      CONSTELLATION_MIN_ORBIT_RADIUS + (CONSTELLATION_MAX_ORBIT_RADIUS - CONSTELLATION_MIN_ORBIT_RADIUS) * ringProgress;
     const direction: 1 | -1 = ring % 2 === 0 ? 1 : -1;
-    const angle = direction * (((dayNumber - 1) / daysInMonth) * Math.PI * 2 + ring * 0.19);
     const intensity = terrain.max > 0 ? cell.count / terrain.max : 0;
-    const radialLift = heightRatio(cell.count, terrain.max, scale) * 0.34;
-    const orbitRadius = ringRadius + radialLift;
-    const tiltX = centered * 0.42 + direction * 0.11;
-    const tiltZ = ((ring % 3) - 1) * 0.16;
-    const [x, orbitalY, z] = constellationOrbitPoint(orbitRadius, angle, y, tiltX, tiltZ);
+    const [tiltX, tiltZ] = ORBIT_TILTS[ring % ORBIT_TILTS.length];
+    const angle = direction * (((dayNumber - 1) / daysInMonth) * TAU + ring * 0.19);
+    const angularSpeed =
+      direction * (CONSTELLATION_BASE_ANGULAR_SPEED + intensity * CONSTELLATION_ACTIVITY_ANGULAR_SPEED);
+    const energyLift = heightRatio(cell.count, terrain.max, scale) * 0.08;
+    const [x, orbitalY, z] = constellationOrbitPoint(ringRadius, angle, 0, tiltX, tiltZ);
     const height = constellationHeightFor(cell.count, terrain.max, scale);
     return {
       ...cell,
       row: ring,
       column: dayNumber - 1,
       direction,
-      rowCenter: y,
-      y: orbitalY + heightRatio(cell.count, terrain.max, scale) * 0.08,
-      orbitRadius,
+      rowCenter: 0,
+      y: orbitalY + energyLift,
+      orbitRadius: ringRadius,
       tiltX,
       tiltZ,
+      angle,
+      angularSpeed,
       x,
       z,
       height,
@@ -113,8 +129,8 @@ export function buildConstellationLayout(days: ActivityDay[], scale: HeightScale
     cells,
     rows,
     columns: 31,
-    width: 3.8,
-    depth: 3.8,
+    width: CONSTELLATION_MAX_ORBIT_RADIUS * 2 + 0.42,
+    depth: CONSTELLATION_MAX_ORBIT_RADIUS * 2 + 0.42,
   };
 }
 

@@ -96,13 +96,14 @@ export class TerrainSceneController {
   private nodeMesh: THREE.InstancedMesh | null = null;
   private haloMesh: THREE.InstancedMesh | null = null;
   private completedPath: THREE.Line | null = null;
-  private futurePath: THREE.Line | null = null;
   private progressHead: THREE.Mesh | null = null;
   private progressHalo: THREE.Mesh | null = null;
   private dummy: THREE.Object3D | null = null;
   private raycaster: THREE.Raycaster | null = null;
   private pointerNdc: THREE.Vector2 | null = null;
   private scratchVector: THREE.Vector3 | null = null;
+  private nodeVectorA: THREE.Vector3 | null = null;
+  private nodeVectorB: THREE.Vector3 | null = null;
   private marker: THREE.Line | null = null;
   private selectionRing: THREE.Mesh | null = null;
   private frame = 0;
@@ -119,6 +120,7 @@ export class TerrainSceneController {
   private baseRotationX = DEFAULT_ROTATION_X;
   private baseRotationY = DEFAULT_ROTATION_Y;
   private coreMesh: THREE.Mesh | null = null;
+  private coreCluster: THREE.InstancedMesh | null = null;
   private coreGlow: THREE.Sprite | null = null;
   private coreWire: THREE.Mesh | null = null;
   private coreCorona: THREE.Sprite | null = null;
@@ -134,6 +136,9 @@ export class TerrainSceneController {
   private replayStart = 0;
   private replayFallback = 0;
   private introPlayed = false;
+  private motionTime = 0;
+  private lastFrameTime = 0;
+  private lastLabelUpdate = 0;
   private lineColor: THREE.Color | null = null;
   private accentColor: THREE.Color | null = null;
   private textColor: THREE.Color | null = null;
@@ -193,22 +198,20 @@ export class TerrainSceneController {
     return Math.max(0.001, (this.heights[index] ?? CONSTELLATION_MIN_HEIGHT) * reveal);
   }
 
-  private orbitY(index: number, height: number): number {
+  private writeNodePosition(index: number, height: number, target: THREE.Vector3): void {
     const cell = this.layout.cells[index];
-    return (cell?.y ?? 0) + Math.max(0, height - CONSTELLATION_MIN_HEIGHT) * 0.12;
-  }
-
-  private displayOrbitY(index: number): number {
-    return this.orbitY(index, this.displayHeight(index));
-  }
-
-  private targetOrbitY(index: number): number {
-    const cell = this.layout.cells[index];
-    return this.orbitY(index, this.targetHeights[index] ?? cell?.height ?? CONSTELLATION_MIN_HEIGHT);
+    if (!cell) {
+      target.set(0, 0, 0);
+      return;
+    }
+    const angle = cell.angle + cell.angularSpeed * this.motionTime;
+    const energyLift = cell.intensity * 0.08 + Math.max(0, height - CONSTELLATION_MIN_HEIGHT) * 0.12;
+    const [x, y, z] = constellationOrbitPoint(cell.orbitRadius, angle, cell.rowCenter, cell.tiltX, cell.tiltZ);
+    target.set(x, y + energyLift, z);
   }
 
   private updateMarker(): void {
-    if (!this.marker || !this.threeModule) return;
+    if (!this.marker || !this.threeModule || !this.nodeVectorA) return;
     const attribute = this.marker.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
     if (!attribute) return;
     if (this.selectedIndex < 0 || !this.layout.cells[this.selectedIndex]) {
@@ -218,15 +221,16 @@ export class TerrainSceneController {
       return;
     }
     const cell = this.layout.cells[this.selectedIndex];
-    const top = this.displayOrbitY(this.selectedIndex) + 0.16;
-    attribute.setXYZ(0, cell.x * 0.82, cell.y * 0.82, cell.z * 0.82);
-    attribute.setXYZ(1, cell.x, top, cell.z);
+    this.writeNodePosition(this.selectedIndex, this.displayHeight(this.selectedIndex), this.nodeVectorA);
+    const position = this.nodeVectorA;
+    attribute.setXYZ(0, position.x * 0.72, position.y * 0.72, position.z * 0.72);
+    attribute.setXYZ(1, position.x, position.y, position.z);
     attribute.needsUpdate = true;
     this.marker.visible = true;
     if (this.selectionRing) {
-      this.selectionRing.position.set(cell.x, this.displayOrbitY(this.selectedIndex), cell.z);
+      this.selectionRing.position.copy(position);
       this.selectionRing.rotation.set(cell.tiltX, 0, cell.tiltZ);
-      this.selectionRing.scale.set(cell.radius * 2.5, 1, cell.radius * 2.5);
+      this.selectionRing.scale.set(cell.radius * 2.8, 1, cell.radius * 2.8);
       this.selectionRing.visible = true;
     }
   }
@@ -243,9 +247,8 @@ export class TerrainSceneController {
       this.tooltip.value = null;
       return;
     }
-    const cell = this.layout.cells[this.selectedIndex];
     if (!this.scratchVector) return;
-    this.scratchVector.set(cell.x, this.displayOrbitY(this.selectedIndex), cell.z);
+    this.writeNodePosition(this.selectedIndex, this.displayHeight(this.selectedIndex), this.scratchVector);
     this.terrainGroup.localToWorld(this.scratchVector);
     this.scratchVector.project(this.cameraRef);
     this.tooltip.value = {
@@ -254,37 +257,21 @@ export class TerrainSceneController {
     };
   }
 
-  private updateFuturePath(): void {
-    if (!this.futurePath) return;
-    const attribute = this.futurePath.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
-    if (!attribute) return;
-    const count = this.count();
-    for (let i = 0; i < count; i++) {
-      const cell = this.layout.cells[i];
-      attribute.setXYZ(i, cell.x, this.targetOrbitY(i), cell.z);
-    }
-    attribute.needsUpdate = true;
-    this.futurePath.geometry.setDrawRange(0, count);
-  }
-
   private updateInstances(): void {
     if (!this.nodeMesh || !this.haloMesh || !this.dummy) return;
     const count = this.count();
     this.nodeMesh.count = count;
     this.haloMesh.count = count;
-    let visiblePathCount = 0;
 
     for (let i = 0; i < count; i++) {
       const cell = this.layout.cells[i];
       const reveal = clamp01(this.reveals[i] ?? 1);
-      const orbitY = this.displayOrbitY(i);
       const importance = 0.88 + Math.sqrt(cell.intensity) * 0.28;
       let nodeScale = Math.max(0, cell.radius * importance * easeOutBack(reveal));
       if (i === this.selectedIndex) nodeScale *= 1.32;
-      if (reveal > 0.02) visiblePathCount = i + 1;
 
       this.dummy.rotation.set(0, 0, 0);
-      this.dummy.position.set(cell.x, orbitY, cell.z);
+      this.writeNodePosition(i, this.displayHeight(i), this.dummy.position);
       this.dummy.scale.set(nodeScale, nodeScale, nodeScale);
       this.dummy.updateMatrix();
       this.nodeMesh.setMatrixAt(i, this.dummy.matrix);
@@ -297,8 +284,6 @@ export class TerrainSceneController {
 
     this.nodeMesh.instanceMatrix.needsUpdate = true;
     this.haloMesh.instanceMatrix.needsUpdate = true;
-
-    if (this.completedPath) this.completedPath.geometry.setDrawRange(0, 0);
 
     this.updateMarker();
     this.updateTooltip();
@@ -338,8 +323,14 @@ export class TerrainSceneController {
       const color =
         cell.count === 0
           ? muted.clone().lerp(bg, 0.7)
-          : line.clone().lerp(accent, 0.28 + brightness * 0.6).lerp(text, brightness * 0.16);
-      const haloColor = accent.clone().lerp(text, 0.18).lerp(bg, cell.count === 0 ? 0.68 : 0);
+          : line
+              .clone()
+              .lerp(accent, 0.28 + brightness * 0.6)
+              .lerp(text, brightness * 0.16);
+      const haloColor = accent
+        .clone()
+        .lerp(text, 0.18)
+        .lerp(bg, cell.count === 0 ? 0.68 : 0);
 
       if (this.selectedIndex >= 0) {
         if (i === this.selectedIndex) {
@@ -361,22 +352,43 @@ export class TerrainSceneController {
     for (const material of this.guideMaterials) {
       const ringIndex = typeof material.userData.ringIndex === 'number' ? material.userData.ringIndex : 0;
       const depth = (ringIndex % 5) / 4;
-      material.color.copy(line.clone().lerp(accent, 0.22 + depth * 0.16).lerp(text, 0.05));
+      material.color.copy(
+        line
+          .clone()
+          .lerp(accent, 0.22 + depth * 0.16)
+          .lerp(text, 0.05),
+      );
     }
     if (this.coreMesh) {
       const material = this.coreMesh.material as THREE.MeshStandardMaterial;
-      material.color.copy(surface.clone().lerp(accent, 0.32).lerp(text, 0.04));
-      material.emissive.copy(accent.clone().lerp(bg, 0.35));
-      material.emissiveIntensity = 0.55;
+      material.color.copy(surface.clone().lerp(accent, 0.38).lerp(text, 0.08));
+      material.emissive.copy(accent.clone().lerp(bg, 0.28));
+      material.emissiveIntensity = 0.72;
     }
-        if (this.coreGlow) (this.coreGlow.material as THREE.SpriteMaterial).color.copy(accent.clone().lerp(text, 0.32));
+    if (this.coreCluster) {
+      const material = this.coreCluster.material as THREE.MeshStandardMaterial;
+      material.emissive.copy(accent.clone().lerp(bg, 0.5));
+      material.emissiveIntensity = 0.24;
+      for (let i = 0; i < this.coreCluster.count; i++) {
+        const particleColor =
+          i % 3 === 0
+            ? text.clone().lerp(accent, 0.24)
+            : i % 3 === 1
+              ? accent.clone().lerp(text, 0.18)
+              : muted.clone().lerp(accent, 0.46).lerp(text, 0.12);
+        this.coreCluster.setColorAt(i, particleColor);
+      }
+      if (this.coreCluster.instanceColor) this.coreCluster.instanceColor.needsUpdate = true;
+    }
+    if (this.coreGlow) (this.coreGlow.material as THREE.SpriteMaterial).color.copy(accent.clone().lerp(text, 0.32));
     if (this.coreCorona) (this.coreCorona.material as THREE.SpriteMaterial).color.copy(accent.clone().lerp(bg, 0.12));
     if (this.coreWire) (this.coreWire.material as THREE.MeshBasicMaterial).color.copy(accent.clone().lerp(text, 0.18));
-        if (this.starField) (this.starField.material as THREE.PointsMaterial).color.copy(muted.clone().lerp(text, 0.42));
-    if (this.starFieldNear) (this.starFieldNear.material as THREE.PointsMaterial).color.copy(accent.clone().lerp(text, 0.42));
+    if (this.starField) (this.starField.material as THREE.PointsMaterial).color.copy(muted.clone().lerp(text, 0.42));
+    if (this.starFieldNear)
+      (this.starFieldNear.material as THREE.PointsMaterial).color.copy(accent.clone().lerp(text, 0.42));
     if (this.completedPath) (this.completedPath.material as THREE.LineBasicMaterial).color.setRGB(1, 1, 1);
-    if (this.futurePath) (this.futurePath.material as THREE.LineBasicMaterial).color.copy(muted.clone().lerp(bg, 0.22));
-    if (this.progressHead) (this.progressHead.material as THREE.MeshBasicMaterial).color.copy(accent.clone().lerp(text, 0.12));
+    if (this.progressHead)
+      (this.progressHead.material as THREE.MeshBasicMaterial).color.copy(accent.clone().lerp(text, 0.12));
     if (this.progressHalo) (this.progressHalo.material as THREE.MeshBasicMaterial).color.copy(accent);
     if (this.marker) (this.marker.material as THREE.LineBasicMaterial).color.copy(text);
     if (this.selectionRing) (this.selectionRing.material as THREE.MeshBasicMaterial).color.copy(accent);
@@ -433,10 +445,19 @@ export class TerrainSceneController {
   }
 
   private updateAdaptiveLabels(): void {
+    this.lastLabelUpdate = performance.now();
     const host = this.hostRef.value;
     if (!host || !this.cameraRef || !this.terrainGroup || !this.scratchVector) return;
     const fadeCloseLabels = this.zoomFactor <= CLOSE_LABEL_ZOOM;
-    const monthLabels: { label: SceneLabel; center: number; centerY: number; left: number; right: number; top: number; bottom: number }[] = [];
+    const monthLabels: {
+      label: SceneLabel;
+      center: number;
+      centerY: number;
+      left: number;
+      right: number;
+      top: number;
+      bottom: number;
+    }[] = [];
 
     this.terrainGroup.updateMatrixWorld(true);
     for (const label of this.labelObjects) {
@@ -495,7 +516,7 @@ export class TerrainSceneController {
 
     for (const [ringIndex, cells] of [...rings.entries()].sort((a, b) => a[0] - b[0])) {
       const first = cells[0];
-      const radius = Math.sqrt(first.x * first.x + first.z * first.z);
+      const radius = first.orbitRadius;
       const points: THREE.Vector3[] = [];
       const segments = 72;
       for (let step = 0; step < segments; step++) {
@@ -505,10 +526,10 @@ export class TerrainSceneController {
         const end = constellationOrbitPoint(radius, b, first.rowCenter, first.tiltX, first.tiltZ);
         points.push(new three.Vector3(...start), new three.Vector3(...end));
       }
-      this.addGuideSegments(points, ringIndex % 3 === 0 ? 0.34 : 0.22, ringIndex);
+      this.addGuideSegments(points, ringIndex % 3 === 0 ? 0.26 : 0.16, ringIndex);
       const [labelX, labelY, labelZ] = constellationOrbitPoint(
         radius + 0.2,
-        ringIndex % 2 === 0 ? 0.12 : Math.PI + 0.12,
+        ringIndex * 1.07 + (ringIndex % 2 === 0 ? 0.12 : Math.PI),
         first.rowCenter,
         first.tiltX,
         first.tiltZ,
@@ -559,6 +580,7 @@ export class TerrainSceneController {
     this.replaying = false;
     if (this.progressHead) this.progressHead.visible = false;
     if (this.progressHalo) this.progressHalo.visible = false;
+    if (this.completedPath) this.completedPath.geometry.setDrawRange(0, 0);
     this.updateInstances();
   }
 
@@ -571,23 +593,27 @@ export class TerrainSceneController {
     this.replaying = true;
     if (this.progressHead) this.progressHead.visible = false;
     if (this.progressHalo) this.progressHalo.visible = false;
+    if (this.completedPath) this.completedPath.geometry.setDrawRange(0, 0);
     this.updateInstances();
     this.applyColors();
     this.resume();
     if (this.replayFallback) window.clearTimeout(this.replayFallback);
     this.replayFallback = window.setTimeout(() => {
-      if (this.replaying && (this.reveals[0] ?? 0) === 0) {
+      if (this.replaying) {
         this.finishAnimations();
         this.applyColors();
         this.draw();
       }
-    }, 900);
+    }, REPLAY_DURATION + 800);
   }
 
   private rebuildTerrain(animate = true): void {
     const previous = this.heights.slice();
     const previousCount = this.count();
     this.replaying = false;
+    if (this.progressHead) this.progressHead.visible = false;
+    if (this.progressHalo) this.progressHalo.visible = false;
+    if (this.completedPath) this.completedPath.geometry.setDrawRange(0, 0);
     this.layout = buildConstellationLayout(this.days.value ?? [], this.options.scale.value);
     const count = this.count();
     const shouldPlayIntro = !this.introPlayed && count > 0;
@@ -604,7 +630,6 @@ export class TerrainSceneController {
     }
     this.updateFitGeometry(this.baseRotationX, this.baseRotationY);
     this.fitCamera(this.hostWidth, this.hostHeight);
-    this.updateFuturePath();
     this.rebuildGuides();
     if (!animate || this.paused.value || this.reduced?.matches) {
       this.finishAnimations();
@@ -627,22 +652,33 @@ export class TerrainSceneController {
   private updateFitGeometry(rotationX: number, rotationY: number): void {
     if (!this.threeModule || !this.fitCenter) return;
     const rotation = new this.threeModule.Euler(rotationX, rotationY, 0);
-    const width = Math.max(this.layout.width + 0.72, 2.4);
-    const depth = Math.max(this.layout.depth + 0.72, 2.4);
-    const halfX = (width / 2) * GRID_SCALE;
-    const halfZ = (depth / 2) * GRID_SCALE;
     this.fitCorners = [];
     this.fitCenter.set(0, 0, 0);
-    for (const x of [-halfX, halfX]) {
-      for (const y of [-1.42, 1.42]) {
-        for (const z of [-halfZ, halfZ]) {
-          const corner = new this.threeModule.Vector3(x, y, z).applyEuler(rotation);
-          this.fitCorners.push(corner);
-          this.fitCenter.add(corner);
+    const rings = new Map<number, ConstellationNode>();
+    for (const cell of this.layout.cells) if (!rings.has(cell.row)) rings.set(cell.row, cell);
+    const steps = 16;
+    for (const ring of rings.values()) {
+      for (let step = 0; step < steps; step++) {
+        const angle = (step / steps) * Math.PI * 2;
+        const [x, y, z] = constellationOrbitPoint(
+          ring.orbitRadius + 0.3,
+          angle,
+          ring.rowCenter,
+          ring.tiltX,
+          ring.tiltZ,
+        );
+        this.fitCorners.push(new this.threeModule.Vector3(x * GRID_SCALE, y, z * GRID_SCALE).applyEuler(rotation));
+      }
+    }
+    if (!this.fitCorners.length) {
+      for (const x of [-1.2, 1.2]) {
+        for (const y of [-1.2, 1.2]) {
+          for (const z of [-1.2, 1.2]) {
+            this.fitCorners.push(new this.threeModule.Vector3(x, y, z).applyEuler(rotation));
+          }
         }
       }
     }
-    this.fitCenter.divideScalar(this.fitCorners.length);
   }
 
   private placeCamera(distance: number): void {
@@ -692,7 +728,7 @@ export class TerrainSceneController {
     camera.position.copy(originalPosition);
     camera.quaternion.copy(originalQuaternion);
     camera.updateMatrixWorld(true);
-    return high * 0.56;
+    return high;
   }
 
   private fitCamera(width: number, height: number, apply = true): void {
@@ -748,31 +784,38 @@ export class TerrainSceneController {
   }
 
   private updateProgressHead(normalized: number, now: number): void {
-    if (!this.progressHead || !this.progressHalo || !this.threeModule) return;
+    if (!this.progressHead || !this.progressHalo || !this.nodeVectorA || !this.nodeVectorB) return;
     const count = this.count();
     if (!count) return;
     const position = clamp01(normalized) * Math.max(0, count - 1);
     const index = Math.min(count - 1, Math.floor(position));
     const next = Math.min(count - 1, index + 1);
     const amount = position - index;
-    const a = this.layout.cells[index];
-    const b = this.layout.cells[next];
-    const x = a.x + (b.x - a.x) * amount;
-    const y = this.targetOrbitY(index) + (this.targetOrbitY(next) - this.targetOrbitY(index)) * amount;
-    const z = a.z + (b.z - a.z) * amount;
+    const heightAt = (nodeIndex: number): number =>
+      this.targetHeights[nodeIndex] ?? this.layout.cells[nodeIndex]?.height ?? CONSTELLATION_MIN_HEIGHT;
+    this.writeNodePosition(index, heightAt(index), this.nodeVectorA);
+    this.writeNodePosition(next, heightAt(next), this.nodeVectorB);
+    const ax = this.nodeVectorA.x;
+    const ay = this.nodeVectorA.y;
+    const az = this.nodeVectorA.z;
+    const x = ax + (this.nodeVectorB.x - ax) * amount;
+    const y = ay + (this.nodeVectorB.y - ay) * amount;
+    const z = az + (this.nodeVectorB.z - az) * amount;
+
     if (this.completedPath) {
       const attribute = this.completedPath.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
       if (attribute) {
         const colorAttribute = this.completedPath.geometry.getAttribute('color') as THREE.BufferAttribute | undefined;
         const trail = 30;
+        const row = this.layout.cells[index].row;
         let first = index;
-        while (first > 0 && this.layout.cells[first - 1].row === a.row && index - first + 1 < trail) first--;
+        while (first > 0 && this.layout.cells[first - 1].row === row && index - first + 1 < trail) first--;
         let written = 0;
         const total = Math.max(1, index - first + 1);
         for (let k = first; k <= index; k++) {
-          const cell = this.layout.cells[k];
           const brightness = Math.pow((k - first + 1) / total, 1.65);
-          attribute.setXYZ(written, cell.x, this.targetOrbitY(k), cell.z);
+          this.writeNodePosition(k, heightAt(k), this.nodeVectorA);
+          attribute.setXYZ(written, this.nodeVectorA.x, this.nodeVectorA.y, this.nodeVectorA.z);
           if (colorAttribute && this.accentColor) {
             colorAttribute.setXYZ(
               written,
@@ -793,6 +836,7 @@ export class TerrainSceneController {
         this.completedPath.geometry.setDrawRange(0, written);
       }
     }
+
     const pulse = 0.92 + Math.sin(now * 0.012) * 0.1;
     this.progressHead.position.set(x, y, z);
     this.progressHead.scale.setScalar(0.076 * pulse);
@@ -802,19 +846,43 @@ export class TerrainSceneController {
     this.progressHalo.visible = true;
   }
 
+  private updateIdleProgressHead(now: number): void {
+    if (!this.progressHead || !this.progressHalo || !this.nodeVectorA) return;
+    const index = this.count() - 1;
+    if (index < 0) return;
+    this.writeNodePosition(
+      index,
+      this.targetHeights[index] ?? this.layout.cells[index]?.height ?? CONSTELLATION_MIN_HEIGHT,
+      this.nodeVectorA,
+    );
+    const pulse = 0.9 + Math.sin(now * 0.004) * 0.12;
+    this.progressHead.position.copy(this.nodeVectorA);
+    this.progressHead.scale.setScalar(0.038 * pulse);
+    this.progressHalo.position.copy(this.nodeVectorA);
+    this.progressHalo.scale.setScalar(0.095 * pulse);
+  }
+
   private tick(now: number): void {
     this.frame = 0;
     if (!this.terrainGroup) return;
-    if (this.paused.value || !this.visible || document.hidden) return;
-    let changed = false;
+    if (this.paused.value || !this.visible || document.hidden) {
+      this.lastFrameTime = now;
+      return;
+    }
+
+    const delta = this.lastFrameTime ? Math.min(80, Math.max(0, now - this.lastFrameTime)) : 16.7;
+    this.lastFrameTime = now;
+    this.motionTime += delta;
+    let changed = true;
 
     if (this.coreMesh && this.coreGlow) {
-      this.coreWire?.rotation.set(0.28, -now * 0.00018, 0.12);
+      this.coreWire?.rotation.set(0.28, -this.motionTime * 0.00018, 0.12);
       const pulse = 1 + Math.sin(now * 0.0018) * 0.018;
-      this.coreMesh.rotation.y += 0.0038;
+      this.coreMesh.rotation.y = this.motionTime * 0.00024;
       this.coreMesh.scale.setScalar(pulse);
-      this.coreGlow.scale.setScalar(1.08 + Math.sin(now * 0.0018 + 0.8) * 0.05);
-      this.coreCorona?.scale.setScalar(1.72 + Math.sin(now * 0.0013 + 1.4) * 0.09);
+      this.coreCluster?.rotation.set(Math.sin(this.motionTime * 0.00021) * 0.16, -this.motionTime * 0.00032, 0);
+      this.coreGlow.scale.setScalar(0.72 + Math.sin(now * 0.0018 + 0.8) * 0.035);
+      this.coreCorona?.scale.setScalar(1.08 + Math.sin(now * 0.0013 + 1.4) * 0.06);
     }
     if (this.starField) this.starField.rotation.y = now * 0.000012;
     if (this.starFieldNear) this.starFieldNear.rotation.y = -now * 0.00002;
@@ -829,23 +897,28 @@ export class TerrainSceneController {
         this.heights.set(this.targetHeights);
         this.animating = false;
       }
-      this.updateInstances();
-      changed = true;
     }
 
+    let replayElapsed = 0;
+    let replayComplete = false;
     if (this.replaying) {
       const count = this.count();
-      const elapsed = now - this.replayStart;
-      let complete = elapsed >= REPLAY_DURATION;
+      replayElapsed = now - this.replayStart;
+      replayComplete = replayElapsed >= REPLAY_DURATION;
       for (let i = 0; i < count; i++) {
         const start = count <= 1 ? 0 : (i / (count - 1)) * (REPLAY_DURATION - REPLAY_NODE_RISE);
-        const progress = clamp01((elapsed - start) / REPLAY_NODE_RISE);
-        if (progress < 1) complete = false;
+        const progress = clamp01((replayElapsed - start) / REPLAY_NODE_RISE);
+        if (progress < 1) replayComplete = false;
         this.reveals[i] = progress;
         this.heights[i] = this.targetHeights[i];
       }
-      if (elapsed >= 0) this.updateProgressHead(elapsed / REPLAY_DURATION, now);
-      if (complete) {
+    }
+
+    this.updateInstances();
+
+    if (this.replaying) {
+      if (replayElapsed >= 0) this.updateProgressHead(replayElapsed / REPLAY_DURATION, now);
+      if (replayComplete) {
         this.reveals.fill(1);
         this.heights.set(this.targetHeights);
         this.replaying = false;
@@ -853,15 +926,10 @@ export class TerrainSceneController {
         if (this.progressHalo) this.progressHalo.visible = true;
         if (this.completedPath) this.completedPath.geometry.setDrawRange(0, 0);
       }
-      this.updateInstances();
-      changed = true;
     }
 
-    if (!this.replaying && this.progressHead?.visible && this.progressHalo) {
-      const pulse = 0.9 + Math.sin(now * 0.004) * 0.12;
-      this.progressHead.scale.setScalar(0.068 * pulse);
-      this.progressHalo.scale.setScalar(0.22 * pulse);
-      changed = true;
+    if (!this.replaying && this.progressHead?.visible) {
+      this.updateIdleProgressHead(now);
     }
 
     if (this.viewTween) {
@@ -885,20 +953,21 @@ export class TerrainSceneController {
     }
 
     if (!this.drag && this.selectedIndex === -1 && !this.viewTween && this.options.view.value === 'iso') {
-      this.terrainGroup.rotation.y = this.baseRotationY + Math.sin(now * 0.00042) * 0.055;
+      this.terrainGroup.rotation.y = this.baseRotationY + Math.sin(now * 0.00042) * 0.028;
       changed = true;
     }
     if (changed) this.updateTooltip();
     this.draw();
-    this.updateAdaptiveLabels();
-    this.frame = requestAnimationFrame(this.tick);
+    if (now - this.lastLabelUpdate > 120) this.updateAdaptiveLabels();
+    this.frame = requestAnimationFrame((time) => this.tick(time));
   }
 
   private resume(): void {
     if (this.frame) cancelAnimationFrame(this.frame);
     this.frame = 0;
     if (!this.paused.value && this.visible && !document.hidden && this.initialized) {
-      this.frame = requestAnimationFrame(this.tick);
+      this.lastFrameTime = performance.now();
+      this.frame = requestAnimationFrame((time) => this.tick(time));
     } else {
       this.draw();
       this.frame = requestAnimationFrame(() => {
@@ -1056,6 +1125,8 @@ export class TerrainSceneController {
       this.raycaster = new THREE.Raycaster();
       this.pointerNdc = new THREE.Vector2();
       this.scratchVector = new THREE.Vector3();
+      this.nodeVectorA = new THREE.Vector3();
+      this.nodeVectorB = new THREE.Vector3();
       this.fitDirection = new THREE.Vector3(0, 4.1, 10).normalize();
       this.fitCenter = new THREE.Vector3();
       this.lineColor = new THREE.Color();
@@ -1065,7 +1136,7 @@ export class TerrainSceneController {
       this.mutedColor = new THREE.Color();
       this.bgColor = new THREE.Color();
 
-      const nodeGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const nodeGeometry = new THREE.SphereGeometry(1, 12, 8);
       const nodeMaterial = new THREE.MeshBasicMaterial();
       nodeMaterial.toneMapped = false;
       this.nodeMesh = new THREE.InstancedMesh(nodeGeometry, nodeMaterial, CAPACITY);
@@ -1076,7 +1147,7 @@ export class TerrainSceneController {
       this.nodeMesh.renderOrder = 3;
       this.terrainGroup.add(this.nodeMesh);
 
-      const haloGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const haloGeometry = new THREE.SphereGeometry(1, 12, 8);
       const haloMaterial = new THREE.MeshBasicMaterial({
         transparent: true,
         opacity: 0.085,
@@ -1091,11 +1162,40 @@ export class TerrainSceneController {
       this.haloMesh.renderOrder = 4;
       this.terrainGroup.add(this.haloMesh);
 
-      const coreGeometry = new THREE.SphereGeometry(0.42, 48, 28);
-      const coreMaterial = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.04 });
+      const coreGeometry = new THREE.SphereGeometry(0.2, 40, 24);
+      const coreMaterial = new THREE.MeshStandardMaterial({
+        roughness: 0.24,
+        metalness: 0.06,
+        transparent: true,
+        opacity: 0.68,
+      });
       this.coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
       this.coreMesh.renderOrder = 0;
       this.terrainGroup.add(this.coreMesh);
+
+      const coreClusterGeometry = new THREE.SphereGeometry(1, 14, 10);
+      const coreClusterMaterial = new THREE.MeshStandardMaterial({ roughness: 0.22, metalness: 0.08 });
+      this.coreCluster = new THREE.InstancedMesh(coreClusterGeometry, coreClusterMaterial, 7);
+      const nucleons = [
+        [0, 0.006, 0, 0.074],
+        [0.071, 0.037, 0.018, 0.058],
+        [-0.067, 0.041, -0.018, 0.061],
+        [0.024, -0.066, 0.052, 0.057],
+        [-0.029, -0.061, -0.052, 0.059],
+        [0.012, 0.071, -0.055, 0.055],
+        [-0.018, -0.004, 0.074, 0.056],
+      ];
+      const nucleonDummy = new THREE.Object3D();
+      const white = new THREE.Color(1, 1, 1);
+      nucleons.forEach(([x, y, z, scale], index) => {
+        nucleonDummy.position.set(x, y, z);
+        nucleonDummy.scale.setScalar(scale);
+        nucleonDummy.updateMatrix();
+        this.coreCluster?.setMatrixAt(index, nucleonDummy.matrix);
+        this.coreCluster?.setColorAt(index, white);
+      });
+      this.coreCluster.renderOrder = 2;
+      this.terrainGroup.add(this.coreCluster);
 
       const glowCanvas = document.createElement('canvas');
       glowCanvas.width = 128;
@@ -1114,36 +1214,36 @@ export class TerrainSceneController {
       const coreGlowMaterial = new THREE.SpriteMaterial({
         map: glowTexture,
         transparent: true,
-        opacity: 0.54,
+        opacity: 0.38,
         depthWrite: false,
         depthTest: false,
         blending: THREE.AdditiveBlending,
       });
       coreGlowMaterial.toneMapped = false;
       this.coreGlow = new THREE.Sprite(coreGlowMaterial);
-      this.coreGlow.scale.setScalar(1.08);
+      this.coreGlow.scale.setScalar(0.72);
       this.coreGlow.renderOrder = 1;
       this.terrainGroup.add(this.coreGlow);
 
       const coreCoronaMaterial = new THREE.SpriteMaterial({
         map: glowTexture,
         transparent: true,
-        opacity: 0.24,
+        opacity: 0.17,
         depthWrite: false,
         depthTest: false,
         blending: THREE.AdditiveBlending,
       });
       coreCoronaMaterial.toneMapped = false;
       this.coreCorona = new THREE.Sprite(coreCoronaMaterial);
-      this.coreCorona.scale.setScalar(1.72);
+      this.coreCorona.scale.setScalar(1.08);
       this.coreCorona.renderOrder = 1;
       this.terrainGroup.add(this.coreCorona);
 
-      const coreWireGeometry = new THREE.SphereGeometry(0.472, 16, 10);
+      const coreWireGeometry = new THREE.SphereGeometry(0.235, 18, 12);
       const coreWireMaterial = new THREE.MeshBasicMaterial({
         wireframe: true,
         transparent: true,
-        opacity: 0.018,
+        opacity: 0.16,
         depthWrite: false,
       });
       this.coreWire = new THREE.Mesh(coreWireGeometry, coreWireMaterial);
@@ -1201,7 +1301,7 @@ export class TerrainSceneController {
       completedGeometry.setDrawRange(0, 0);
       const completedMaterial = new THREE.LineBasicMaterial({
         transparent: true,
-        opacity: 0.88,
+        opacity: 0.38,
         vertexColors: true,
         blending: THREE.AdditiveBlending,
       });
@@ -1210,15 +1310,7 @@ export class TerrainSceneController {
       this.completedPath.renderOrder = 2;
       this.terrainGroup.add(this.completedPath);
 
-      const futureGeometry = new THREE.BufferGeometry();
-      futureGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CAPACITY * 3), 3));
-      futureGeometry.setDrawRange(0, 0);
-      const futureMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.045 });
-      this.futurePath = new THREE.Line(futureGeometry, futureMaterial);
-      this.futurePath.renderOrder = 1;
-      this.terrainGroup.add(this.futurePath);
-
-      const progressGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const progressGeometry = new THREE.SphereGeometry(1, 12, 8);
       const progressMaterial = new THREE.MeshBasicMaterial();
       progressMaterial.toneMapped = false;
       this.progressHead = new THREE.Mesh(progressGeometry, progressMaterial);
@@ -1226,7 +1318,7 @@ export class TerrainSceneController {
       this.progressHead.renderOrder = 5;
       this.terrainGroup.add(this.progressHead);
 
-      const progressHaloGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const progressHaloGeometry = new THREE.SphereGeometry(1, 12, 8);
       const progressHaloMaterial = new THREE.MeshBasicMaterial({
         transparent: true,
         opacity: 0.28,
@@ -1265,6 +1357,8 @@ export class TerrainSceneController {
         haloMaterial,
         coreGeometry,
         coreMaterial,
+        coreClusterGeometry,
+        coreClusterMaterial,
         glowTexture,
         coreGlowMaterial,
         coreCoronaMaterial,
@@ -1276,8 +1370,6 @@ export class TerrainSceneController {
         nearStars.material,
         completedGeometry,
         completedMaterial,
-        futureGeometry,
-        futureMaterial,
         progressGeometry,
         progressMaterial,
         progressHaloGeometry,
@@ -1342,7 +1434,8 @@ export class TerrainSceneController {
         };
       };
       const onPointerMove = (event: PointerEvent): void => {
-        if (this.activePointers.has(event.pointerId)) this.activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (this.activePointers.has(event.pointerId))
+          this.activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
         if (this.pinch && this.activePointers.size >= 2) {
           const distance = pinchDistance();
           if (distance > 0 && this.pinch.distance > 0) {

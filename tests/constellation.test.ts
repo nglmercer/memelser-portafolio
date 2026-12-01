@@ -7,6 +7,10 @@ import {
   CONSTELLATION_MIN_HEIGHT,
   CONSTELLATION_NODE_MAX_RADIUS,
   CONSTELLATION_NODE_MIN_RADIUS,
+  CONSTELLATION_BASE_ANGULAR_SPEED,
+  CONSTELLATION_ACTIVITY_ANGULAR_SPEED,
+  CONSTELLATION_MAX_ORBIT_RADIUS,
+  CONSTELLATION_MIN_ORBIT_RADIUS,
   constellationHeightFor,
   constellationOrbitPoint,
   constellationScaleTicks,
@@ -30,14 +34,17 @@ describe('buildConstellationLayout', () => {
     expect(new Set(constellation.cells.map((cell) => `${cell.x}:${cell.y}:${cell.z}`)).size).toBe(365);
   });
 
-  it('arranges months as bounded orbital rings around a core', () => {
+  it('arranges months as centered orbital shells around a nucleus', () => {
     const months = new Set(constellation.cells.map((cell) => cell.date.slice(0, 7)));
     expect(constellation.rows).toBe(months.size);
+    const radiiByRow = new Map<number, number>();
     for (const cell of constellation.cells) {
-      const radial = Math.sqrt(cell.x * cell.x + cell.z * cell.z);
-      expect(radial).toBeGreaterThan(0.45);
-      expect(radial).toBeLessThan(2.1);
-      expect(Math.abs(cell.rowCenter)).toBeLessThan(1.3);
+      expect(cell.rowCenter).toBe(0);
+      expect(cell.orbitRadius).toBeGreaterThanOrEqual(CONSTELLATION_MIN_ORBIT_RADIUS);
+      expect(cell.orbitRadius).toBeLessThanOrEqual(CONSTELLATION_MAX_ORBIT_RADIUS + 1e-9);
+      const previousRadius = radiiByRow.get(cell.row);
+      if (previousRadius !== undefined) expect(cell.orbitRadius).toBeCloseTo(previousRadius);
+      else radiiByRow.set(cell.row, cell.orbitRadius);
       expect(Math.abs(cell.x)).toBeLessThanOrEqual(constellation.width / 2);
       expect(Math.abs(cell.z)).toBeLessThanOrEqual(constellation.depth / 2);
     }
@@ -48,15 +55,25 @@ describe('buildConstellationLayout', () => {
     for (let i = 1; i < directions.length; i++) expect(directions[i]).not.toBe(directions[i - 1]);
   });
 
-
-  it('uses tilted orbital planes around each month center', () => {
+  it('uses a small set of tilted orbital planes through the nucleus', () => {
     expect(constellationOrbitPoint(1, 0, 0.5, 0, 0)).toEqual([1, 0.5, 0]);
     const tilted = constellationOrbitPoint(1, Math.PI / 2, 0.5, Math.PI / 2, 0);
     expect(tilted[0]).toBeCloseTo(0);
     expect(tilted[1]).toBeCloseTo(-0.5);
     expect(tilted[2]).toBeCloseTo(0);
     const tilts = new Set(constellation.cells.map((cell) => `${cell.tiltX}:${cell.tiltZ}`));
-    expect(tilts.size).toBeGreaterThan(3);
+    expect(tilts.size).toBe(3);
+  });
+
+  it('gives electrons bounded signed orbital motion', () => {
+    for (const cell of constellation.cells) {
+      expect(Math.sign(cell.angularSpeed)).toBe(cell.direction);
+      const speed = Math.abs(cell.angularSpeed);
+      expect(speed).toBeGreaterThanOrEqual(CONSTELLATION_BASE_ANGULAR_SPEED);
+      expect(speed).toBeLessThanOrEqual(
+        CONSTELLATION_BASE_ANGULAR_SPEED + CONSTELLATION_ACTIVITY_ANGULAR_SPEED + 1e-12,
+      );
+    }
   });
 
   it('uses deterministic positions', () => {
