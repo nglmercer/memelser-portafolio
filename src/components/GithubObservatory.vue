@@ -1,5 +1,5 @@
 <template>
-  <div class="visual-loading" v-if="store.loading || store.error.value">
+  <div class="visual-loading" v-if="store.loading.value || store.error.value">
     <p id="github-data-status" role="status">{{ $t('loadingGithub') }}</p>
     <button
       v-if="store.error.value"
