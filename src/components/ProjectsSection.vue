@@ -133,6 +133,7 @@ import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { GithubStore } from '../composables/useGithub';
 import { showcaseContributions, showcaseProjects, type ShowcaseProject } from '../data/portfolio';
+import { formatNumber as formatNumberValue } from '../core/format';
 import { vReveal } from '../directives/reveal';
 import { vSpotlight } from '../directives/spotlight';
 
@@ -149,7 +150,7 @@ const contributionList = showcaseContributions;
 const repos = computed(() => new Map((props.store.data.value?.repos ?? []).map((repo) => [repo.name, repo])));
 
 function formatNumber(value: number): string {
-  return new Intl.NumberFormat(String(locale.value)).format(value);
+  return formatNumberValue(value, String(locale.value));
 }
 
 /** Live count from the GitHub snapshot, falling back to the last known value. */

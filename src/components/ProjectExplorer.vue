@@ -106,12 +106,13 @@
 import { computed } from 'vue';
 import { useI18n } from 'vue-i18n';
 import type { GithubStore } from '../composables/useGithub';
+import { formatNumber as formatNumberValue } from '../core/format';
 
 const props = defineProps<{ store: GithubStore }>();
 const { locale, t } = useI18n();
 
 function formatNumber(value: number): string {
-  return new Intl.NumberFormat(locale.value).format(value);
+  return formatNumberValue(value, locale.value);
 }
 
 const counter = computed(
