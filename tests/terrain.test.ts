@@ -110,6 +110,8 @@ describe('heightFor', () => {
     expect(heightFor(0, 100, 'log')).toBe(MIN_HEIGHT);
     expect(heightFor(100, 100, 'log')).toBe(MAX_HEIGHT);
     expect(heightFor(50, 100, 'linear')).toBe(MIN_HEIGHT + (MAX_HEIGHT - MIN_HEIGHT) * 0.5);
+    expect(heightFor(25, 100, 'sqrt')).toBeCloseTo(MIN_HEIGHT + (MAX_HEIGHT - MIN_HEIGHT) * 0.5);
+    expect(heightFor(10, 100, 'sqrt')).toBeGreaterThan(heightFor(10, 100, 'linear'));
     expect(heightFor(10, 100, 'log')).toBeGreaterThan(heightFor(10, 100, 'linear'));
     expect(heightFor(10, 0, 'linear')).toBe(MIN_HEIGHT);
   });
@@ -161,7 +163,7 @@ describe('monthMarks', () => {
 });
 
 describe('scaleTicks', () => {
-  it.each(['log', 'linear'] as const)('produces ordered ticks for %s scale', (scale) => {
+  it.each(['sqrt', 'log', 'linear'] as const)('produces ordered ticks for %s scale', (scale) => {
     const ticks = scaleTicks(123, scale);
     expect(ticks.length).toBeGreaterThanOrEqual(2);
     expect(ticks[0].count).toBe(0);

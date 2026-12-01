@@ -21,15 +21,21 @@ export const MIN_HEIGHT = 0.04;
 export const MAX_HEIGHT = 2.4;
 export const CELL_SPACING = 0.22;
 
-export type HeightScale = 'log' | 'linear';
+export type HeightScale = 'sqrt' | 'log' | 'linear';
 
-export function heightFor(count: number, max: number, scale: HeightScale = 'log'): number {
-  if (count === 0 || max === 0) return MIN_HEIGHT;
-  const ratio = scale === 'linear' ? count / max : Math.log1p(count) / Math.log1p(max);
-  return MIN_HEIGHT + (MAX_HEIGHT - MIN_HEIGHT) * ratio;
+export function heightRatio(count: number, max: number, scale: HeightScale = 'sqrt'): number {
+  if (count === 0 || max === 0) return 0;
+  if (scale === 'linear') return count / max;
+  if (scale === 'sqrt') return Math.sqrt(count / max);
+  return Math.log1p(count) / Math.log1p(max);
 }
 
-export function buildTerrain(days: ActivityDay[], scale: HeightScale = 'log'): Terrain {
+export function heightFor(count: number, max: number, scale: HeightScale = 'sqrt'): number {
+  if (count === 0 || max === 0) return MIN_HEIGHT;
+  return MIN_HEIGHT + (MAX_HEIGHT - MIN_HEIGHT) * heightRatio(count, max, scale);
+}
+
+export function buildTerrain(days: ActivityDay[], scale: HeightScale = 'sqrt'): Terrain {
   if (!days.length) return { cells: [], weeks: 0, max: 0, total: 0 };
   const firstWeekday = new Date(days[0].date + 'T12:00:00Z').getUTCDay();
   const max = Math.max(...days.map((d) => d.count), 0);

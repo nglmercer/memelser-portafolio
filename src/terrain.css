@@ -1,20 +1,46 @@
-/* 3D contribution terrain: surface, labels, HUD and toolbar. */
+/* 3D orbital contribution system: surface, labels, expandable statistics and grouped controls. */
 .terrain-surface {
+  position: relative;
   aspect-ratio: auto;
   height: 540px;
   max-height: none;
-  background: transparent;
   overflow: hidden;
-  border-radius: 20px;
+  /* The visualization is intentionally cinematic even when the page uses the light theme. */
+  --bg: #030713;
+  --surface: #091022;
+  --line: #2b3651;
+  --text: #eef4ff;
+  --muted: #96a4bd;
+  --control-bg: rgb(4 8 20 / 78%);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, #223049);
+  border-radius: 24px;
+  background:
+    radial-gradient(ellipse at 50% 46%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 45%),
+    radial-gradient(circle at 17% 16%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 30%),
+    radial-gradient(circle at 82% 78%, rgb(93 64 172 / 16%), transparent 39%),
+    radial-gradient(ellipse at 50% 115%, rgb(31 51 92 / 26%), transparent 54%),
+    linear-gradient(180deg, #071024 0%, #030713 58%, #01030a 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 5%),
+    inset 0 0 90px rgb(0 0 0 / 34%),
+    0 24px 80px rgb(0 0 0 / 34%);
 }
 #terrain {
-  filter: none;
-  cursor: grab;
+  position: relative;
+  z-index: 0;
+  display: block;
   width: 100%;
   height: 100%;
+  cursor: grab;
+  filter: none;
+  touch-action: none;
 }
 #terrain:active {
   cursor: grabbing;
+}
+#terrain:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 .terrain-fallback {
   display: none;
@@ -40,7 +66,10 @@
   width: 100%;
 }
 .terrain-stage:fullscreen {
-  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #02040c;
   padding: 20px var(--gutter);
 }
 .terrain-stage:fullscreen .terrain-surface {
@@ -49,40 +78,33 @@
   height: auto;
   max-height: none;
 }
-@media (max-width: 700px) {
-  .terrain-surface {
-    height: 420px;
-    max-width: none;
-  }
-  .terrain-caption {
-    flex-direction: column;
-  }
-}
 .terrain-label-layer {
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 2;
   overflow: hidden;
   pointer-events: none;
 }
 .terrain-axis-label {
-  font-size: 11px;
-  line-height: 1.2;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 72%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--control-bg) 82%, transparent);
   color: var(--muted);
+  font-size: 9px;
+  line-height: 1.2;
+  opacity: 0.76;
   white-space: nowrap;
   pointer-events: none;
-  text-shadow: 0 1px 6px var(--bg);
-}
-.terrain-axis-tick {
-  font-size: 10px;
-}
-.terrain-month-label,
-.terrain-weekday-label {
-  opacity: 0.9;
+  text-shadow: none;
+  backdrop-filter: blur(8px);
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease;
 }
 .terrain-tooltip {
   position: absolute;
-  z-index: 4;
+  z-index: 6;
   transform: translate(-50%, -120%);
   padding: 6px 9px;
   border: 1px solid var(--line);
@@ -95,73 +117,250 @@
   pointer-events: none;
   box-shadow: 0 8px 24px #0004;
 }
-#terrain:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 4px;
-}
-.terrain-hud {
+
+/* Expandable statistics card. */
+.terrain-stats-card {
   position: absolute;
   top: 12px;
   inset-inline-start: 12px;
-  z-index: 2;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  max-width: calc(100% - 24px);
-  pointer-events: none;
+  z-index: 4;
+  width: min(310px, calc(100% - 24px));
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 82%, transparent);
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--control-bg) 90%, transparent);
+  color: var(--text);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px color-mix(in srgb, var(--bg) 72%, transparent);
 }
-.terrain-stat {
+.terrain-stats-toggle {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px 20px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 12px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+.terrain-stats-toggle::-webkit-details-marker {
+  display: none;
+}
+.terrain-stats-toggle::marker {
+  content: "";
+}
+.terrain-stats-toggle:hover,
+.terrain-stats-toggle:focus-visible {
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+}
+.terrain-stats-copy {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+  text-align: start;
+}
+.terrain-stats-copy small {
+  color: var(--muted);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.terrain-stats-total {
   display: flex;
   align-items: baseline;
-  gap: 5px;
-  padding: 5px 8px;
-  border: 1px solid var(--line);
+  gap: 6px;
+  min-width: 0;
+}
+.terrain-stats-total strong {
+  overflow: hidden;
+  font-family: var(--display);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.terrain-stats-total em {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  font-style: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.terrain-stats-meter {
+  display: block;
+  height: 5px;
+  overflow: hidden;
   border-radius: 999px;
-  background: var(--control-bg);
-  backdrop-filter: blur(10px);
-  font-size: 0.75rem;
+  background: color-mix(in srgb, var(--line) 55%, transparent);
+}
+.terrain-stats-meter i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--line), var(--accent) 72%, var(--text));
+}
+.terrain-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+.terrain-stats-card[open] .terrain-chevron,
+.terrain-controls-open .terrain-options-trigger .terrain-chevron {
+  transform: rotate(180deg);
+}
+.terrain-stats-body {
+  padding: 11px 12px 12px;
+  border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+}
+.terrain-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+}
+.terrain-stats-grid > div {
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 54%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--surface) 58%, transparent);
+}
+.terrain-stats-grid dt {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 0.625rem;
+  line-height: 1.2;
+}
+.terrain-stats-grid dd {
+  margin: 0;
+  overflow: hidden;
+  font-size: 0.78rem;
+  font-weight: 650;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.terrain-card-legend {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  color: var(--muted);
   line-height: 1.1;
 }
-.terrain-stat strong {
-  font-weight: 650;
-  font-size: 0.8125rem;
+.terrain-card-legend-caption {
+  font-size: 0.625rem;
+  letter-spacing: 0.02em;
 }
-.terrain-stat small {
-  color: var(--muted);
-  font-size: 0.68rem;
+.terrain-card-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
 }
-.terrain-toolbar {
+.terrain-card-legend-row i {
+  display: block;
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--line), var(--accent) 72%, var(--text));
+}
+
+/* Minimized quick actions and grouped options panel. */
+.terrain-controls {
   position: absolute;
   bottom: 12px;
   left: 50%;
-  z-index: 3;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(460px, calc(100% - 20px));
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.terrain-controls > * {
+  pointer-events: auto;
+}
+.terrain-quick-actions {
   display: flex;
   align-items: center;
-  gap: 2px;
-  max-width: calc(100% - 20px);
+  gap: 3px;
+  max-width: 100%;
   padding: 3px;
-  border: 1px solid var(--line);
+  border: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
   border-radius: 999px;
-  background: var(--control-bg);
-  backdrop-filter: blur(12px);
-  transform: translateX(-50%);
-  box-shadow: 0 8px 24px #0002;
+  background: color-mix(in srgb, var(--control-bg) 92%, transparent);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--bg) 70%, transparent);
+}
+.terrain-controls-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
+  border-radius: 18px;
+  background: color-mix(in srgb, var(--control-bg) 94%, transparent);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 14px 42px color-mix(in srgb, var(--bg) 76%, transparent);
+}
+.terrain-control-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 6px 7px;
+  border: 1px solid color-mix(in srgb, var(--line) 52%, transparent);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--surface) 54%, transparent);
+}
+.terrain-control-period {
+  grid-column: 1 / -1;
+}
+.terrain-control-label {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.terrain-control-buttons {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  flex: 0 0 auto;
 }
 .terrain-select-wrap {
   display: flex;
   align-items: center;
   gap: 5px;
-  height: 34px;
-  padding-inline: 6px 2px;
+  height: 32px;
+  padding-inline: 5px 2px;
   color: var(--muted);
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .terrain-select-wrap .icon {
   width: 16px;
   height: 16px;
 }
 .terrain-select-wrap select {
-  max-width: 126px;
+  max-width: 150px;
   height: 30px;
   padding: 0 2px;
   border: 0;
@@ -175,20 +374,6 @@
   outline: 2px solid var(--accent);
   outline-offset: 2px;
   border-radius: 6px;
-}
-.terrain-divider {
-  width: 1px;
-  height: 22px;
-  margin: 0 3px;
-  background: var(--line);
-  flex: 0 0 auto;
-}
-.terrain-view-group {
-  display: flex;
-  align-items: center;
-  gap: 1px;
-  padding: 0;
-  border-inline: 1px solid var(--line);
 }
 .terrain-tool {
   position: relative;
@@ -207,12 +392,41 @@
   width: 17px;
   height: 17px;
 }
+.terrain-scale-glyph {
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-transform: uppercase;
+}
 .terrain-tool:hover,
 .terrain-tool:focus-visible {
   color: var(--text);
   background: var(--surface);
 }
 .terrain-tool[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface);
+}
+.terrain-options-trigger {
+  display: flex;
+  width: auto;
+  padding-inline: 10px;
+  gap: 6px;
+  border-radius: 999px;
+  color: var(--text);
+}
+.terrain-options-trigger span {
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+.terrain-options-trigger .terrain-chevron {
+  width: 14px;
+  height: 14px;
+}
+.terrain-options-trigger:hover,
+.terrain-options-trigger:focus-visible,
+.terrain-controls-open .terrain-options-trigger {
   color: var(--accent);
   background: var(--surface);
 }
@@ -246,16 +460,6 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
-.terrain-toolbar > .terrain-tool:last-child[data-tooltip]::after {
-  left: auto;
-  right: auto;
-  inset-inline-end: -4px;
-  transform: translate(0, 4px);
-}
-.terrain-toolbar > .terrain-tool:last-child[data-tooltip]:hover::after,
-.terrain-toolbar > .terrain-tool:last-child[data-tooltip]:focus-visible::after {
-  transform: translate(0, 0);
-}
 [dir="rtl"] .terrain-tool[data-tooltip]::after {
   transform: translate(50%, 4px);
 }
@@ -263,36 +467,64 @@
 [dir="rtl"] .terrain-tool[data-tooltip]:focus-visible::after {
   transform: translate(50%, 0);
 }
+
 @media (max-width: 700px) {
-  .terrain-hud {
+  .terrain-surface {
+    height: 430px;
+    max-width: none;
+  }
+  .terrain-caption {
+    flex-direction: column;
+  }
+  .terrain-stats-card {
     top: 9px;
     inset-inline-start: 9px;
-    gap: 4px;
+    width: min(286px, calc(100% - 18px));
   }
-  .terrain-stat {
-    padding: 4px 7px;
+  .terrain-stats-toggle {
+    grid-template-columns: minmax(0, 1fr) 42px 18px;
+    padding: 9px 10px;
   }
-  .terrain-stat-best,
-  .terrain-stat-longest {
-    display: none;
-  }
-  .terrain-toolbar {
+  .terrain-controls {
     bottom: 9px;
+    width: min(430px, calc(100% - 16px));
+  }
+}
+@media (max-width: 520px) {
+  .terrain-controls-panel {
+    grid-template-columns: 1fr;
+    max-height: 46vh;
+    overflow-y: auto;
+  }
+  .terrain-control-period {
+    grid-column: auto;
+  }
+  .terrain-control-label {
+    max-width: 92px;
+  }
+  .terrain-options-trigger span {
+    font-size: 0.74rem;
+  }
+  .terrain-stats-grid {
+    gap: 6px;
   }
 }
 @media (max-width: 420px) {
-  .terrain-toolbar {
-    justify-content: flex-start;
-    overflow-x: auto;
-    scrollbar-width: none;
+  .terrain-stats-card {
+    width: calc(100% - 18px);
   }
-  .terrain-toolbar::-webkit-scrollbar {
+  .terrain-stats-toggle {
+    grid-template-columns: minmax(0, 1fr) 18px;
+  }
+  .terrain-stats-meter {
     display: none;
   }
-  .terrain-select-wrap select {
-    max-width: 126px;
+  .terrain-control-group {
+    align-items: flex-start;
+    flex-direction: column;
   }
-  .terrain-stat-streak {
-    display: none;
+  .terrain-control-buttons,
+  .terrain-select-wrap {
+    align-self: flex-end;
   }
 }

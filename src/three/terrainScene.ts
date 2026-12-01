@@ -3,18 +3,13 @@ import type { CSS2DObject, CSS2DRenderer } from 'three/addons/renderers/CSS2DRen
 import type { Ref } from 'vue';
 import type { ActivityDay } from '../core/activityRange';
 import {
-  buildTerrain,
-  cellPosition,
-  CELL_SPACING,
-  MAX_HEIGHT,
-  MIN_HEIGHT,
-  monthMarks,
-  moveSelection,
-  scaleTicks,
-  type HeightScale,
-  type Terrain,
-  type TerrainCell,
-} from './terrainModel';
+  buildConstellationLayout,
+  CONSTELLATION_MIN_HEIGHT,
+  type ConstellationLayout,
+  constellationOrbitPoint,
+  type ConstellationNode,
+} from './constellationModel';
+import { moveSelection, type HeightScale, type TerrainCell } from './terrainModel';
 
 export type TerrainView = 'iso' | 'top' | 'side';
 
@@ -36,25 +31,25 @@ export interface TerrainSceneDeps {
   tooltip: Ref<{ x: number; y: number } | null>;
 }
 
-const CAPACITY = 371;
-const DEFAULT_ROTATION_X = 0.35;
-const DEFAULT_ROTATION_Y = -0.55;
-const GRID_SCALE = 0.78;
-const FIT_WEEKS = 53;
-const FIT_MARGIN = 0.84;
-const MIN_ZOOM = 0.8;
-const MAX_ZOOM = 1.6;
-const CLOSE_LABEL_ZOOM = 0.82;
-const CAP_THICKNESS = 0.014;
+const CAPACITY = 384;
+const DEFAULT_ROTATION_X = 0.34;
+const DEFAULT_ROTATION_Y = -0.58;
+const GRID_SCALE = 0.9;
+const FIT_MARGIN = 0.9;
+const MIN_ZOOM = 0.42;
+const MAX_ZOOM = 2.25;
+const ZOOM_IN_STEP = 0.82;
+const ZOOM_OUT_STEP = 1.22;
+const CLOSE_LABEL_ZOOM = 0.72;
+const REPLAY_DURATION = 4200;
+const REPLAY_NODE_RISE = 460;
 const VIEW_ROTATIONS: Record<TerrainView, { x: number; y: number }> = {
   iso: { x: DEFAULT_ROTATION_X, y: DEFAULT_ROTATION_Y },
   top: { x: Math.atan2(10, 5.5), y: 0 },
-  // Align the weekday depth axis with the camera ray. The x axis (weeks) stays
-  // horizontal while the seven rows overlap into one readable skyline profile.
-  side: { x: -Math.atan2(5.5, 10), y: 0 },
+  side: { x: -Math.atan2(4.4, 10), y: 0 },
 };
 
-type SceneLabelKind = 'month' | 'scale' | 'weekday';
+type SceneLabelKind = 'month' | 'scale';
 
 interface SceneLabel {
   object: CSS2DObject;
@@ -62,8 +57,22 @@ interface SceneLabel {
   monthIndex: number;
 }
 
+function clamp01(value: number): number {
+  return Math.max(0, Math.min(1, value));
+}
+
 function easeOutCubic(t: number): number {
   return 1 - Math.pow(1 - t, 3);
+}
+
+function easeOutBack(t: number): number {
+  const c1 = 1.35;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+}
+
+function emptyConstellation(): ConstellationLayout {
+  return { cells: [], weeks: 0, max: 0, total: 0, rows: 0, columns: 0, width: 0, depth: 0 };
 }
 
 export class TerrainSceneController {
@@ -84,45 +93,58 @@ export class TerrainSceneController {
   private sceneRef: THREE.Scene | null = null;
   private cameraRef: THREE.PerspectiveCamera | null = null;
   private terrainGroup: THREE.Group | null = null;
-  private mesh: THREE.InstancedMesh | null = null;
-  private capMesh: THREE.InstancedMesh | null = null;
-  private plate: THREE.Mesh | null = null;
+  private nodeMesh: THREE.InstancedMesh | null = null;
+  private haloMesh: THREE.InstancedMesh | null = null;
+  private completedPath: THREE.Line | null = null;
+  private futurePath: THREE.Line | null = null;
+  private progressHead: THREE.Mesh | null = null;
+  private progressHalo: THREE.Mesh | null = null;
   private dummy: THREE.Object3D | null = null;
   private raycaster: THREE.Raycaster | null = null;
   private pointerNdc: THREE.Vector2 | null = null;
   private scratchVector: THREE.Vector3 | null = null;
   private marker: THREE.Line | null = null;
+  private selectionRing: THREE.Mesh | null = null;
   private frame = 0;
   private visible = true;
   private drag: { x: number; y: number; startX: number; startY: number; pointerType: string } | null = null;
+  private activePointers = new Map<number, { x: number; y: number }>();
+  private pinch: { distance: number; zoomFactor: number } | null = null;
   private cleanup: (() => void) | null = null;
   private disposed = false;
   private initialized = false;
-  private terrain: Terrain = { cells: [], weeks: 0, max: 0, total: 0 };
+  private layout: ConstellationLayout = emptyConstellation();
   private selectedIndex = -1;
   private pinnedSelection = false;
   private baseRotationX = DEFAULT_ROTATION_X;
   private baseRotationY = DEFAULT_ROTATION_Y;
+  private coreMesh: THREE.Mesh | null = null;
+  private coreGlow: THREE.Sprite | null = null;
+  private coreWire: THREE.Mesh | null = null;
+  private coreCorona: THREE.Sprite | null = null;
+  private starField: THREE.Points | null = null;
+  private starFieldNear: THREE.Points | null = null;
   private heights = new Float32Array(CAPACITY);
   private targetHeights = new Float32Array(CAPACITY);
   private startHeights = new Float32Array(CAPACITY);
+  private reveals = new Float32Array(CAPACITY);
   private animationStart = 0;
   private animating = false;
   private replaying = false;
   private replayStart = 0;
+  private replayFallback = 0;
   private introPlayed = false;
-  private baseColors: THREE.Color[] = [];
   private lineColor: THREE.Color | null = null;
   private accentColor: THREE.Color | null = null;
   private textColor: THREE.Color | null = null;
   private surfaceColor: THREE.Color | null = null;
+  private mutedColor: THREE.Color | null = null;
+  private bgColor: THREE.Color | null = null;
   private fitCenter: THREE.Vector3 | null = null;
   private fitDirection: THREE.Vector3 | null = null;
   private fitCorners: THREE.Vector3[] = [];
-  private fitRotationX = DEFAULT_ROTATION_X;
-  private fitRotationY = DEFAULT_ROTATION_Y;
-  private fittedDistance = 12;
-  private cameraDistance = 12;
+  private fittedDistance = 10;
+  private cameraDistance = 10;
   private zoomFactor = 1;
   private hostWidth = 1;
   private hostHeight = 1;
@@ -138,8 +160,8 @@ export class TerrainSceneController {
   } | null = null;
   private zoomTween: { start: number; duration: number; from: number; to: number } | null = null;
   private labelObjects: SceneLabel[] = [];
-  private axisObjects: THREE.Object3D[] = [];
-  private axisMaterials: THREE.LineBasicMaterial[] = [];
+  private guideObjects: THREE.Object3D[] = [];
+  private guideMaterials: THREE.LineBasicMaterial[] = [];
   private disposables: { dispose: () => void }[] = [];
 
   constructor(deps: TerrainSceneDeps) {
@@ -162,35 +184,51 @@ export class TerrainSceneController {
     }
   }
 
-  private plateWidth(): number {
-    return Math.max(this.terrain.weeks * CELL_SPACING + 0.18, 7 * CELL_SPACING + 0.18);
+  private count(): number {
+    return Math.min(this.layout.cells.length, CAPACITY);
   }
 
-  private plateDepth(): number {
-    return 7 * CELL_SPACING + 0.18;
+  private displayHeight(index: number): number {
+    const reveal = easeOutCubic(clamp01(this.reveals[index] ?? 1));
+    return Math.max(0.001, (this.heights[index] ?? CONSTELLATION_MIN_HEIGHT) * reveal);
   }
 
-  private updatePlate(): void {
-    if (!this.plate) return;
-    this.plate.scale.set(this.plateWidth(), 0.035, this.plateDepth());
+  private orbitY(index: number, height: number): number {
+    const cell = this.layout.cells[index];
+    return (cell?.y ?? 0) + Math.max(0, height - CONSTELLATION_MIN_HEIGHT) * 0.12;
+  }
+
+  private displayOrbitY(index: number): number {
+    return this.orbitY(index, this.displayHeight(index));
+  }
+
+  private targetOrbitY(index: number): number {
+    const cell = this.layout.cells[index];
+    return this.orbitY(index, this.targetHeights[index] ?? cell?.height ?? CONSTELLATION_MIN_HEIGHT);
   }
 
   private updateMarker(): void {
     if (!this.marker || !this.threeModule) return;
     const attribute = this.marker.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
     if (!attribute) return;
-    if (this.selectedIndex < 0 || !this.terrain.cells[this.selectedIndex]) {
+    if (this.selectedIndex < 0 || !this.layout.cells[this.selectedIndex]) {
       this.marker.visible = false;
+      if (this.selectionRing) this.selectionRing.visible = false;
       attribute.needsUpdate = true;
       return;
     }
-    const cell = this.terrain.cells[this.selectedIndex];
-    const [x, z] = cellPosition(cell, this.terrain.weeks);
-    const top = (this.heights[this.selectedIndex] ?? cell.height) + 0.34;
-    attribute.setXYZ(0, x, 0, z);
-    attribute.setXYZ(1, x, top, z);
+    const cell = this.layout.cells[this.selectedIndex];
+    const top = this.displayOrbitY(this.selectedIndex) + 0.16;
+    attribute.setXYZ(0, cell.x * 0.82, cell.y * 0.82, cell.z * 0.82);
+    attribute.setXYZ(1, cell.x, top, cell.z);
     attribute.needsUpdate = true;
     this.marker.visible = true;
+    if (this.selectionRing) {
+      this.selectionRing.position.set(cell.x, this.displayOrbitY(this.selectedIndex), cell.z);
+      this.selectionRing.rotation.set(cell.tiltX, 0, cell.tiltZ);
+      this.selectionRing.scale.set(cell.radius * 2.5, 1, cell.radius * 2.5);
+      this.selectionRing.visible = true;
+    }
   }
 
   private updateTooltip(): void {
@@ -200,15 +238,14 @@ export class TerrainSceneController {
       !this.cameraRef ||
       !this.terrainGroup ||
       this.selectedIndex < 0 ||
-      !this.terrain.cells[this.selectedIndex]
+      !this.layout.cells[this.selectedIndex]
     ) {
       this.tooltip.value = null;
       return;
     }
-    const cell = this.terrain.cells[this.selectedIndex];
-    const [x, z] = cellPosition(cell, this.terrain.weeks);
+    const cell = this.layout.cells[this.selectedIndex];
     if (!this.scratchVector) return;
-    this.scratchVector.set(x, this.heights[this.selectedIndex] ?? cell.height, z);
+    this.scratchVector.set(cell.x, this.displayOrbitY(this.selectedIndex), cell.z);
     this.terrainGroup.localToWorld(this.scratchVector);
     this.scratchVector.project(this.cameraRef);
     this.tooltip.value = {
@@ -217,84 +254,137 @@ export class TerrainSceneController {
     };
   }
 
-  private updateInstances(): void {
-    if (!this.mesh || !this.dummy) return;
-    const count = Math.min(this.terrain.cells.length, CAPACITY);
-    this.mesh.count = count;
-    if (this.capMesh) this.capMesh.count = count;
+  private updateFuturePath(): void {
+    if (!this.futurePath) return;
+    const attribute = this.futurePath.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
+    if (!attribute) return;
+    const count = this.count();
     for (let i = 0; i < count; i++) {
-      const cell = this.terrain.cells[i];
-      const [x, z] = cellPosition(cell, this.terrain.weeks);
-      const height = Math.max(0.001, this.heights[i] ?? cell.height);
-      this.dummy.position.set(x, 0, z);
-      this.dummy.scale.set(1, height, 1);
-      this.dummy.updateMatrix();
-      this.mesh.setMatrixAt(i, this.dummy.matrix);
-      if (this.capMesh) {
-        this.dummy.position.set(x, height + CAP_THICKNESS / 2, z);
-        this.dummy.scale.set(1, 1, 1);
-        this.dummy.updateMatrix();
-        this.capMesh.setMatrixAt(i, this.dummy.matrix);
-      }
+      const cell = this.layout.cells[i];
+      attribute.setXYZ(i, cell.x, this.targetOrbitY(i), cell.z);
     }
-    this.mesh.instanceMatrix.needsUpdate = true;
-    if (this.capMesh) this.capMesh.instanceMatrix.needsUpdate = true;
-    this.updatePlate();
+    attribute.needsUpdate = true;
+    this.futurePath.geometry.setDrawRange(0, count);
+  }
+
+  private updateInstances(): void {
+    if (!this.nodeMesh || !this.haloMesh || !this.dummy) return;
+    const count = this.count();
+    this.nodeMesh.count = count;
+    this.haloMesh.count = count;
+    let visiblePathCount = 0;
+
+    for (let i = 0; i < count; i++) {
+      const cell = this.layout.cells[i];
+      const reveal = clamp01(this.reveals[i] ?? 1);
+      const orbitY = this.displayOrbitY(i);
+      const importance = 0.88 + Math.sqrt(cell.intensity) * 0.28;
+      let nodeScale = Math.max(0, cell.radius * importance * easeOutBack(reveal));
+      if (i === this.selectedIndex) nodeScale *= 1.32;
+      if (reveal > 0.02) visiblePathCount = i + 1;
+
+      this.dummy.rotation.set(0, 0, 0);
+      this.dummy.position.set(cell.x, orbitY, cell.z);
+      this.dummy.scale.set(nodeScale, nodeScale, nodeScale);
+      this.dummy.updateMatrix();
+      this.nodeMesh.setMatrixAt(i, this.dummy.matrix);
+
+      const haloScale = nodeScale * (1.22 + cell.intensity * 0.42);
+      this.dummy.scale.set(haloScale, haloScale, haloScale);
+      this.dummy.updateMatrix();
+      this.haloMesh.setMatrixAt(i, this.dummy.matrix);
+    }
+
+    this.nodeMesh.instanceMatrix.needsUpdate = true;
+    this.haloMesh.instanceMatrix.needsUpdate = true;
+
+    if (this.completedPath) this.completedPath.geometry.setDrawRange(0, 0);
+
     this.updateMarker();
     this.updateTooltip();
   }
 
   private applyColors(): void {
-    if (!this.mesh || !this.lineColor || !this.accentColor || !this.textColor || !this.surfaceColor) return;
+    if (
+      !this.nodeMesh ||
+      !this.haloMesh ||
+      !this.lineColor ||
+      !this.accentColor ||
+      !this.textColor ||
+      !this.surfaceColor ||
+      !this.mutedColor ||
+      !this.bgColor
+    )
+      return;
     const styles = getComputedStyle(document.documentElement);
     this.lineColor.set(styles.getPropertyValue('--line').trim() || '#30332b');
     this.accentColor.set(styles.getPropertyValue('--accent').trim() || '#d0ff71');
     this.textColor.set(styles.getPropertyValue('--text').trim() || '#f3f4ec');
     this.surfaceColor.set(styles.getPropertyValue('--surface').trim() || '#171916');
+    this.mutedColor.set(styles.getPropertyValue('--muted').trim() || '#a2a69b');
+    this.bgColor.set(styles.getPropertyValue('--bg').trim() || '#10110f');
+
     const line = this.lineColor;
     const accent = this.accentColor;
-    const surface = this.surfaceColor;
     const text = this.textColor;
-    this.baseColors = this.terrain.cells.map((_, i) => {
-      const ratio = Math.max(
-        0,
-        Math.min(1, ((this.targetHeights[i] ?? MIN_HEIGHT) - MIN_HEIGHT) / (MAX_HEIGHT - MIN_HEIGHT)),
-      );
-      return line.clone().lerp(accent, ratio);
-    });
-    for (let i = 0; i < Math.min(this.terrain.cells.length, CAPACITY); i++) {
-      const color = this.baseColors[i].clone();
-      const capColor = this.baseColors[i].clone().lerp(text, 0.18);
+    const surface = this.surfaceColor;
+    const muted = this.mutedColor;
+    const bg = this.bgColor;
+
+    for (let i = 0; i < this.count(); i++) {
+      const cell = this.layout.cells[i];
+      const ratio = cell.intensity;
+      const brightness = Math.sqrt(ratio);
+      const color =
+        cell.count === 0
+          ? muted.clone().lerp(bg, 0.7)
+          : line.clone().lerp(accent, 0.28 + brightness * 0.6).lerp(text, brightness * 0.16);
+      const haloColor = accent.clone().lerp(text, 0.18).lerp(bg, cell.count === 0 ? 0.68 : 0);
+
       if (this.selectedIndex >= 0) {
         if (i === this.selectedIndex) {
-          color.lerp(text, 0.62);
-          capColor.lerp(text, 0.62);
+          color.lerp(text, 0.58);
+          haloColor.set(text);
         } else {
-          color.lerp(surface, 0.45);
-          capColor.lerp(surface, 0.45);
+          color.lerp(bg, 0.48);
+          haloColor.lerp(bg, 0.58);
         }
       }
-      this.mesh.setColorAt(i, color);
-      this.capMesh?.setColorAt(i, capColor);
+
+      this.nodeMesh.setColorAt(i, color);
+      this.haloMesh.setColorAt(i, haloColor);
     }
-    if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
-    if (this.capMesh?.instanceColor) this.capMesh.instanceColor.needsUpdate = true;
-    if (this.plate) {
-      const material = this.plate.material as THREE.MeshStandardMaterial;
-      material.color.set(styles.getPropertyValue('--surface').trim() || '#171916');
+
+    if (this.nodeMesh.instanceColor) this.nodeMesh.instanceColor.needsUpdate = true;
+    if (this.haloMesh.instanceColor) this.haloMesh.instanceColor.needsUpdate = true;
+
+    for (const material of this.guideMaterials) {
+      const ringIndex = typeof material.userData.ringIndex === 'number' ? material.userData.ringIndex : 0;
+      const depth = (ringIndex % 5) / 4;
+      material.color.copy(line.clone().lerp(accent, 0.22 + depth * 0.16).lerp(text, 0.05));
     }
-    for (const material of this.axisMaterials) {
-      material.color.set(styles.getPropertyValue('--line').trim() || '#30332b');
+    if (this.coreMesh) {
+      const material = this.coreMesh.material as THREE.MeshStandardMaterial;
+      material.color.copy(surface.clone().lerp(accent, 0.32).lerp(text, 0.04));
+      material.emissive.copy(accent.clone().lerp(bg, 0.35));
+      material.emissiveIntensity = 0.55;
     }
-    if (this.marker)
-      (this.marker.material as THREE.LineBasicMaterial).color.set(
-        styles.getPropertyValue('--text').trim() || '#f3f4ec',
-      );
+        if (this.coreGlow) (this.coreGlow.material as THREE.SpriteMaterial).color.copy(accent.clone().lerp(text, 0.32));
+    if (this.coreCorona) (this.coreCorona.material as THREE.SpriteMaterial).color.copy(accent.clone().lerp(bg, 0.12));
+    if (this.coreWire) (this.coreWire.material as THREE.MeshBasicMaterial).color.copy(accent.clone().lerp(text, 0.18));
+        if (this.starField) (this.starField.material as THREE.PointsMaterial).color.copy(muted.clone().lerp(text, 0.42));
+    if (this.starFieldNear) (this.starFieldNear.material as THREE.PointsMaterial).color.copy(accent.clone().lerp(text, 0.42));
+    if (this.completedPath) (this.completedPath.material as THREE.LineBasicMaterial).color.setRGB(1, 1, 1);
+    if (this.futurePath) (this.futurePath.material as THREE.LineBasicMaterial).color.copy(muted.clone().lerp(bg, 0.22));
+    if (this.progressHead) (this.progressHead.material as THREE.MeshBasicMaterial).color.copy(accent.clone().lerp(text, 0.12));
+    if (this.progressHalo) (this.progressHalo.material as THREE.MeshBasicMaterial).color.copy(accent);
+    if (this.marker) (this.marker.material as THREE.LineBasicMaterial).color.copy(text);
+    if (this.selectionRing) (this.selectionRing.material as THREE.MeshBasicMaterial).color.copy(accent);
   }
 
-  private clearAxes(): void {
-    if (this.terrainGroup) for (const object of this.axisObjects) this.terrainGroup.remove(object);
-    for (const object of this.axisObjects) {
+  private clearGuides(): void {
+    if (this.terrainGroup) for (const object of this.guideObjects) this.terrainGroup.remove(object);
+    for (const object of this.guideObjects) {
       object.traverse((child) => {
         const line = child as THREE.Line;
         line.geometry?.dispose();
@@ -303,31 +393,22 @@ export class TerrainSceneController {
         else material?.dispose();
       });
     }
-    this.axisObjects = [];
-    this.axisMaterials = [];
+    this.guideObjects = [];
+    this.guideMaterials = [];
     if (this.terrainGroup) for (const label of this.labelObjects) this.terrainGroup.remove(label.object);
     for (const label of this.labelObjects) label.object.element.remove();
     this.labelObjects = [];
   }
 
-  private addAxisLine(points: THREE.Vector3[], opacity: number): void {
+  private addGuideSegments(points: THREE.Vector3[], opacity: number, ringIndex = 0): void {
     if (!this.threeModule || !this.terrainGroup) return;
     const geometry = new this.threeModule.BufferGeometry().setFromPoints(points);
     const material = new this.threeModule.LineBasicMaterial({ transparent: true, opacity });
-    const line = new this.threeModule.Line(geometry, material);
-    this.terrainGroup.add(line);
-    this.axisObjects.push(line);
-    this.axisMaterials.push(material);
-  }
-
-  private addAxisSegments(points: THREE.Vector3[], opacity: number): void {
-    if (!this.threeModule || !this.terrainGroup) return;
-    const geometry = new this.threeModule.BufferGeometry().setFromPoints(points);
-    const material = new this.threeModule.LineBasicMaterial({ transparent: true, opacity });
+    material.userData.ringIndex = ringIndex;
     const line = new this.threeModule.LineSegments(geometry, material);
     this.terrainGroup.add(line);
-    this.axisObjects.push(line);
-    this.axisMaterials.push(material);
+    this.guideObjects.push(line);
+    this.guideMaterials.push(material);
   }
 
   private addLabel(
@@ -355,167 +436,92 @@ export class TerrainSceneController {
     const host = this.hostRef.value;
     if (!host || !this.cameraRef || !this.terrainGroup || !this.scratchVector) return;
     const fadeCloseLabels = this.zoomFactor <= CLOSE_LABEL_ZOOM;
-    const monthLabels: { label: SceneLabel; center: number; left: number; right: number }[] = [];
+    const monthLabels: { label: SceneLabel; center: number; centerY: number; left: number; right: number; top: number; bottom: number }[] = [];
 
     this.terrainGroup.updateMatrixWorld(true);
     for (const label of this.labelObjects) {
       const element = label.object.element;
-      if (label.kind === 'scale' || label.kind === 'weekday') {
-        element.style.opacity = fadeCloseLabels ? '0' : '';
-      }
+      if (label.kind === 'scale') element.style.opacity = fadeCloseLabels ? '0' : '';
       if (label.kind !== 'month') continue;
       label.object.getWorldPosition(this.scratchVector);
       this.scratchVector.project(this.cameraRef);
       const center = ((this.scratchVector.x + 1) / 2) * host.clientWidth;
       const width = element.getBoundingClientRect().width || element.offsetWidth || 34;
+      const height = element.getBoundingClientRect().height || element.offsetHeight || 18;
+      const centerY = ((1 - this.scratchVector.y) / 2) * host.clientHeight;
       monthLabels.push({
         label,
         center,
+        centerY,
         left: center - width / 2,
         right: center + width / 2,
+        top: centerY - height / 2,
+        bottom: centerY + height / 2,
       });
     }
 
     if (!monthLabels.length) return;
-    const gap = host.clientWidth < 500 ? 44 : 34;
-    const firstIndex = Math.min(...monthLabels.map((item) => item.label.monthIndex));
-    const lastIndex = Math.max(...monthLabels.map((item) => item.label.monthIndex));
-    const sideView = this.options.view.value === 'side';
-    const forcedFirst = monthLabels.find((item) => item.label.monthIndex === firstIndex) ?? monthLabels[0];
-    const forcedLast = monthLabels.find((item) => item.label.monthIndex === lastIndex) ?? monthLabels.at(-1);
+    const gap = host.clientWidth < 500 ? 34 : 26;
     const overlaps = (a: (typeof monthLabels)[number], b: (typeof monthLabels)[number]): boolean =>
-      a.left < b.right + gap && b.left < a.right + gap;
-    let lastKept = forcedFirst;
-
+      (Math.abs(a.center - b.center) < gap && Math.abs(a.centerY - b.centerY) < 24) ||
+      (a.left < b.right + 8 && b.left < a.right + 8 && a.top < b.bottom + 5 && b.top < a.bottom + 5);
+    const kept: typeof monthLabels = [];
     for (const item of monthLabels) {
-      const mandatory = item === forcedFirst || item === forcedLast;
-      let visible = true;
-      if (!sideView && !mandatory && lastKept && forcedLast) {
-        visible = !overlaps(item, lastKept) && !overlaps(item, forcedLast);
-      }
+      const visible = !kept.some((other) => overlaps(item, other));
       item.label.object.element.style.visibility = visible ? '' : 'hidden';
-      if (visible && item !== forcedLast) lastKept = item;
+      if (visible) kept.push(item);
     }
   }
 
-  private rebuildAxes(): void {
-    if (!this.threeModule || !this.initialized) return;
-    this.clearAxes();
-    const halfX = this.plateWidth() / 2;
-    const halfZ = this.plateDepth() / 2;
-    const axisX = -halfX - 0.14;
-    const backZ = -halfZ;
-    const ticks = scaleTicks(this.terrain.max, this.options.scale.value);
-    const numberFormat = new Intl.NumberFormat(String(this.options.locale.value));
-    const sideView = this.options.view.value === 'side';
-
-    if (this.options.view.value === 'iso') {
-      this.addAxisLine(
-        [new this.threeModule.Vector3(axisX, 0, backZ), new this.threeModule.Vector3(axisX, MAX_HEIGHT, backZ)],
-        0.55,
-      );
-      const tickLines: THREE.Vector3[] = [];
-      const guides: THREE.Vector3[] = [];
-      const showTickLabel = ticks.map(() => false);
-      const minimumLabelGap = this.hostWidth < 500 ? 0.72 : 0.5;
-      let lastShownTick = -1;
-      for (const [index, tick] of ticks.entries()) {
-        const isLast = index === ticks.length - 1;
-        const farEnough = lastShownTick < 0 || tick.height - ticks[lastShownTick].height > minimumLabelGap;
-        if (tick.count === 0 || farEnough || isLast) {
-          if (isLast && !farEnough && lastShownTick >= 0 && ticks[lastShownTick].count !== 0)
-            showTickLabel[lastShownTick] = false;
-          showTickLabel[index] = true;
-          lastShownTick = index;
-        }
-      }
-      for (const [tickIndex, tick] of ticks.entries()) {
-        tickLines.push(
-          new this.threeModule.Vector3(axisX - 0.055, tick.height, backZ),
-          new this.threeModule.Vector3(axisX + 0.055, tick.height, backZ),
-        );
-        guides.push(
-          new this.threeModule.Vector3(-halfX, tick.height, backZ),
-          new this.threeModule.Vector3(halfX, tick.height, backZ),
-        );
-        if (showTickLabel[tickIndex]) {
-          this.addLabel(
-            numberFormat.format(tick.count),
-            axisX - 0.18,
-            tick.height,
-            backZ,
-            'terrain-axis-label terrain-axis-tick',
-            'scale',
-          );
-        }
-      }
-      this.addAxisSegments(tickLines, 0.65);
-      this.addAxisSegments(guides, 0.2);
-      this.addLabel(
-        this.options.axisLabel.value,
-        axisX - 0.55,
-        MAX_HEIGHT + 0.25,
-        backZ,
-        'terrain-axis-label terrain-axis-title',
-        'scale',
-      );
+  private rebuildGuides(): void {
+    const three = this.threeModule;
+    if (!three || !this.initialized) return;
+    this.clearGuides();
+    if (!this.layout.cells.length) {
+      this.draw();
+      return;
     }
 
     const monthFormatter = new Intl.DateTimeFormat(String(this.options.locale.value), {
       month: 'short',
       timeZone: 'UTC',
     });
-    const marks = monthMarks(this.terrain);
-    const gridLines: THREE.Vector3[] = [];
-    for (const [index, mark] of marks.entries()) {
-      if (sideView && index !== 0 && index !== marks.length - 1) continue;
-      const x = (mark.week - (this.terrain.weeks - 1) / 2) * CELL_SPACING;
-      const label = monthFormatter.format(new Date(mark.month + '-01T12:00:00Z'));
-      if (sideView) {
-        // In profile, z is the viewing depth. Put the endpoint months slightly
-        // below the base instead so they form a stable baseline rather than a
-        // vertical stack of edge-on labels.
-        const inset = index === 0 ? 0.28 : -0.28;
-        this.addLabel(
-          label,
-          x + inset,
-          -0.1,
-          0,
-          'terrain-axis-label terrain-month-label terrain-month-label-side',
-          'month',
-          index,
-        );
-      } else {
-        this.addLabel(label, x, 0.03, halfZ + 0.18, 'terrain-axis-label terrain-month-label', 'month', index);
-      }
-      if (!sideView && index > 0) {
-        const boundary = x - CELL_SPACING / 2;
-        gridLines.push(
-          new this.threeModule.Vector3(boundary, 0.006, -halfZ),
-          new this.threeModule.Vector3(boundary, 0.006, halfZ),
-        );
-      }
+    const rings = new Map<number, ConstellationNode[]>();
+    for (const cell of this.layout.cells) {
+      const ring = rings.get(cell.row) ?? [];
+      ring.push(cell);
+      rings.set(cell.row, ring);
     }
-    if (!sideView) this.addAxisSegments(gridLines, 0.22);
 
-    if (this.options.view.value === 'top') {
-      const weekdayFormatter = new Intl.DateTimeFormat(String(this.options.locale.value), {
-        weekday: 'narrow',
-        timeZone: 'UTC',
-      });
-      for (const weekday of [1, 3, 5]) {
-        const label = weekdayFormatter.format(new Date(Date.UTC(2024, 0, weekday, 12)));
-        this.addLabel(
-          label,
-          -halfX - 0.14,
-          0.03,
-          (weekday - 3) * CELL_SPACING,
-          'terrain-axis-label terrain-weekday-label',
-          'weekday',
-          -1,
-          1,
-        );
+    for (const [ringIndex, cells] of [...rings.entries()].sort((a, b) => a[0] - b[0])) {
+      const first = cells[0];
+      const radius = Math.sqrt(first.x * first.x + first.z * first.z);
+      const points: THREE.Vector3[] = [];
+      const segments = 72;
+      for (let step = 0; step < segments; step++) {
+        const a = (step / segments) * Math.PI * 2;
+        const b = ((step + 1) / segments) * Math.PI * 2;
+        const start = constellationOrbitPoint(radius, a, first.rowCenter, first.tiltX, first.tiltZ);
+        const end = constellationOrbitPoint(radius, b, first.rowCenter, first.tiltX, first.tiltZ);
+        points.push(new three.Vector3(...start), new three.Vector3(...end));
       }
+      this.addGuideSegments(points, ringIndex % 3 === 0 ? 0.34 : 0.22, ringIndex);
+      const [labelX, labelY, labelZ] = constellationOrbitPoint(
+        radius + 0.2,
+        ringIndex % 2 === 0 ? 0.12 : Math.PI + 0.12,
+        first.rowCenter,
+        first.tiltX,
+        first.tiltZ,
+      );
+      this.addLabel(
+        monthFormatter.format(new Date(first.date + 'T12:00:00Z')),
+        labelX,
+        labelY,
+        labelZ,
+        'terrain-axis-label terrain-month-label',
+        'month',
+        ringIndex,
+      );
     }
     this.applyColors();
     this.draw();
@@ -523,9 +529,9 @@ export class TerrainSceneController {
   }
 
   private setSelected(index: number, pinned: boolean): void {
-    this.selectedIndex = index >= 0 && index < this.terrain.cells.length ? index : -1;
+    this.selectedIndex = index >= 0 && index < this.count() ? index : -1;
     this.pinnedSelection = pinned && this.selectedIndex >= 0;
-    this.selected.value = this.selectedIndex >= 0 ? this.terrain.cells[this.selectedIndex] : null;
+    this.selected.value = this.selectedIndex >= 0 ? this.layout.cells[this.selectedIndex] : null;
     this.applyColors();
     this.updateMarker();
     this.updateTooltip();
@@ -542,56 +548,93 @@ export class TerrainSceneController {
     }
   }
 
+  private finishAnimations(): void {
+    if (this.replayFallback) {
+      window.clearTimeout(this.replayFallback);
+      this.replayFallback = 0;
+    }
+    this.heights.set(this.targetHeights);
+    this.reveals.fill(1);
+    this.animating = false;
+    this.replaying = false;
+    if (this.progressHead) this.progressHead.visible = false;
+    if (this.progressHalo) this.progressHalo.visible = false;
+    this.updateInstances();
+  }
+
+  private startReplay(): void {
+    if (!this.layout.cells.length) return;
+    this.animating = false;
+    this.heights.set(this.targetHeights);
+    this.reveals.fill(0);
+    this.replayStart = performance.now() + 120;
+    this.replaying = true;
+    if (this.progressHead) this.progressHead.visible = false;
+    if (this.progressHalo) this.progressHalo.visible = false;
+    this.updateInstances();
+    this.applyColors();
+    this.resume();
+    if (this.replayFallback) window.clearTimeout(this.replayFallback);
+    this.replayFallback = window.setTimeout(() => {
+      if (this.replaying && (this.reveals[0] ?? 0) === 0) {
+        this.finishAnimations();
+        this.applyColors();
+        this.draw();
+      }
+    }, 900);
+  }
+
   private rebuildTerrain(animate = true): void {
     const previous = this.heights.slice();
-    const previousCount = this.terrain.cells.length;
+    const previousCount = this.count();
     this.replaying = false;
-    this.terrain = buildTerrain(this.days.value ?? [], this.options.scale.value);
-    const shouldPlayIntro = !this.introPlayed && this.terrain.cells.length > 0;
+    this.layout = buildConstellationLayout(this.days.value ?? [], this.options.scale.value);
+    const count = this.count();
+    const shouldPlayIntro = !this.introPlayed && count > 0;
     if (shouldPlayIntro) this.introPlayed = true;
     this.clearSelection();
     this.targetHeights.fill(0);
     this.startHeights.fill(0);
     this.heights.fill(0);
-    for (let i = 0; i < Math.min(this.terrain.cells.length, CAPACITY); i++) {
-      this.targetHeights[i] = this.terrain.cells[i].height;
-      this.startHeights[i] = i < previousCount ? previous[i] : 0;
+    this.reveals.fill(1);
+    for (let i = 0; i < count; i++) {
+      this.targetHeights[i] = this.layout.cells[i].height;
+      this.startHeights[i] = i < previousCount ? previous[i] : CONSTELLATION_MIN_HEIGHT;
       this.heights[i] = this.startHeights[i];
     }
-    this.baseColors = [];
-    this.rebuildAxes();
+    this.updateFitGeometry(this.baseRotationX, this.baseRotationY);
+    this.fitCamera(this.hostWidth, this.hostHeight);
+    this.updateFuturePath();
+    this.rebuildGuides();
     if (!animate || this.paused.value || this.reduced?.matches) {
-      this.heights.set(this.targetHeights);
-      this.animating = false;
-      this.updateInstances();
+      this.finishAnimations();
+      this.applyColors();
       this.draw();
       this.updateAdaptiveLabels();
       return;
     }
     if (shouldPlayIntro) {
-      this.heights.fill(MIN_HEIGHT);
-      this.replayStart = performance.now();
-      this.replaying = true;
-      this.animating = false;
-      this.updateInstances();
-      this.resume();
+      this.startReplay();
       return;
     }
     this.animationStart = performance.now();
     this.animating = true;
     this.updateInstances();
+    this.applyColors();
     this.resume();
   }
 
   private updateFitGeometry(rotationX: number, rotationY: number): void {
     if (!this.threeModule || !this.fitCenter) return;
     const rotation = new this.threeModule.Euler(rotationX, rotationY, 0);
-    const halfX = ((FIT_WEEKS * CELL_SPACING + 0.18) / 2) * GRID_SCALE;
-    const halfZ = ((7 * CELL_SPACING + 0.18) / 2) * GRID_SCALE;
+    const width = Math.max(this.layout.width + 0.72, 2.4);
+    const depth = Math.max(this.layout.depth + 0.72, 2.4);
+    const halfX = (width / 2) * GRID_SCALE;
+    const halfZ = (depth / 2) * GRID_SCALE;
     this.fitCorners = [];
     this.fitCenter.set(0, 0, 0);
     for (const x of [-halfX, halfX]) {
-      for (const y of [0, MAX_HEIGHT]) {
+      for (const y of [-1.42, 1.42]) {
         for (const z of [-halfZ, halfZ]) {
           const corner = new this.threeModule.Vector3(x, y, z).applyEuler(rotation);
           this.fitCorners.push(corner);
@@ -600,8 +643,6 @@ export class TerrainSceneController {
       }
     }
     this.fitCenter.divideScalar(this.fitCorners.length);
-    this.fitRotationX = rotationX;
-    this.fitRotationY = rotationY;
   }
 
   private placeCamera(distance: number): void {
@@ -620,6 +661,8 @@ export class TerrainSceneController {
     const scratch = this.scratchVector;
     camera.aspect = Math.max(0.1, width / Math.max(1, height));
     camera.updateProjectionMatrix();
+    const originalPosition = camera.position.clone();
+    const originalQuaternion = camera.quaternion.clone();
     const measure = (distance: number): { x: number; y: number } => {
       camera.position.copy(center).addScaledVector(direction, distance);
       camera.lookAt(center);
@@ -633,20 +676,23 @@ export class TerrainSceneController {
       }
       return { x, y };
     };
-    const margin = this.options.view.value === 'side' ? 0.9 : FIT_MARGIN;
+    const margin = this.options.view.value === 'side' ? 0.88 : FIT_MARGIN;
     const fits = (distance: number): boolean => {
       const extent = measure(distance);
       return extent.x <= margin && extent.y <= margin;
     };
-    let low = 4;
-    let high = 24;
-    while (!fits(high) && high < 160) high *= 1.5;
+    let low = 3;
+    let high = 18;
+    while (!fits(high) && high < 120) high *= 1.5;
     for (let i = 0; i < 30; i++) {
       const middle = (low + high) / 2;
       if (fits(middle)) high = middle;
       else low = middle;
     }
-    return high;
+    camera.position.copy(originalPosition);
+    camera.quaternion.copy(originalQuaternion);
+    camera.updateMatrixWorld(true);
+    return high * 0.56;
   }
 
   private fitCamera(width: number, height: number, apply = true): void {
@@ -701,15 +747,82 @@ export class TerrainSceneController {
     this.resume();
   }
 
+  private updateProgressHead(normalized: number, now: number): void {
+    if (!this.progressHead || !this.progressHalo || !this.threeModule) return;
+    const count = this.count();
+    if (!count) return;
+    const position = clamp01(normalized) * Math.max(0, count - 1);
+    const index = Math.min(count - 1, Math.floor(position));
+    const next = Math.min(count - 1, index + 1);
+    const amount = position - index;
+    const a = this.layout.cells[index];
+    const b = this.layout.cells[next];
+    const x = a.x + (b.x - a.x) * amount;
+    const y = this.targetOrbitY(index) + (this.targetOrbitY(next) - this.targetOrbitY(index)) * amount;
+    const z = a.z + (b.z - a.z) * amount;
+    if (this.completedPath) {
+      const attribute = this.completedPath.geometry.getAttribute('position') as THREE.BufferAttribute | undefined;
+      if (attribute) {
+        const colorAttribute = this.completedPath.geometry.getAttribute('color') as THREE.BufferAttribute | undefined;
+        const trail = 30;
+        let first = index;
+        while (first > 0 && this.layout.cells[first - 1].row === a.row && index - first + 1 < trail) first--;
+        let written = 0;
+        const total = Math.max(1, index - first + 1);
+        for (let k = first; k <= index; k++) {
+          const cell = this.layout.cells[k];
+          const brightness = Math.pow((k - first + 1) / total, 1.65);
+          attribute.setXYZ(written, cell.x, this.targetOrbitY(k), cell.z);
+          if (colorAttribute && this.accentColor) {
+            colorAttribute.setXYZ(
+              written,
+              this.accentColor.r * brightness,
+              this.accentColor.g * brightness,
+              this.accentColor.b * brightness,
+            );
+          }
+          written++;
+        }
+        attribute.setXYZ(written, x, y, z);
+        if (colorAttribute && this.accentColor) {
+          colorAttribute.setXYZ(written, this.accentColor.r, this.accentColor.g, this.accentColor.b);
+          colorAttribute.needsUpdate = true;
+        }
+        written++;
+        attribute.needsUpdate = true;
+        this.completedPath.geometry.setDrawRange(0, written);
+      }
+    }
+    const pulse = 0.92 + Math.sin(now * 0.012) * 0.1;
+    this.progressHead.position.set(x, y, z);
+    this.progressHead.scale.setScalar(0.076 * pulse);
+    this.progressHead.visible = true;
+    this.progressHalo.position.set(x, y, z);
+    this.progressHalo.scale.setScalar(0.23 * pulse);
+    this.progressHalo.visible = true;
+  }
+
   private tick(now: number): void {
     this.frame = 0;
     if (!this.terrainGroup) return;
-    if ((this.paused.value && !this.replaying) || !this.visible || document.hidden) return;
+    if (this.paused.value || !this.visible || document.hidden) return;
     let changed = false;
+
+    if (this.coreMesh && this.coreGlow) {
+      this.coreWire?.rotation.set(0.28, -now * 0.00018, 0.12);
+      const pulse = 1 + Math.sin(now * 0.0018) * 0.018;
+      this.coreMesh.rotation.y += 0.0038;
+      this.coreMesh.scale.setScalar(pulse);
+      this.coreGlow.scale.setScalar(1.08 + Math.sin(now * 0.0018 + 0.8) * 0.05);
+      this.coreCorona?.scale.setScalar(1.72 + Math.sin(now * 0.0013 + 1.4) * 0.09);
+    }
+    if (this.starField) this.starField.rotation.y = now * 0.000012;
+    if (this.starFieldNear) this.starFieldNear.rotation.y = -now * 0.00002;
+
     if (this.animating) {
       const progress = Math.min(1, (now - this.animationStart) / 700);
       const eased = easeOutCubic(progress);
-      for (let i = 0; i < Math.min(this.terrain.cells.length, CAPACITY); i++) {
+      for (let i = 0; i < this.count(); i++) {
         this.heights[i] = this.startHeights[i] + (this.targetHeights[i] - this.startHeights[i]) * eased;
       }
       if (progress >= 1) {
@@ -719,24 +832,38 @@ export class TerrainSceneController {
       this.updateInstances();
       changed = true;
     }
+
     if (this.replaying) {
-      const count = Math.min(this.terrain.cells.length, CAPACITY);
-      const total = 3000;
-      const rise = 620;
-      let complete = true;
+      const count = this.count();
+      const elapsed = now - this.replayStart;
+      let complete = elapsed >= REPLAY_DURATION;
       for (let i = 0; i < count; i++) {
-        const start = count <= 1 ? 0 : (i / (count - 1)) * (total - rise);
-        const progress = Math.max(0, Math.min(1, (now - this.replayStart - start) / rise));
+        const start = count <= 1 ? 0 : (i / (count - 1)) * (REPLAY_DURATION - REPLAY_NODE_RISE);
+        const progress = clamp01((elapsed - start) / REPLAY_NODE_RISE);
         if (progress < 1) complete = false;
-        this.heights[i] = MIN_HEIGHT + (this.targetHeights[i] - MIN_HEIGHT) * easeOutCubic(progress);
+        this.reveals[i] = progress;
+        this.heights[i] = this.targetHeights[i];
       }
+      if (elapsed >= 0) this.updateProgressHead(elapsed / REPLAY_DURATION, now);
       if (complete) {
+        this.reveals.fill(1);
         this.heights.set(this.targetHeights);
         this.replaying = false;
+        if (this.progressHead) this.progressHead.visible = true;
+        if (this.progressHalo) this.progressHalo.visible = true;
+        if (this.completedPath) this.completedPath.geometry.setDrawRange(0, 0);
       }
       this.updateInstances();
       changed = true;
     }
+
+    if (!this.replaying && this.progressHead?.visible && this.progressHalo) {
+      const pulse = 0.9 + Math.sin(now * 0.004) * 0.12;
+      this.progressHead.scale.setScalar(0.068 * pulse);
+      this.progressHalo.scale.setScalar(0.22 * pulse);
+      changed = true;
+    }
+
     if (this.viewTween) {
       const progress = Math.min(1, (now - this.viewTween.start) / this.viewTween.duration);
       const eased = easeOutCubic(progress);
@@ -756,8 +883,9 @@ export class TerrainSceneController {
       if (progress >= 1) this.zoomTween = null;
       changed = true;
     }
+
     if (!this.drag && this.selectedIndex === -1 && !this.viewTween && this.options.view.value === 'iso') {
-      this.terrainGroup.rotation.y = this.baseRotationY + Math.sin(now * 0.00045) * 0.12;
+      this.terrainGroup.rotation.y = this.baseRotationY + Math.sin(now * 0.00042) * 0.055;
       changed = true;
     }
     if (changed) this.updateTooltip();
@@ -769,18 +897,20 @@ export class TerrainSceneController {
   private resume(): void {
     if (this.frame) cancelAnimationFrame(this.frame);
     this.frame = 0;
-    if ((!this.paused.value || this.replaying) && this.visible && !document.hidden && this.initialized)
+    if (!this.paused.value && this.visible && !document.hidden && this.initialized) {
       this.frame = requestAnimationFrame(this.tick);
-    else this.draw();
+    } else {
+      this.draw();
+      this.frame = requestAnimationFrame(() => {
+        this.frame = 0;
+        this.draw();
+      });
+    }
   }
 
   toggle(): void {
     this.paused.value = !this.paused.value;
-    if (this.paused.value && this.animating) {
-      this.heights.set(this.targetHeights);
-      this.animating = false;
-      this.updateInstances();
-    }
+    if (this.paused.value && (this.animating || this.replaying)) this.finishAnimations();
     this.resume();
   }
 
@@ -792,11 +922,12 @@ export class TerrainSceneController {
     this.updateAdaptiveLabels();
   }
 
-  zoom(delta: number): void {
-    if (!this.initialized || !Number.isFinite(delta) || delta <= 0) return;
-    this.zoomFactor = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.zoomFactor * delta));
+  private zoomTo(nextZoom: number): void {
+    if (!this.initialized || !Number.isFinite(nextZoom) || nextZoom <= 0) return;
+    this.zoomFactor = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
     const to = this.fittedDistance * this.zoomFactor;
-    if (this.reduced?.matches) {
+    if (this.reduced?.matches || this.paused.value || !this.visible || document.hidden) {
+      this.zoomTween = null;
       this.cameraDistance = to;
       this.placeCamera(this.cameraDistance);
       this.draw();
@@ -808,31 +939,28 @@ export class TerrainSceneController {
     this.resume();
   }
 
+  zoom(delta: number): void {
+    if (!Number.isFinite(delta) || delta <= 0) return;
+    this.zoomTo(this.zoomFactor * delta);
+  }
+
   replay(): void {
-    if (!this.initialized || !this.terrain.cells.length) return;
-    this.animating = false;
-    if (this.reduced?.matches) {
-      this.heights.set(this.targetHeights);
-      this.updateInstances();
-      this.draw();
-      return;
-    }
-    this.heights.fill(MIN_HEIGHT);
-    this.replayStart = performance.now();
-    this.replaying = true;
-    this.updateInstances();
-    this.resume();
+    if (!this.initialized || !this.layout.cells.length) return;
+    this.paused.value = false;
+    this.startReplay();
   }
 
   private pick(clientX: number, clientY: number): number {
     const canvas = this.canvasRef.value;
-    if (!canvas || !this.cameraRef || !this.mesh || !this.raycaster || !this.pointerNdc || !this.mesh.count) return -1;
+    if (!canvas || !this.cameraRef || !this.nodeMesh || !this.raycaster || !this.pointerNdc || !this.nodeMesh.count)
+      return -1;
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return -1;
     this.pointerNdc.set(((clientX - rect.left) / rect.width) * 2 - 1, -(((clientY - rect.top) / rect.height) * 2 - 1));
     this.raycaster.setFromCamera(this.pointerNdc, this.cameraRef);
-    const hit = this.raycaster.intersectObject(this.mesh, false)[0];
-    return typeof hit?.instanceId === 'number' && hit.instanceId < this.mesh.count ? hit.instanceId : -1;
+    const objects = [this.nodeMesh, this.haloMesh].filter(Boolean) as THREE.InstancedMesh[];
+    const hit = this.raycaster.intersectObjects(objects, false)[0];
+    return typeof hit?.instanceId === 'number' && hit.instanceId < this.count() ? hit.instanceId : -1;
   }
 
   handleKey(event: KeyboardEvent): void {
@@ -844,17 +972,17 @@ export class TerrainSceneController {
     }
     if (event.key === '+' || event.key === '=') {
       event.preventDefault();
-      this.zoom(0.86);
+      this.zoom(ZOOM_IN_STEP);
       return;
     }
     if (event.key === '-' || event.key === '_') {
       event.preventDefault();
-      this.zoom(1.16);
+      this.zoom(ZOOM_OUT_STEP);
       return;
     }
     if (!['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    this.setSelected(moveSelection(this.terrain, this.selectedIndex, event.key), true);
+    this.setSelected(moveSelection(this.layout, this.selectedIndex, event.key), true);
   }
 
   dataChanged(): void {
@@ -867,12 +995,12 @@ export class TerrainSceneController {
 
   viewChanged(next: TerrainView): void {
     this.transitionToView(next);
-    if (this.initialized) this.rebuildAxes();
+    if (this.initialized) this.rebuildGuides();
   }
 
   labelsChanged(): void {
     if (this.initialized) {
-      this.rebuildAxes();
+      this.rebuildGuides();
       this.draw();
     }
   }
@@ -885,31 +1013,39 @@ export class TerrainSceneController {
       const canvas = this.canvasRef.value;
       const host = this.hostRef.value;
       if (this.disposed || !canvas || !host || this.initialized) return;
-      this.renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
-      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+      this.renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: 'high-performance',
+      });
+      this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      this.renderer.setClearColor(0x000000, 0);
       this.renderer.shadowMap.enabled = true;
-      this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      this.renderer.shadowMap.type = THREE.PCFShadowMap;
       this.labelRenderer = new css2d.CSS2DRenderer();
       this.labelRenderer.domElement.className = 'terrain-label-layer';
       host.appendChild(this.labelRenderer.domElement);
       this.labelObjectCtor = css2d.CSS2DObject;
+
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 80);
-      scene.add(new THREE.HemisphereLight(0xffffff, 0x30415e, 2.0));
-      const light = new THREE.DirectionalLight(0xffffff, 3);
-      light.position.set(3, 5, 6);
-      light.castShadow = true;
-      light.shadow.mapSize.set(1024, 1024);
-      light.shadow.camera.left = -8;
-      light.shadow.camera.right = 8;
-      light.shadow.camera.top = 8;
-      light.shadow.camera.bottom = -8;
-      light.shadow.camera.near = 0.5;
-      light.shadow.camera.far = 18;
-      scene.add(light);
-      const fill = new THREE.DirectionalLight(0x80cfff, 1.5);
-      fill.position.set(-4, 0, -2);
-      scene.add(fill);
+      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 80);
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x253247, 2.05));
+      const key = new THREE.DirectionalLight(0xffffff, 2.8);
+      key.position.set(4, 7, 6);
+      key.castShadow = true;
+      key.shadow.mapSize.set(1024, 1024);
+      key.shadow.camera.left = -5;
+      key.shadow.camera.right = 5;
+      key.shadow.camera.top = 5;
+      key.shadow.camera.bottom = -5;
+      key.shadow.camera.near = 0.5;
+      key.shadow.camera.far = 20;
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0x8fb5ff, 1.35);
+      rim.position.set(-4, 3.5, -4);
+      scene.add(rim);
+
       this.terrainGroup = new THREE.Group();
       this.terrainGroup.scale.set(GRID_SCALE, 1, GRID_SCALE);
       this.terrainGroup.rotation.set(DEFAULT_ROTATION_X, DEFAULT_ROTATION_Y, 0);
@@ -920,57 +1056,245 @@ export class TerrainSceneController {
       this.raycaster = new THREE.Raycaster();
       this.pointerNdc = new THREE.Vector2();
       this.scratchVector = new THREE.Vector3();
-      this.fitDirection = new THREE.Vector3(0, 5.5, 10).normalize();
+      this.fitDirection = new THREE.Vector3(0, 4.1, 10).normalize();
       this.fitCenter = new THREE.Vector3();
       this.lineColor = new THREE.Color();
       this.accentColor = new THREE.Color();
       this.textColor = new THREE.Color();
       this.surfaceColor = new THREE.Color();
-      this.updateFitGeometry(this.fitRotationX, this.fitRotationY);
+      this.mutedColor = new THREE.Color();
+      this.bgColor = new THREE.Color();
 
-      const geometry = new THREE.BoxGeometry(0.18, 1, 0.18);
-      geometry.translate(0, 0.5, 0);
-      const material = new THREE.MeshStandardMaterial({ roughness: 0.45, metalness: 0.04 });
-      this.mesh = new THREE.InstancedMesh(geometry, material, CAPACITY);
-      this.mesh.count = 0;
-      this.mesh.castShadow = true;
-      this.mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      this.terrainGroup.add(this.mesh);
-      const capGeometry = new THREE.BoxGeometry(0.18, CAP_THICKNESS, 0.18);
-      const capMaterial = new THREE.MeshStandardMaterial({ roughness: 0.34, metalness: 0.03 });
-      this.capMesh = new THREE.InstancedMesh(capGeometry, capMaterial, CAPACITY);
-      this.capMesh.count = 0;
-      this.capMesh.castShadow = true;
-      this.capMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-      this.terrainGroup.add(this.capMesh);
-      const plateGeometry = new THREE.BoxGeometry(1, 1, 1);
-      const plateMaterial = new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0 });
-      this.plate = new THREE.Mesh(plateGeometry, plateMaterial);
-      this.plate.position.y = -0.025;
-      this.plate.receiveShadow = true;
-      this.terrainGroup.add(this.plate);
+      const nodeGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const nodeMaterial = new THREE.MeshBasicMaterial();
+      nodeMaterial.toneMapped = false;
+      this.nodeMesh = new THREE.InstancedMesh(nodeGeometry, nodeMaterial, CAPACITY);
+      this.nodeMesh.count = 0;
+      this.nodeMesh.frustumCulled = false;
+      this.nodeMesh.castShadow = true;
+      this.nodeMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.nodeMesh.renderOrder = 3;
+      this.terrainGroup.add(this.nodeMesh);
+
+      const haloGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const haloMaterial = new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0.085,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      haloMaterial.toneMapped = false;
+      this.haloMesh = new THREE.InstancedMesh(haloGeometry, haloMaterial, CAPACITY);
+      this.haloMesh.count = 0;
+      this.haloMesh.frustumCulled = false;
+      this.haloMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      this.haloMesh.renderOrder = 4;
+      this.terrainGroup.add(this.haloMesh);
+
+      const coreGeometry = new THREE.SphereGeometry(0.42, 48, 28);
+      const coreMaterial = new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.04 });
+      this.coreMesh = new THREE.Mesh(coreGeometry, coreMaterial);
+      this.coreMesh.renderOrder = 0;
+      this.terrainGroup.add(this.coreMesh);
+
+      const glowCanvas = document.createElement('canvas');
+      glowCanvas.width = 128;
+      glowCanvas.height = 128;
+      const glowContext = glowCanvas.getContext('2d');
+      if (glowContext) {
+        const gradient = glowContext.createRadialGradient(64, 64, 0, 64, 64, 64);
+        gradient.addColorStop(0, 'rgba(255,255,255,0.95)');
+        gradient.addColorStop(0.24, 'rgba(255,255,255,0.42)');
+        gradient.addColorStop(0.58, 'rgba(255,255,255,0.12)');
+        gradient.addColorStop(1, 'rgba(255,255,255,0)');
+        glowContext.fillStyle = gradient;
+        glowContext.fillRect(0, 0, 128, 128);
+      }
+      const glowTexture = new THREE.CanvasTexture(glowCanvas);
+      const coreGlowMaterial = new THREE.SpriteMaterial({
+        map: glowTexture,
+        transparent: true,
+        opacity: 0.54,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+      });
+      coreGlowMaterial.toneMapped = false;
+      this.coreGlow = new THREE.Sprite(coreGlowMaterial);
+      this.coreGlow.scale.setScalar(1.08);
+      this.coreGlow.renderOrder = 1;
+      this.terrainGroup.add(this.coreGlow);
+
+      const coreCoronaMaterial = new THREE.SpriteMaterial({
+        map: glowTexture,
+        transparent: true,
+        opacity: 0.24,
+        depthWrite: false,
+        depthTest: false,
+        blending: THREE.AdditiveBlending,
+      });
+      coreCoronaMaterial.toneMapped = false;
+      this.coreCorona = new THREE.Sprite(coreCoronaMaterial);
+      this.coreCorona.scale.setScalar(1.72);
+      this.coreCorona.renderOrder = 1;
+      this.terrainGroup.add(this.coreCorona);
+
+      const coreWireGeometry = new THREE.SphereGeometry(0.472, 16, 10);
+      const coreWireMaterial = new THREE.MeshBasicMaterial({
+        wireframe: true,
+        transparent: true,
+        opacity: 0.018,
+        depthWrite: false,
+      });
+      this.coreWire = new THREE.Mesh(coreWireGeometry, coreWireMaterial);
+      this.coreWire.renderOrder = 2;
+      this.terrainGroup.add(this.coreWire);
+
+      const seeded = (seed: number): number => {
+        const value = Math.sin(seed) * 43758.5453123;
+        return value - Math.floor(value);
+      };
+      const createStarLayer = (
+        count: number,
+        minimumRadius: number,
+        radiusSpread: number,
+        size: number,
+        opacity: number,
+        flatten: number,
+        seedOffset: number,
+      ): { points: THREE.Points; geometry: THREE.BufferGeometry; material: THREE.PointsMaterial } => {
+        const positions = new Float32Array(count * 3);
+        for (let i = 0; i < count; i++) {
+          const a = seeded((i + 1) * 12.9898 + seedOffset);
+          const b = seeded((i + 1) * 78.233 + seedOffset * 1.7);
+          const c = seeded((i + 1) * 39.425 + seedOffset * 2.3);
+          const theta = a * Math.PI * 2;
+          const phi = Math.acos(b * 2 - 1);
+          const radius = minimumRadius + c * radiusSpread;
+          positions[i * 3] = Math.sin(phi) * Math.cos(theta) * radius;
+          positions[i * 3 + 1] = Math.cos(phi) * radius * flatten;
+          positions[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * radius;
+        }
+        const geometry = new THREE.BufferGeometry();
+        geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        const material = new THREE.PointsMaterial({
+          size,
+          sizeAttenuation: true,
+          transparent: true,
+          opacity,
+          depthWrite: false,
+        });
+        material.toneMapped = false;
+        const points = new THREE.Points(geometry, material);
+        points.renderOrder = -1;
+        scene.add(points);
+        return { points, geometry, material };
+      };
+      const farStars = createStarLayer(340, 4.2, 2.7, 0.022, 0.52, 0.86, 3.1);
+      const nearStars = createStarLayer(120, 2.9, 1.55, 0.04, 0.72, 0.78, 17.9);
+      this.starField = farStars.points;
+      this.starFieldNear = nearStars.points;
+
+      const completedGeometry = new THREE.BufferGeometry();
+      completedGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CAPACITY * 3), 3));
+      completedGeometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(CAPACITY * 3), 3));
+      completedGeometry.setDrawRange(0, 0);
+      const completedMaterial = new THREE.LineBasicMaterial({
+        transparent: true,
+        opacity: 0.88,
+        vertexColors: true,
+        blending: THREE.AdditiveBlending,
+      });
+      completedMaterial.toneMapped = false;
+      this.completedPath = new THREE.Line(completedGeometry, completedMaterial);
+      this.completedPath.renderOrder = 2;
+      this.terrainGroup.add(this.completedPath);
+
+      const futureGeometry = new THREE.BufferGeometry();
+      futureGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(CAPACITY * 3), 3));
+      futureGeometry.setDrawRange(0, 0);
+      const futureMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.045 });
+      this.futurePath = new THREE.Line(futureGeometry, futureMaterial);
+      this.futurePath.renderOrder = 1;
+      this.terrainGroup.add(this.futurePath);
+
+      const progressGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const progressMaterial = new THREE.MeshBasicMaterial();
+      progressMaterial.toneMapped = false;
+      this.progressHead = new THREE.Mesh(progressGeometry, progressMaterial);
+      this.progressHead.visible = false;
+      this.progressHead.renderOrder = 5;
+      this.terrainGroup.add(this.progressHead);
+
+      const progressHaloGeometry = new THREE.SphereGeometry(1, 18, 12);
+      const progressHaloMaterial = new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0.28,
+        depthWrite: false,
+        blending: THREE.AdditiveBlending,
+      });
+      progressHaloMaterial.toneMapped = false;
+      this.progressHalo = new THREE.Mesh(progressHaloGeometry, progressHaloMaterial);
+      this.progressHalo.visible = false;
+      this.progressHalo.renderOrder = 5;
+      this.terrainGroup.add(this.progressHalo);
+
       const markerGeometry = new THREE.BufferGeometry();
       markerGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
       const markerMaterial = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.95 });
       this.marker = new THREE.Line(markerGeometry, markerMaterial);
       this.marker.visible = false;
       this.terrainGroup.add(this.marker);
+
+      const ringGeometry = new THREE.RingGeometry(0.74, 1, 36);
+      ringGeometry.rotateX(-Math.PI / 2);
+      const ringMaterial = new THREE.MeshBasicMaterial({
+        transparent: true,
+        opacity: 0.86,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      this.selectionRing = new THREE.Mesh(ringGeometry, ringMaterial);
+      this.selectionRing.visible = false;
+      this.terrainGroup.add(this.selectionRing);
+
       this.disposables = [
-        geometry,
-        material,
-        capGeometry,
-        capMaterial,
-        plateGeometry,
-        plateMaterial,
+        nodeGeometry,
+        nodeMaterial,
+        haloGeometry,
+        haloMaterial,
+        coreGeometry,
+        coreMaterial,
+        glowTexture,
+        coreGlowMaterial,
+        coreCoronaMaterial,
+        coreWireGeometry,
+        coreWireMaterial,
+        farStars.geometry,
+        farStars.material,
+        nearStars.geometry,
+        nearStars.material,
+        completedGeometry,
+        completedMaterial,
+        futureGeometry,
+        futureMaterial,
+        progressGeometry,
+        progressMaterial,
+        progressHaloGeometry,
+        progressHaloMaterial,
         markerGeometry,
         markerMaterial,
+        ringGeometry,
+        ringMaterial,
       ];
 
       this.initialized = true;
       this.heights = new Float32Array(CAPACITY);
       this.targetHeights = new Float32Array(CAPACITY);
       this.startHeights = new Float32Array(CAPACITY);
-      this.rebuildTerrain(true);
+      this.reveals = new Float32Array(CAPACITY);
+      this.reveals.fill(1);
+      this.updateFitGeometry(this.baseRotationX, this.baseRotationY);
 
       const resize = new ResizeObserver(() => {
         if (!this.renderer || !host) return;
@@ -984,6 +1308,7 @@ export class TerrainSceneController {
       this.renderer.setSize(host.clientWidth, host.clientHeight, false);
       this.labelRenderer.setSize(host.clientWidth, host.clientHeight);
       this.fitCamera(host.clientWidth, host.clientHeight);
+      this.rebuildTerrain(true);
 
       const visibility = new IntersectionObserver((entries) => {
         this.visible = entries[0].isIntersecting;
@@ -991,7 +1316,19 @@ export class TerrainSceneController {
       });
       visibility.observe(canvas);
 
+      const pinchDistance = (): number => {
+        const points = [...this.activePointers.values()];
+        if (points.length < 2) return 0;
+        return Math.hypot(points[0].x - points[1].x, points[0].y - points[1].y);
+      };
       const onPointerDown = (event: PointerEvent): void => {
+        this.activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        canvas.setPointerCapture(event.pointerId);
+        if (this.activePointers.size >= 2) {
+          this.drag = null;
+          this.pinch = { distance: pinchDistance(), zoomFactor: this.zoomFactor };
+          return;
+        }
         if (this.terrainGroup) {
           this.baseRotationX = this.terrainGroup.rotation.x;
           this.baseRotationY = this.terrainGroup.rotation.y;
@@ -1003,14 +1340,22 @@ export class TerrainSceneController {
           startY: event.clientY,
           pointerType: event.pointerType,
         };
-        canvas.setPointerCapture(event.pointerId);
       };
       const onPointerMove = (event: PointerEvent): void => {
+        if (this.activePointers.has(event.pointerId)) this.activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY });
+        if (this.pinch && this.activePointers.size >= 2) {
+          const distance = pinchDistance();
+          if (distance > 0 && this.pinch.distance > 0) {
+            event.preventDefault();
+            this.zoomTo(this.pinch.zoomFactor * (this.pinch.distance / distance));
+          }
+          return;
+        }
         if (this.drag) {
           if (this.drag.pointerType !== 'touch' && this.terrainGroup) {
             this.baseRotationY += (event.clientX - this.drag.x) * 0.008;
             this.baseRotationX = Math.max(
-              -0.6,
+              -0.62,
               Math.min(Math.PI / 2, this.baseRotationX + (event.clientY - this.drag.y) * 0.004),
             );
             this.terrainGroup.rotation.set(this.baseRotationX, this.baseRotationY, 0);
@@ -1028,7 +1373,13 @@ export class TerrainSceneController {
         else if (!this.pinnedSelection) this.clearSelection();
       };
       const onPointerUp = (event: PointerEvent): void => {
-        if (!this.drag) return;
+        const wasPinching = Boolean(this.pinch);
+        this.activePointers.delete(event.pointerId);
+        if (this.activePointers.size < 2) this.pinch = null;
+        if (!this.drag || wasPinching) {
+          this.drag = null;
+          return;
+        }
         const movement = Math.hypot(event.clientX - this.drag.startX, event.clientY - this.drag.startY);
         const wasTap = movement < 4;
         this.drag = null;
@@ -1038,16 +1389,21 @@ export class TerrainSceneController {
           else this.clearSelection();
         }
       };
-      const release = (): void => {
+      const release = (event: PointerEvent): void => {
+        this.activePointers.delete(event.pointerId);
+        if (this.activePointers.size < 2) this.pinch = null;
         this.drag = null;
       };
       const onPointerLeave = (): void => {
         if (!this.pinnedSelection && !this.drag) this.clearSelection();
       };
       const onWheel = (event: WheelEvent): void => {
-        if (!event.ctrlKey && !event.metaKey) return;
+        const delta = Math.max(-160, Math.min(160, event.deltaY));
+        const factor = Math.exp(delta * 0.0016);
+        const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, this.zoomFactor * factor));
+        if (Math.abs(nextZoom - this.zoomFactor) < 0.001) return;
         event.preventDefault();
-        this.zoom(event.deltaY > 0 ? 1.12 : 0.9);
+        this.zoom(factor);
       };
       const onDoubleClick = (event: MouseEvent): void => {
         if (this.pick(event.clientX, event.clientY) >= 0) return;
@@ -1057,16 +1413,7 @@ export class TerrainSceneController {
       };
       const onReduced = (): void => {
         this.paused.value = this.reduced?.matches ?? false;
-        if (this.paused.value && this.animating) {
-          this.heights.set(this.targetHeights);
-          this.animating = false;
-          this.updateInstances();
-        }
-        if (this.paused.value && this.replaying) {
-          this.heights.set(this.targetHeights);
-          this.replaying = false;
-          this.updateInstances();
-        }
+        if (this.paused.value && (this.animating || this.replaying)) this.finishAnimations();
         this.resume();
       };
       const onVisibility = (): void => this.resume();
@@ -1111,14 +1458,15 @@ export class TerrainSceneController {
         canvas.removeEventListener('webglcontextlost', onLost);
         canvas.removeEventListener('webglcontextrestored', onRestored);
         if (this.frame) cancelAnimationFrame(this.frame);
-        this.clearAxes();
+        this.clearGuides();
         for (const disposable of this.disposables) disposable.dispose();
         this.labelRenderer?.domElement.remove();
         this.renderer?.dispose();
       };
       this.transitionToView(this.options.view.value);
       this.resume();
-    } catch {
+    } catch (error) {
+      console.error('Terrain scene initialization failed', error);
       this.failed.value = true;
     }
   }
