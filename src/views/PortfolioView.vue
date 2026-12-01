@@ -6,13 +6,7 @@
       <HeroSection :store="github" @projects="navigate('projects')" />
       <GithubObservatory :store="github" />
     </div>
-    <div
-      id="panel-projects"
-      role="tabpanel"
-      aria-labelledby="tab-projects"
-      tabindex="0"
-      :hidden="view !== 'projects'"
-    >
+    <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" :hidden="view !== 'projects'">
       <ProjectExplorer :store="github" />
       <ProjectsSection :store="github" />
     </div>

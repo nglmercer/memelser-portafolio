@@ -23,14 +23,9 @@ export function resolveLanguage(
   );
 }
 
-export function translate(
-  key: string,
-  values: Record<string, string | number> = {},
-  locale?: string,
-): string {
+export function translate(key: string, values: Record<string, string | number> = {}, locale?: string): string {
   const language = normalizeLanguage(locale ?? defaultLanguage) ?? defaultLanguage;
-  const template: string =
-    translations[language]?.[key] ?? translations[defaultLanguage]?.[key] ?? key;
+  const template: string = translations[language]?.[key] ?? translations[defaultLanguage]?.[key] ?? key;
   return template.replace(/\{(\w+)\}/g, (match, name: string) => {
     const replacement = values[name];
     return replacement === undefined ? match : String(replacement);

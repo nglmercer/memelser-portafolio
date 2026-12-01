@@ -1,12 +1,7 @@
 <template>
   <div class="visual-loading" v-if="store.loading.value || store.error.value">
     <p id="github-data-status" role="status">{{ $t('loadingGithub') }}</p>
-    <button
-      v-if="store.error.value"
-      id="github-retry"
-      type="button"
-      @click="store.load()"
-    >
+    <button v-if="store.error.value" id="github-retry" type="button" @click="store.load()">
       {{ $t('retry') }}
     </button>
   </div>
@@ -64,14 +59,7 @@
                     :max="historyMax"
                   />
                   <label for="range-end">{{ $t('endDate') }}</label>
-                  <input
-                    id="range-end"
-                    v-model="rangeEnd"
-                    type="date"
-                    required
-                    :min="historyMin"
-                    :max="historyMax"
-                  />
+                  <input id="range-end" v-model="rangeEnd" type="date" required :min="historyMin" :max="historyMax" />
                   <button type="submit">{{ $t('applyDates') }}</button>
                 </form>
                 <p v-if="store.rangeError.value" id="range-error" role="alert">{{ $t('invalidDateRange') }}</p>
@@ -129,7 +117,11 @@
           </div>
           <div id="monthly-bars" role="img" :aria-label="monthlyLabel">
             <div v-for="(bar, bi) in monthlyBars" :key="bar.month" class="month-col" :style="{ '--i': bi }">
-              <span class="month-bar" :style="{ height: bar.height + 'px' }" :title="`${bar.month} / ${formatNumber(bar.count)}`"></span>
+              <span
+                class="month-bar"
+                :style="{ height: bar.height + 'px' }"
+                :title="`${bar.month} / ${formatNumber(bar.count)}`"
+              ></span>
               <span class="month-label">{{ bar.label }}</span>
             </div>
           </div>
@@ -258,9 +250,7 @@ const monthlyBars = computed(() => {
 });
 
 const monthlyLabel = computed(
-  () =>
-    `${locale.value}: ` +
-    [...monthlyBars.value].map((b) => `${b.month} ${formatNumber(b.count)}`).join(', '),
+  () => `${locale.value}: ` + [...monthlyBars.value].map((b) => `${b.month} ${formatNumber(b.count)}`).join(', '),
 );
 
 const palette = ['#3974ef', '#c083ee', '#e8ae45', '#55b9b2', '#ed8678', '#91a64e', '#758fae', '#b6a1c5'];

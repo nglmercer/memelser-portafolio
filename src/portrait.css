@@ -1,0 +1,154 @@
+/* The avatar supplies the visual identity; pointer motion responds only to interaction. */
+.portrait-stage {
+  perspective: 1000px;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+}
+.profile-portrait {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  object-fit: contain;
+  transform-origin: center;
+  transition: transform 0.16s ease-out;
+  filter: drop-shadow(0 22px 24px #0002);
+}
+.contributions {
+  padding-top: 8px;
+}
+.contribution-heading {
+  display: flex;
+  gap: 32px;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+.contribution-heading h2 {
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin: 0;
+}
+.contribution-heading p {
+  max-width: 50ch;
+  color: var(--muted);
+  margin: 0;
+}
+.contribution-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+.contribution {
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 14px;
+  min-width: 0;
+}
+.contribution h3 {
+  font-size: 1.25rem;
+  overflow-wrap: anywhere;
+  margin: 0 0 8px;
+}
+.contribution-repo > span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.contribution p {
+  margin: 20px 0;
+  color: var(--muted);
+}
+.contribution-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 0.875rem;
+  flex-wrap: wrap;
+}
+.contribution-link > span:last-child {
+  margin-inline-start: auto;
+  font-size: 0.875rem;
+}
+.contribution a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.about {
+  grid-template-columns: minmax(240px, 0.85fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: 48px;
+}
+.about-label {
+  padding: 24px;
+  background: var(--surface);
+  border-radius: 20px;
+  gap: 12px;
+}
+.about-label > .icon {
+  display: none;
+}
+.about-avatar {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  align-self: center;
+  border-radius: 14px;
+}
+.about-label > span {
+  font-size: 1rem;
+}
+.about-label .identity-handle {
+  font-size: 1.3rem;
+}
+.article-prose h2 {
+  font-size: 1.45rem;
+  color: var(--text);
+  margin: 36px 0 16px;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 800px) {
+  .contribution-grid {
+    grid-template-columns: 1fr;
+  }
+  .contribution-heading {
+    display: block;
+  }
+  .contribution-heading p {
+    margin-top: 18px;
+  }
+  .about {
+    grid-template-columns: minmax(180px, 0.7fr) minmax(0, 1.3fr);
+    gap: 24px;
+  }
+}
+@media (max-width: 700px) {
+  .portrait-stage {
+    min-height: 0;
+  }
+  .profile-portrait {
+    max-width: 360px;
+  }
+  .about {
+    display: block;
+  }
+  .about-label {
+    display: grid;
+    grid-template-columns: 100px 1fr;
+    align-items: center;
+    padding: 20px;
+    margin-bottom: 32px;
+    gap: 8px 20px;
+  }
+  .about-avatar {
+    grid-row: 1 / 3;
+    width: 100px;
+  }
+  .about-label > span {
+    grid-column: 2;
+  }
+  .contributions {
+    padding-top: 0;
+  }
+}

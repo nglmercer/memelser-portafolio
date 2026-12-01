@@ -7,7 +7,10 @@ assert.deepEqual(routeFromUrl('https://example.test/'), { view: 'home', post: nu
 assert.deepEqual(routeFromUrl('https://example.test/?view=portfolio'), { view: 'home', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/#proyectos'), { view: 'projects', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/#contacto'), { view: 'about', post: null });
-assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=napi-vm&lang=ja'), { view: 'blog', post: 'napi-vm' });
+assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=napi-vm&lang=ja'), {
+  view: 'blog',
+  post: 'napi-vm',
+});
 assert.deepEqual(routeFromUrl('https://example.test/?view=blog&post=invalid'), { view: 'blog', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/?view=home&post=napi-vm'), { view: 'home', post: null });
 assert.deepEqual(routeFromUrl('https://example.test/#blog'), { view: 'blog', post: null });
@@ -22,7 +25,10 @@ for (const v of views) {
 assert(viewSource.includes("navigate('blog', slug)"), 'Blog previews must route to article views');
 assert.equal(postList.length, postSlugs.length, 'Every article slug needs exactly one metadata entry');
 for (const slug of postSlugs) {
-  assert(postList.some((post) => post.slug === slug), `Missing article metadata: ${slug}`);
+  assert(
+    postList.some((post) => post.slug === slug),
+    `Missing article metadata: ${slug}`,
+  );
   for (const language of ['es', 'en']) {
     assert(
       existsSync(new URL(`./src/content/blog/${slug}.${language}.md`, import.meta.url)),
@@ -54,4 +60,6 @@ assert(cvSource.includes('cvProfile') && cvSource.includes('cvSkills'), 'CV must
 const about = readFileSync(new URL('./src/components/AboutSection.vue', import.meta.url), 'utf8');
 assert(about.includes('to="/cv"'), 'About must link to the printable CV');
 
-console.log('Verified four tab panels, article routes, keyboard tabs, the ?view=/?post= URL contract, and the /cv printable view.');
+console.log(
+  'Verified four tab panels, article routes, keyboard tabs, the ?view=/?post= URL contract, and the /cv printable view.',
+);

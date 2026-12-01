@@ -16,13 +16,7 @@
       </a>
     </div>
     <div class="project-grid">
-      <article
-        v-for="(project, i) in featured"
-        :key="project.repo"
-        v-reveal="i"
-        v-spotlight
-        class="project"
-      >
+      <article v-for="(project, i) in featured" :key="project.repo" v-reveal="i" v-spotlight class="project">
         <div class="project-top">
           <span>{{ $t(project.category) }}</span>
           <span v-if="starsOf(project) > 0">
@@ -60,13 +54,7 @@
 
     <h3 class="more-heading">{{ $t('moreProjects') }}</h3>
     <div class="more-grid">
-      <article
-        v-for="(project, i) in more"
-        :key="project.repo"
-        v-reveal="i % 3"
-        v-spotlight
-        class="more-project"
-      >
+      <article v-for="(project, i) in more" :key="project.repo" v-reveal="i % 3" v-spotlight class="more-project">
         <div class="more-top">
           <span class="more-icon" aria-hidden="true">
             <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" v-html="project.icon"></svg>
@@ -82,8 +70,7 @@
             :href="demoOf(project)!"
             target="_blank"
             rel="noopener noreferrer"
-            >{{ demoLabel(demoOf(project)!) }}</a
-          >
+          >{{ demoLabel(demoOf(project)!) }}</a>
         </div>
         <p>{{ $t(project.description) }}</p>
         <div class="project-footer">
@@ -123,14 +110,12 @@
           <span v-if="item.highlight" class="contribution-badge">{{ $t('ongoingContributions') }}</span>
         </div>
         <p>{{ $t(item.text) }}</p>
-        <p v-if="item.items.length > 1" class="contribution-count">{{ $t('contributionCount', { count: item.items.length }) }}</p>
+        <p v-if="item.items.length > 1" class="contribution-count">{{
+          $t('contributionCount', { count: item.items.length })
+        }}</p>
         <ul class="contribution-list">
           <li v-for="entry in item.items" :key="entry.number">
-            <a
-              :href="`https://github.com/${item.repo}/pull/${entry.number}`"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a :href="`https://github.com/${item.repo}/pull/${entry.number}`" target="_blank" rel="noopener noreferrer">
               <span class="pr-number">#{{ entry.number }}</span>
               <span v-if="entry.scope" class="pr-scope">{{ entry.scope }}</span>
               <span v-if="entry.title" class="pr-title">{{ entry.title }}</span>

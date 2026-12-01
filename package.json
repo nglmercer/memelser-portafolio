@@ -7,27 +7,32 @@
     "build": "vite build",
     "preview": "vite preview",
     "deploy": "void deploy --platform cloudflare",
-    "typecheck": "vue-tsc --noEmit",
+    "typecheck": "vize check",
+    "fmt": "vize fmt --write && biome format --write src/",
+    "fmt:check": "vize fmt --check && biome format src/",
+    "lint": "vize lint",
+    "check": "vize ready",
     "github:sync": "npx tsx scripts/sync-github-data.ts",
     "test": "npx tsx verify-i18n.mts && npx tsx verify-tabs.mts && npx tsx verify-blog.mts && npx tsx verify-terrain.mts && npx tsx verify-github-sync.mts && node verify-github-data.mjs"
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
     "@types/three": "^0.187.0",
-    "@vitejs/plugin-vue": "^6.0.10",
+    "@vizejs/vite-plugin": "^0.793.0",
     "tsx": "^4.23.15",
-    "typescript": "^5.9.3",
-    "vite": "^8.3.4",
-    "void": "^1.1.11",
-    "vue-tsc": "^3.3.13"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vize": "^0.793.0",
+    "void": "^1.12.2"
   },
   "engines": {
     "node": ">=24.21.0"
   },
   "dependencies": {
-    "marked": "^18.3.0",
+    "marked": "^18.4.0",
     "three": "^0.187.0",
-    "vue": "^3.5.44",
-    "vue-i18n": "^11.4.16",
-    "vue-router": "^5.4.0"
+    "vue": "^3.5.46",
+    "vue-i18n": "^11.4.24",
+    "vue-router": "^5.6.0"
   }
 }

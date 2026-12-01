@@ -1,0 +1,99 @@
+/* Hero: quiet secondary links under the primary call to action. */
+.hero-links {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.hero-links .text-link {
+  font-weight: 600;
+  text-underline-offset: 5px;
+}
+.hero-links .text-link:hover {
+  text-decoration: underline;
+}
+
+/* Terrain legibility: fixed legend, adaptive-label transitions and camera-depth vignette. */
+#terrain {
+  position: relative;
+  z-index: 0;
+}
+.terrain-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  border-radius: inherit;
+  background: radial-gradient(
+    ellipse at center,
+    transparent 46%,
+    color-mix(in srgb, var(--line) 13%, transparent) 72%,
+    color-mix(in srgb, var(--line) 30%, transparent) 100%
+  );
+}
+.terrain-label-layer {
+  z-index: 2;
+}
+.terrain-axis-label {
+  transition:
+    opacity 0.22s ease,
+    visibility 0.22s ease;
+}
+.terrain-hud {
+  z-index: 3;
+}
+.terrain-toolbar {
+  z-index: 4;
+}
+.terrain-tooltip {
+  z-index: 5;
+}
+.terrain-mini-legend {
+  position: absolute;
+  inset-inline-start: 12px;
+  bottom: 54px;
+  z-index: 3;
+  display: grid;
+  gap: 3px;
+  padding: 6px 8px;
+  border: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--control-bg) 72%, transparent);
+  color: var(--muted);
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  line-height: 1.1;
+}
+.terrain-mini-legend-caption {
+  font-size: 0.5625rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.terrain-mini-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.625rem;
+  font-variant-numeric: tabular-nums;
+}
+.terrain-mini-legend-row i {
+  display: block;
+  width: 72px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--line), var(--accent));
+}
+@media (max-width: 500px) {
+  .terrain-mini-legend {
+    inset-inline-start: 9px;
+    bottom: 50px;
+    padding: 5px 6px;
+  }
+  .terrain-mini-legend-caption {
+    font-size: 0.5rem;
+  }
+  .terrain-mini-legend-row i {
+    width: 64px;
+  }
+}

@@ -3,7 +3,8 @@
     <div class="hero-copy">
       <h1>
         <span>{{ $t('headlineFirst') }}</span><br />
-        <span>{{ $t('headlineSecond') }}</span><span class="dimension">{{ $t('dimension') }}<span class="period">.</span></span>
+        <span>{{ $t('headlineSecond') }}</span><span class="dimension">{{ $t('dimension') }}<span class="period"
+          >.</span></span>
       </h1>
       <p>{{ $t('intro') }}</p>
       <a class="button primary" href="?view=projects" @click.prevent="goProjects">
@@ -116,7 +117,9 @@
               :data-tooltip="String($t('terrainView3d'))"
               @click="view = 'iso'"
             >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 21 8l-9 5-9-5zM4 12l8 4 8-4M4 16l8 4 8-4" /></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path
+                  d="M12 3 21 8l-9 5-9-5zM4 12l8 4 8-4M4 16l8 4 8-4"
+                /></svg>
             </button>
             <button
               type="button"
@@ -126,7 +129,13 @@
               :data-tooltip="String($t('terrainViewTop'))"
               @click="view = 'top'"
             >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" /><path d="M4 10h16M10 4v16" /></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect
+                  x="4"
+                  y="4"
+                  width="16"
+                  height="16"
+                  rx="2"
+                /><path d="M4 10h16M10 4v16" /></svg>
             </button>
             <button
               type="button"
@@ -136,7 +145,9 @@
               :data-tooltip="String($t('terrainViewSide'))"
               @click="view = 'side'"
             >
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 19v-7M10 19V6M14 19v-9M18 19V9" /></svg>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path
+                  d="M4 19h16M6 19v-7M10 19V6M14 19v-9M18 19V9"
+                /></svg>
             </button>
           </span>
           <button
@@ -156,7 +167,9 @@
             :data-tooltip="String($t('terrainZoomIn'))"
             @click="zoom(0.86)"
           >
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4M11 8v6M8 11h6" /></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path
+                d="m16.5 16.5 4 4M11 8v6M8 11h6"
+              /></svg>
           </button>
           <button
             type="button"
@@ -165,7 +178,9 @@
             :data-tooltip="String($t('terrainZoomOut'))"
             @click="zoom(1.16)"
           >
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m16.5 16.5 4 4M8 11h6" /></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path
+                d="m16.5 16.5 4 4M8 11h6"
+              /></svg>
           </button>
           <button
             type="button"
@@ -183,8 +198,12 @@
             :data-tooltip="String(isFullscreen ? $t('terrainExitFullscreen') : $t('terrainFullscreen'))"
             @click="toggleFullscreen"
           >
-            <svg v-if="isFullscreen" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" /></svg>
-            <svg v-else class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" /></svg>
+            <svg v-if="isFullscreen" class="icon" viewBox="0 0 24 24" aria-hidden="true"><path
+                d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"
+              /></svg>
+            <svg v-else class="icon" viewBox="0 0 24 24" aria-hidden="true"><path
+                d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"
+              /></svg>
           </button>
           <button
             type="button"
@@ -192,7 +211,9 @@
             :aria-label="String($t('terrainHelp'))"
             :data-tooltip="String($t('terrainHint'))"
           >
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.9.5-1.1 1-1.1 2M12 17h.01" /></svg>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path
+                d="M9.5 9a2.5 2.5 0 1 1 3.6 2.2c-.9.5-1.1 1-1.1 2M12 17h.01"
+              /></svg>
           </button>
         </div>
       </div>

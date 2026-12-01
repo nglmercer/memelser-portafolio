@@ -21,10 +21,20 @@ const previous = {
   profile: 'https://github.com/nglmercer',
   repos: [
     {
-      id: 1, name: 'demo-app', fullName: 'nglmercer/demo-app', description: 'Old desc',
-      url: 'https://github.com/nglmercer/demo-app', language: 'Rust', stars: 5, forks: 1,
-      isFork: false, topics: [], updated: '2026-01-01T00:00:00Z',
-      demo: 'https://demo.example/app', homepage: null, archived: false,
+      id: 1,
+      name: 'demo-app',
+      fullName: 'nglmercer/demo-app',
+      description: 'Old desc',
+      url: 'https://github.com/nglmercer/demo-app',
+      language: 'Rust',
+      stars: 5,
+      forks: 1,
+      isFork: false,
+      topics: [],
+      updated: '2026-01-01T00:00:00Z',
+      demo: 'https://demo.example/app',
+      homepage: null,
+      archived: false,
     },
   ],
   days,
@@ -36,22 +46,41 @@ const previous = {
 
 const apiRepos: ApiRepo[] = [
   {
-    id: 1, name: 'demo-app', full_name: 'nglmercer/demo-app', description: 'New desc',
-    html_url: 'https://github.com/nglmercer/demo-app', language: 'Rust',
-    stargazers_count: 7, forks_count: 2, fork: false, topics: ['cli'],
-    updated_at: '2026-10-01T00:00:00Z', homepage: null, archived: false,
+    id: 1,
+    name: 'demo-app',
+    full_name: 'nglmercer/demo-app',
+    description: 'New desc',
+    html_url: 'https://github.com/nglmercer/demo-app',
+    language: 'Rust',
+    stargazers_count: 7,
+    forks_count: 2,
+    fork: false,
+    topics: ['cli'],
+    updated_at: '2026-10-01T00:00:00Z',
+    homepage: null,
+    archived: false,
   },
   {
-    id: 2, name: 'forked', full_name: 'other/forked', description: null,
-    html_url: 'https://github.com/other/forked', language: 'TypeScript',
-    stargazers_count: 100, forks_count: 0, fork: true, topics: [],
-    updated_at: '2026-10-01T00:00:00Z', homepage: 'https://example.com', archived: false,
+    id: 2,
+    name: 'forked',
+    full_name: 'other/forked',
+    description: null,
+    html_url: 'https://github.com/other/forked',
+    language: 'TypeScript',
+    stargazers_count: 100,
+    forks_count: 0,
+    fork: true,
+    topics: [],
+    updated_at: '2026-10-01T00:00:00Z',
+    homepage: 'https://example.com',
+    archived: false,
   },
 ];
 
 const apiCommits: ApiCommitItem[] = [
   {
-    sha: 'abc123', html_url: 'https://github.com/nglmercer/demo-app/commit/abc123',
+    sha: 'abc123',
+    html_url: 'https://github.com/nglmercer/demo-app/commit/abc123',
     repository: { full_name: 'nglmercer/demo-app' },
     commit: { message: 'feat: thing\n\nbody', author: { date: '2026-10-01T10:00:00Z' } },
   },
@@ -97,7 +126,12 @@ assert.deepEqual(snapshot.history, days);
 assert.deepEqual(snapshot.languages, { Rust: 1 });
 assert.deepEqual(computeLanguages([]), {});
 assert.deepEqual(computeStats([], []), {
-  publicRepos: 0, ownedRepos: 0, forkedRepos: 0, stars: 0, contributions: 0, activeDays: 0,
+  publicRepos: 0,
+  ownedRepos: 0,
+  forkedRepos: 0,
+  stars: 0,
+  contributions: 0,
+  activeDays: 0,
 });
 
 console.log('Verified GitHub sync mapping: curated links preserved, stats/languages correct, history carried forward.');

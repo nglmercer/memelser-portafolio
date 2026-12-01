@@ -1,0 +1,105 @@
+/* Design tokens and the five color palettes. */
+:root {
+  --bg: #10110f;
+  --surface: #171916;
+  --line: #30332b;
+  --text: #f3f4ec;
+  --muted: #a2a69b;
+  --accent: #d0ff71;
+  --display: "Sora", sans-serif;
+  --body: "DM Sans", sans-serif;
+  --page-width: 1240px;
+  --gutter: clamp(20px, 5vw, 72px);
+}
+/* Five complete palettes, shared by the page and its 3D lighting. */
+:root {
+  color-scheme: dark;
+  --accent-ink: #171c0f;
+  --accent-hover: #e2ffac;
+  --accent-line: #738d40;
+  --on-accent: #14190e;
+  --on-accent-muted: #45532b;
+  --contact-button-bg: #15190f;
+  --contact-button-hover: #303b1f;
+  --control-bg: #10110fe8;
+  --field-line: #636859;
+  --tag-line: #3d4337;
+  --tag-text: #c6cdbd;
+}
+:root[data-theme="violet"] {
+  --bg: #111018;
+  --surface: #1c1927;
+  --line: #383142;
+  --text: #f3effc;
+  --muted: #b1a9bf;
+  --accent: #c5acff;
+  --accent-ink: #231639;
+  --accent-hover: #ddccff;
+  --accent-line: #78619e;
+  --on-accent: #231639;
+  --on-accent-muted: #4d356e;
+  --contact-button-bg: #231639;
+  --contact-button-hover: #392650;
+  --control-bg: #111018e8;
+  --field-line: #756486;
+  --tag-line: #493e57;
+  --tag-text: #cfc1e1;
+}
+:root[data-theme="cyan"] {
+  --bg: #0b1419;
+  --surface: #13232b;
+  --line: #2a414c;
+  --text: #eef9fb;
+  --muted: #a0b9c2;
+  --accent: #70e0ee;
+  --accent-ink: #08282f;
+  --accent-hover: #a6f0f8;
+  --accent-line: #37848f;
+  --on-accent: #08282f;
+  --on-accent-muted: #20515a;
+  --contact-button-bg: #08282f;
+  --contact-button-hover: #12424a;
+  --control-bg: #0b1419e8;
+  --field-line: #537783;
+  --tag-line: #355361;
+  --tag-text: #bad7df;
+}
+:root[data-theme="ember"] {
+  --bg: #19110e;
+  --surface: #2b1c16;
+  --line: #4b3327;
+  --text: #fbf3eb;
+  --muted: #c2ada0;
+  --accent: #ffbd88;
+  --accent-ink: #361b0c;
+  --accent-hover: #ffd3b0;
+  --accent-line: #a6663a;
+  --on-accent: #361b0c;
+  --on-accent-muted: #6a371c;
+  --contact-button-bg: #361b0c;
+  --contact-button-hover: #572c15;
+  --control-bg: #19110ee8;
+  --field-line: #86624d;
+  --tag-line: #644432;
+  --tag-text: #dfc5b3;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --line: #cbd5e1;
+  --text: #182235;
+  --muted: #526176;
+  --accent: #214acb;
+  --accent-ink: #ffffff;
+  --accent-hover: #183bad;
+  --accent-line: #aebff4;
+  --on-accent: #ffffff;
+  --on-accent-muted: #e1e9ff;
+  --contact-button-bg: #ffffff;
+  --contact-button-hover: #e2eafe;
+  --control-bg: #f8fafce8;
+  --field-line: #94a3b8;
+  --tag-line: #b8c5d6;
+  --tag-text: #43536a;
+}

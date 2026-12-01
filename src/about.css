@@ -1,0 +1,272 @@
+/* Profile, biography and skills are separate responsive grid regions. */
+#panel-about .about {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.5fr);
+  grid-template-areas: "profile biography" "skills skills";
+  gap: 36px 48px;
+  padding-top: 48px;
+  padding-bottom: 48px;
+  align-items: center;
+}
+.about-label {
+  grid-area: profile;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  border-radius: 20px;
+  align-self: stretch;
+}
+.about-avatar {
+  width: 100%;
+  height: auto;
+  max-width: 220px;
+  max-height: 260px;
+  object-fit: contain;
+  grid-row: auto;
+  align-self: center;
+}
+.about-label > span {
+  grid-column: auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.about-label .identity-handle {
+  font-size: 1.125rem;
+}
+.about-content {
+  grid-area: biography;
+  min-width: 0;
+}
+.about h2 {
+  font-size: clamp(2rem, 3.8vw, 3.4rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  margin-bottom: 24px;
+}
+.about-content .about-intro {
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
+  line-height: 1.7;
+  margin: 0 0 20px;
+}
+.about-content > p {
+  max-width: 60ch;
+  line-height: 1.8;
+  margin-bottom: 0;
+}
+.about > .practice-list {
+  grid-area: skills;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 0;
+}
+.about > .practice-list > div {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  padding: 22px;
+  align-content: start;
+  gap: 6px 14px;
+  min-width: 0;
+}
+.practice-list h3,
+.practice-list > div > span {
+  overflow-wrap: anywhere;
+}
+.contact-main {
+  min-width: 0;
+}
+.contact-main > div {
+  min-width: 0;
+}
+.contact h2 {
+  line-height: 1.25;
+}
+@media (max-width: 1100px) {
+  .explorer-layout {
+    grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1.6fr);
+  }
+  .explorer-sidebar {
+    padding: 20px;
+  }
+  .preview-modes {
+    order: 3;
+    flex-basis: 100%;
+  }
+  .preview-modes button {
+    flex: 1;
+  }
+  #project-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .activity-filters {
+    align-items: start;
+  }
+  #date-range-form {
+    flex: 1;
+    justify-content: flex-end;
+  }
+  #panel-about .about {
+    gap: 28px;
+  }
+  .about > .practice-list {
+    gap: 14px;
+  }
+  .about > .practice-list > div {
+    padding: 18px;
+    grid-template-columns: 1fr;
+  }
+  .about > .practice-list .icon {
+    grid-row: auto;
+  }
+  .about > .practice-list > div > span {
+    grid-column: 1;
+  }
+}
+@media (max-width: 800px) {
+  .explorer-layout {
+    grid-template-columns: 1fr;
+  }
+  .explorer-sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+  .explorer-sidebar .explorer-search {
+    margin: 0;
+  }
+  .project-summary p {
+    margin-bottom: 12px;
+  }
+  .activity-filters {
+    display: block;
+  }
+  .year-filter {
+    margin-bottom: 18px;
+    width: max-content;
+    max-width: 100%;
+  }
+  #date-range-form {
+    justify-content: flex-start;
+  }
+  .about > .practice-list {
+    grid-template-columns: 1fr;
+  }
+  .about > .practice-list > div {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 4px 14px;
+  }
+  .about > .practice-list .icon {
+    grid-row: 1 / 3;
+  }
+  .about > .practice-list > div > span {
+    grid-column: 2;
+  }
+  #panel-about .about {
+    grid-template-columns: minmax(160px, 0.65fr) minmax(0, 1.4fr);
+    gap: 28px;
+  }
+  .about-label {
+    padding: 18px;
+  }
+  .about-avatar {
+    max-width: 170px;
+  }
+}
+@media (max-width: 560px) {
+  .explorer-sidebar {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  #project-frame {
+    height: 380px;
+  }
+  #project-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .browser-toolbar {
+    flex-wrap: wrap;
+  }
+  #preview-kind {
+    margin-inline-start: 0;
+    flex-basis: 100%;
+  }
+  .carousel-controls {
+    gap: 14px;
+  }
+  .activity-filters #date-range-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+  }
+  #date-range-form label:nth-of-type(1) {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  #range-start {
+    grid-column: 1;
+    grid-row: 2;
+    width: 100%;
+  }
+  #date-range-form label:nth-of-type(2) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  #range-end {
+    grid-column: 2;
+    grid-row: 2;
+    width: 100%;
+  }
+  #date-range-form button {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+  }
+  #panel-about .about {
+    grid-template-columns: 1fr;
+    grid-template-areas: "profile" "biography" "skills";
+    gap: 28px;
+    padding-top: 28px;
+    padding-bottom: 32px;
+  }
+  .about-label {
+    display: grid;
+    grid-template-columns: 88px minmax(0, 1fr);
+    justify-content: start;
+    align-items: center;
+    gap: 8px 18px;
+    text-align: start;
+    padding: 20px;
+  }
+  .about-avatar {
+    grid-row: 1 / 3;
+    max-width: none;
+    width: 88px;
+    max-height: 110px;
+  }
+  .about-label > span {
+    grid-column: 2;
+    justify-self: start;
+  }
+  .about-label .identity-handle {
+    font-size: 1rem;
+  }
+  .about h2 {
+    font-size: 2rem;
+  }
+  .about > .practice-list > div {
+    padding: 20px;
+  }
+  .contact-main {
+    padding: 24px;
+  }
+  .contact h2 {
+    font-size: 2rem;
+  }
+}

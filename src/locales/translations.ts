@@ -1,14 +1,14 @@
-import {filterTranslations} from './filter-translations';
-import {cvTranslations} from './cv-translations';
-import {visualTranslations} from './visual-translations';
-import {fluidTranslations} from './fluid-translations';
-import {expandedTranslations} from './expanded-translations';
-import {blogTranslations} from './blog-translations';
-import {blogUiTranslations} from './blog-ui-translations';
-import {portfolioTranslations} from './portfolio-translations';
+import { filterTranslations } from './filter-translations';
+import { cvTranslations } from './cv-translations';
+import { visualTranslations } from './visual-translations';
+import { fluidTranslations } from './fluid-translations';
+import { expandedTranslations } from './expanded-translations';
+import { blogTranslations } from './blog-translations';
+import { blogUiTranslations } from './blog-ui-translations';
+import { portfolioTranslations } from './portfolio-translations';
 // Keep each locale complete. Repository names and technology names are proper nouns.
 const sources = {
-es: `
+  es: `
 skip=Saltar a proyectos
 projects=Proyectos
 about=Sobre mí
@@ -74,7 +74,7 @@ codeSymbol=Símbolo de código
 metaTitle=memelser · Desarrollo en otra dimensión
 metaDescription=Portafolio de memelser / nglmercer. Desarrollador web, desktop y multiplataforma en Perú. Proyectos de streaming, Rust e integraciones.
 `,
-en: `
+  en: `
 skip=Skip to projects
 projects=Projects
 about=About me
@@ -140,7 +140,7 @@ codeSymbol=Code symbol
 metaTitle=memelser · Code in another dimension
 metaDescription=Portfolio of memelser / nglmercer. Web, desktop, and cross-platform developer in Peru. Streaming, Rust, and integration projects.
 `,
-pt: `
+  pt: `
 skip=Ir para os projetos
 projects=Projetos
 about=Sobre mim
@@ -206,7 +206,7 @@ codeSymbol=Símbolo de código
 metaTitle=memelser · Código em outra dimensão
 metaDescription=Portfólio de memelser / nglmercer. Desenvolvedor web, desktop e multiplataforma no Peru. Projetos de transmissão ao vivo, Rust e integrações.
 `,
-fr: `
+  fr: `
 skip=Aller aux projets
 projects=Projets
 about=À propos
@@ -272,7 +272,7 @@ codeSymbol=Symbole de code
 metaTitle=memelser · Le code dans une autre dimension
 metaDescription=Portfolio de memelser / nglmercer. Développeur web, bureau et multiplateforme au Pérou. Projets de diffusion, Rust et intégrations.
 `,
-de: `
+  de: `
 skip=Zu den Projekten
 projects=Projekte
 about=Über mich
@@ -338,7 +338,7 @@ codeSymbol=Code-Symbol
 metaTitle=memelser · Code in einer neuen Dimension
 metaDescription=Portfolio von memelser / nglmercer. Web-, Desktop- und plattformübergreifender Entwickler in Peru. Projekte mit Streaming, Rust und Integrationen.
 `,
-zh: `
+  zh: `
 skip=跳转到项目
 projects=项目
 about=关于我
@@ -404,7 +404,7 @@ codeSymbol=代码符号
 metaTitle=memelser · 探索代码的新维度
 metaDescription=memelser / nglmercer 的作品集。来自秘鲁的网页、桌面和跨平台开发者，项目涵盖直播、Rust 和平台集成。
 `,
-ja: `
+  ja: `
 skip=プロジェクトへ移動
 projects=プロジェクト
 about=私について
@@ -470,7 +470,7 @@ codeSymbol=コードのシンボル
 metaTitle=memelser · コードでひらく新たな次元
 metaDescription=memelser / nglmercer のポートフォリオ。ペルーを拠点とするウェブ、デスクトップ、クロスプラットフォーム開発者。配信、Rust、連携のプロジェクト。
 `,
-ko: `
+  ko: `
 skip=프로젝트로 이동
 projects=프로젝트
 about=소개
@@ -536,7 +536,7 @@ codeSymbol=코드 기호
 metaTitle=memelser · 코드로 여는 새로운 차원
 metaDescription=memelser / nglmercer의 포트폴리오. 페루의 웹, 데스크톱, 크로스 플랫폼 개발자. 스트리밍, Rust, 연동 프로젝트.
 `,
-ar: `
+  ar: `
 skip=انتقل إلى المشاريع
 projects=المشاريع
 about=نبذة عني
@@ -602,7 +602,7 @@ codeSymbol=رمز برمجي
 metaTitle=memelser · البرمجة في بُعد جديد
 metaDescription=معرض أعمال memelser / nglmercer. مطوّر ويب وسطح مكتب ومنصات متعددة في بيرو. مشاريع البث وRust والتكاملات.
 `,
-hi: `
+  hi: `
 skip=प्रोजेक्ट पर जाएँ
 projects=प्रोजेक्ट
 about=मेरे बारे में
@@ -667,7 +667,7 @@ areasLabel=डेवलपमेंट के क्षेत्र
 codeSymbol=कोड का चिह्न
 metaTitle=memelser · कोड का एक नया आयाम
 metaDescription=memelser / nglmercer का पोर्टफ़ोलियो। पेरू में वेब, डेस्कटॉप और मल्टी-प्लेटफ़ॉर्म डेवलपर। स्ट्रीमिंग, Rust और इंटीग्रेशन प्रोजेक्ट।
-`
+`,
 };
 
 const preferences: Record<string, string[]> = {
@@ -680,27 +680,74 @@ const preferences: Record<string, string[]> = {
   ja: ['テーマ', 'ライム', 'バイオレット', 'シアン', 'アンバー', 'ライト', 'テーマを{theme}に変更しました。'],
   ko: ['테마', '라임', '바이올렛', '시안', '앰버', '라이트', '테마가 {theme}(으)로 변경되었습니다.'],
   ar: ['المظهر', 'ليموني', 'بنفسجي', 'سماوي', 'كهرماني', 'فاتح', 'تم تغيير المظهر إلى {theme}.'],
-  hi: ['थीम', 'लाइम', 'वायलेट', 'सियान', 'ऐंबर', 'हल्का', 'थीम {theme} में बदल दी गई है।']
+  hi: ['थीम', 'लाइम', 'वायलेट', 'सियान', 'ऐंबर', 'हल्का', 'थीम {theme} में बदल दी गई है।'],
 };
 const preferenceKeys = ['theme', 'themeLime', 'themeViolet', 'themeCyan', 'themeEmber', 'themeLight', 'themeChanged'];
 const tabCopy: Record<string, string[]> = {
-  es: ['Portafolio', 'Secciones', 'Notas técnicas sobre motores, herramientas y bindings nativos, con código real de mis proyectos.'],
-  en: ['Portfolio', 'Sections', 'Technical notes on engines, tooling and native bindings, with real code from my projects.'],
-  pt: ['Portfólio', 'Seções', 'Notas técnicas sobre motores, ferramentas e bindings nativos, com código real dos meus projetos.'],
-  fr: ['Portfolio', 'Rubriques', 'Notes techniques sur les moteurs, les outils et les bindings natifs, avec du vrai code de mes projets.'],
-  de: ['Portfolio', 'Bereiche', 'Technische Notizen zu Engines, Werkzeugen und nativen Bindings – mit echtem Code aus meinen Projekten.'],
+  es: [
+    'Portafolio',
+    'Secciones',
+    'Notas técnicas sobre motores, herramientas y bindings nativos, con código real de mis proyectos.',
+  ],
+  en: [
+    'Portfolio',
+    'Sections',
+    'Technical notes on engines, tooling and native bindings, with real code from my projects.',
+  ],
+  pt: [
+    'Portfólio',
+    'Seções',
+    'Notas técnicas sobre motores, ferramentas e bindings nativos, com código real dos meus projetos.',
+  ],
+  fr: [
+    'Portfolio',
+    'Rubriques',
+    'Notes techniques sur les moteurs, les outils et les bindings natifs, avec du vrai code de mes projets.',
+  ],
+  de: [
+    'Portfolio',
+    'Bereiche',
+    'Technische Notizen zu Engines, Werkzeugen und nativen Bindings – mit echtem Code aus meinen Projekten.',
+  ],
   zh: ['作品集', '栏目', '关于引擎、工具和原生绑定的技术笔记，附带我项目中的真实代码。'],
-  ja: ['作品集', 'セクション', 'エンジン、ツール、ネイティブバインディングに関する技術ノート。自分のプロジェクトの実際のコード付き。'],
+  ja: [
+    '作品集',
+    'セクション',
+    'エンジン、ツール、ネイティブバインディングに関する技術ノート。自分のプロジェクトの実際のコード付き。',
+  ],
   ko: ['포트폴리오', '섹션', '엔진, 도구, 네이티브 바인딩에 관한 기술 노트로, 제 프로젝트의 실제 코드를 담았습니다.'],
   ar: ['معرض الأعمال', 'الأقسام', 'ملاحظات تقنية عن المحركات والأدوات والروابط الأصلية، مع شيفرة حقيقية من مشاريعي.'],
-  hi: ['पोर्टफ़ोलियो', 'सेक्शन', 'इंजन, टूलिंग और नेटिव बाइंडिंग पर तकनीकी नोट्स, मेरे प्रोजेक्टों के असली कोड के साथ।']
+  hi: ['पोर्टफ़ोलियो', 'सेक्शन', 'इंजन, टूलिंग और नेटिव बाइंडिंग पर तकनीकी नोट्स, मेरे प्रोजेक्टों के असली कोड के साथ।'],
 };
 
-export const translations: Record<string, Record<string, string>> = Object.fromEntries(Object.entries(sources).map(([locale, source]) => {
-  const entries = source.split('\n').filter(line => line.includes('=')).map(line => {
-    const separator = line.indexOf('=');
-    return [line.slice(0, separator), line.slice(separator + 1)];
-  });
-  if (new Set(entries.map(([key]) => key)).size !== entries.length) throw new Error(`Duplicate translation key: ${locale}`);
-  return [locale, {...Object.fromEntries(entries), ...Object.fromEntries(preferenceKeys.map((key, index) => [key, preferences[locale][index]])), ...blogTranslations[locale], ...Object.fromEntries(['portfolio','sections','metaBlogDescription'].map((key,index) => [key,tabCopy[locale][index]])), ...blogUiTranslations[locale], ...expandedTranslations[locale], ...fluidTranslations[locale], ...visualTranslations[locale], ...filterTranslations[locale], ...cvTranslations[locale], ...portfolioTranslations[locale]}];
-}));
+export const translations: Record<string, Record<string, string>> = Object.fromEntries(
+  Object.entries(sources).map(([locale, source]) => {
+    const entries = source
+      .split('\n')
+      .filter((line) => line.includes('='))
+      .map((line) => {
+        const separator = line.indexOf('=');
+        return [line.slice(0, separator), line.slice(separator + 1)];
+      });
+    if (new Set(entries.map(([key]) => key)).size !== entries.length)
+      throw new Error(`Duplicate translation key: ${locale}`);
+    return [
+      locale,
+      {
+        ...Object.fromEntries(entries),
+        ...Object.fromEntries(preferenceKeys.map((key, index) => [key, preferences[locale][index]])),
+        ...blogTranslations[locale],
+        ...Object.fromEntries(
+          ['portfolio', 'sections', 'metaBlogDescription'].map((key, index) => [key, tabCopy[locale][index]]),
+        ),
+        ...blogUiTranslations[locale],
+        ...expandedTranslations[locale],
+        ...fluidTranslations[locale],
+        ...visualTranslations[locale],
+        ...filterTranslations[locale],
+        ...cvTranslations[locale],
+        ...portfolioTranslations[locale],
+      },
+    ];
+  }),
+);

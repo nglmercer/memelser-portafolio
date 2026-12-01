@@ -1,10 +1,5 @@
 <template>
-  <section
-    v-if="store.data.value"
-    id="repository-explorer"
-    class="project-explorer"
-    aria-labelledby="explorer-heading"
-  >
+  <section v-if="store.data.value" id="repository-explorer" class="project-explorer" aria-labelledby="explorer-heading">
     <div class="visual-heading">
       <h2 id="explorer-heading">{{ $t('projectExplorer') }}</h2>
       <div id="technology-badges">

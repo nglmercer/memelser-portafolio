@@ -62,20 +62,16 @@
           </h1>
           <p class="article-lead">{{ localized(current.excerpt, String(locale)) }}</p>
           <p v-if="!isNative" class="blog-note">{{ $t('blogFallbackNote') }}</p>
-          <div
-            v-if="html"
-            ref="proseRef"
-            class="article-prose"
-            v-html="html"
-            @click="onProseClick"
-          ></div>
+          <div v-if="html" ref="proseRef" class="article-prose" v-html="html" @click="onProseClick"></div>
           <p v-else-if="failed" class="blog-note" role="alert">{{ $t('githubError') }}</p>
           <div v-else class="article-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="article-source">
             <span>{{ $t('relatedProject') }}</span>
             <a :href="`https://github.com/nglmercer/${current.repo}`" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 19c-5 1-5-3-7-3M15 22v-4c0-1-.3-2-1-2 4-.5 6-2 6-6 0-1-.4-2-1-3 .2-1 .2-2-.2-3-2 0-3 1-3 1a12 12 0 0 0-7 0S7 4 5 4c-.4 1-.4 2-.2 3-.6 1-1 2-1 3 0 4 2 5.5 6 6-.7.5-1 1-1 2v4" />
+                <path
+                  d="M9 19c-5 1-5-3-7-3M15 22v-4c0-1-.3-2-1-2 4-.5 6-2 6-6 0-1-.4-2-1-3 .2-1 .2-2-.2-3-2 0-3 1-3 1a12 12 0 0 0-7 0S7 4 5 4c-.4 1-.4 2-.2 3-.6 1-1 2-1 3 0 4 2 5.5 6 6-.7.5-1 1-1 2v4"
+                />
               </svg>
               {{ current.repo }}
             </a>
@@ -89,8 +85,7 @@
                 :href="`#${heading.id}`"
                 :aria-current="activeHeading === heading.id ? 'location' : undefined"
                 @click.prevent="goToHeading(heading.id)"
-                >{{ heading.text }}</a
-              >
+              >{{ heading.text }}</a>
             </li>
           </ol>
         </nav>
@@ -158,7 +153,9 @@ function observeHeadings(): void {
   if (!root || typeof IntersectionObserver === 'undefined') return;
   observer = new IntersectionObserver(
     (entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
       if (visible[0]) activeHeading.value = visible[0].target.id;
     },
     { rootMargin: '-80px 0px -65% 0px' },
@@ -192,10 +189,14 @@ watch(
   { immediate: true },
 );
 
-watch(current, (post) => {
-  if (post) window.addEventListener('scroll', onScroll, { passive: true });
-  else window.removeEventListener('scroll', onScroll);
-}, { immediate: true });
+watch(
+  current,
+  (post) => {
+    if (post) window.addEventListener('scroll', onScroll, { passive: true });
+    else window.removeEventListener('scroll', onScroll);
+  },
+  { immediate: true },
+);
 
 onBeforeUnmount(() => {
   observer?.disconnect();

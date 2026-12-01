@@ -53,11 +53,7 @@ export function buildTerrain(days: ActivityDay[], scale: HeightScale = 'log'): T
   };
 }
 
-export function cellPosition(
-  cell: TerrainCell,
-  weeks: number,
-  spacing = CELL_SPACING,
-): [number, number] {
+export function cellPosition(cell: TerrainCell, weeks: number, spacing = CELL_SPACING): [number, number] {
   return [(cell.week - (weeks - 1) / 2) * spacing, (cell.weekday - 3) * spacing];
 }
 
@@ -145,10 +141,7 @@ export function terrainPeriods(data: Pick<GithubData, 'history'>): string[] {
   return ['recent', ...years];
 }
 
-export function periodDays(
-  data: Pick<GithubData, 'days' | 'history'>,
-  period: string,
-): ActivityDay[] {
+export function periodDays(data: Pick<GithubData, 'days' | 'history'>, period: string): ActivityDay[] {
   if (period === 'recent') return data.days;
   if (/^\d{4}$/.test(period)) return data.history.filter((day) => day.date.startsWith(period));
   return [];

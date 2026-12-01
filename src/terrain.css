@@ -1,0 +1,298 @@
+/* 3D contribution terrain: surface, labels, HUD and toolbar. */
+.terrain-surface {
+  aspect-ratio: auto;
+  height: 540px;
+  max-height: none;
+  background: transparent;
+  overflow: hidden;
+  border-radius: 20px;
+}
+#terrain {
+  filter: none;
+  cursor: grab;
+  width: 100%;
+  height: 100%;
+}
+#terrain:active {
+  cursor: grabbing;
+}
+.terrain-fallback {
+  display: none;
+  padding: 24px;
+  color: var(--muted);
+  text-align: center;
+}
+.terrain-unavailable .terrain-fallback {
+  display: block;
+}
+.terrain-unavailable canvas {
+  display: none;
+}
+.terrain-caption {
+  justify-content: center;
+  flex-wrap: wrap;
+  text-align: center;
+}
+.terrain-caption > span:first-child {
+  font-weight: 600;
+}
+.terrain-stage {
+  width: 100%;
+}
+.terrain-stage:fullscreen {
+  background: var(--bg);
+  padding: 20px var(--gutter);
+}
+.terrain-stage:fullscreen .terrain-surface {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  max-height: none;
+}
+@media (max-width: 700px) {
+  .terrain-surface {
+    height: 420px;
+    max-width: none;
+  }
+  .terrain-caption {
+    flex-direction: column;
+  }
+}
+.terrain-label-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.terrain-axis-label {
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--muted);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 6px var(--bg);
+}
+.terrain-axis-tick {
+  font-size: 10px;
+}
+.terrain-month-label,
+.terrain-weekday-label {
+  opacity: 0.9;
+}
+.terrain-tooltip {
+  position: absolute;
+  z-index: 4;
+  transform: translate(-50%, -120%);
+  padding: 6px 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 8px 24px #0004;
+}
+#terrain:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+.terrain-hud {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  pointer-events: none;
+}
+.terrain-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--control-bg);
+  backdrop-filter: blur(10px);
+  font-size: 0.75rem;
+  line-height: 1.1;
+}
+.terrain-stat strong {
+  font-weight: 650;
+  font-size: 0.8125rem;
+}
+.terrain-stat small {
+  color: var(--muted);
+  font-size: 0.68rem;
+}
+.terrain-toolbar {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 20px);
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--control-bg);
+  backdrop-filter: blur(12px);
+  transform: translateX(-50%);
+  box-shadow: 0 8px 24px #0002;
+}
+.terrain-select-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 34px;
+  padding-inline: 6px 2px;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+.terrain-select-wrap .icon {
+  width: 16px;
+  height: 16px;
+}
+.terrain-select-wrap select {
+  max-width: 126px;
+  height: 30px;
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  outline: 0;
+}
+.terrain-select-wrap select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.terrain-divider {
+  width: 1px;
+  height: 22px;
+  margin: 0 3px;
+  background: var(--line);
+  flex: 0 0 auto;
+}
+.terrain-view-group {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0;
+  border-inline: 1px solid var(--line);
+}
+.terrain-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  flex: 0 0 auto;
+}
+.terrain-tool .icon {
+  width: 17px;
+  height: 17px;
+}
+.terrain-tool:hover,
+.terrain-tool:focus-visible {
+  color: var(--text);
+  background: var(--surface);
+}
+.terrain-tool[aria-pressed="true"] {
+  color: var(--accent);
+  background: var(--surface);
+}
+.terrain-tool[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: min(250px, 72vw);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 8px 24px #0005;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.terrain-tool[data-tooltip]:hover::after,
+.terrain-tool[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.terrain-toolbar > .terrain-tool:last-child[data-tooltip]::after {
+  left: auto;
+  right: auto;
+  inset-inline-end: -4px;
+  transform: translate(0, 4px);
+}
+.terrain-toolbar > .terrain-tool:last-child[data-tooltip]:hover::after,
+.terrain-toolbar > .terrain-tool:last-child[data-tooltip]:focus-visible::after {
+  transform: translate(0, 0);
+}
+[dir="rtl"] .terrain-tool[data-tooltip]::after {
+  transform: translate(50%, 4px);
+}
+[dir="rtl"] .terrain-tool[data-tooltip]:hover::after,
+[dir="rtl"] .terrain-tool[data-tooltip]:focus-visible::after {
+  transform: translate(50%, 0);
+}
+@media (max-width: 700px) {
+  .terrain-hud {
+    top: 9px;
+    inset-inline-start: 9px;
+    gap: 4px;
+  }
+  .terrain-stat {
+    padding: 4px 7px;
+  }
+  .terrain-stat-best,
+  .terrain-stat-longest {
+    display: none;
+  }
+  .terrain-toolbar {
+    bottom: 9px;
+  }
+}
+@media (max-width: 420px) {
+  .terrain-toolbar {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .terrain-toolbar::-webkit-scrollbar {
+    display: none;
+  }
+  .terrain-select-wrap select {
+    max-width: 126px;
+  }
+  .terrain-stat-streak {
+    display: none;
+  }
+}

@@ -139,8 +139,7 @@ export function useTerrainScene(
   let axisMaterials: THREE.LineBasicMaterial[] = [];
   let disposables: { dispose: () => void }[] = [];
 
-  const reduced =
-    typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const reduced = typeof window !== 'undefined' ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   paused.value = reduced?.matches ?? false;
 
   function draw(): void {
@@ -242,7 +241,10 @@ export function useTerrainScene(
     const surface = surfaceColor;
     const text = textColor;
     baseColors = terrain.cells.map((_, i) => {
-      const ratio = Math.max(0, Math.min(1, ((targetHeights[i] ?? MIN_HEIGHT) - MIN_HEIGHT) / (MAX_HEIGHT - MIN_HEIGHT)));
+      const ratio = Math.max(
+        0,
+        Math.min(1, ((targetHeights[i] ?? MIN_HEIGHT) - MIN_HEIGHT) / (MAX_HEIGHT - MIN_HEIGHT)),
+      );
       return line.clone().lerp(accent, ratio);
     });
     for (let i = 0; i < Math.min(terrain.cells.length, CAPACITY); i++) {
@@ -269,7 +271,8 @@ export function useTerrainScene(
     for (const material of axisMaterials) {
       material.color.set(styles.getPropertyValue('--line').trim() || '#30332b');
     }
-    if (marker) (marker.material as THREE.LineBasicMaterial).color.set(styles.getPropertyValue('--text').trim() || '#f3f4ec');
+    if (marker)
+      (marker.material as THREE.LineBasicMaterial).color.set(styles.getPropertyValue('--text').trim() || '#f3f4ec');
   }
 
   function clearAxes(): void {
@@ -368,10 +371,8 @@ export function useTerrainScene(
     const sideView = options.view.value === 'side';
     const forcedFirst = monthLabels.find((item) => item.label.monthIndex === firstIndex) ?? monthLabels[0];
     const forcedLast = monthLabels.find((item) => item.label.monthIndex === lastIndex) ?? monthLabels.at(-1);
-    const overlaps = (
-      a: (typeof monthLabels)[number],
-      b: (typeof monthLabels)[number],
-    ): boolean => a.left < b.right + gap && b.left < a.right + gap;
+    const overlaps = (a: (typeof monthLabels)[number], b: (typeof monthLabels)[number]): boolean =>
+      a.left < b.right + gap && b.left < a.right + gap;
     let lastKept = forcedFirst;
 
     for (const item of monthLabels) {
@@ -397,10 +398,7 @@ export function useTerrainScene(
     const sideView = options.view.value === 'side';
 
     if (options.view.value === 'iso') {
-      addAxisLine(
-        [new threeModule.Vector3(axisX, 0, backZ), new threeModule.Vector3(axisX, MAX_HEIGHT, backZ)],
-        0.55,
-      );
+      addAxisLine([new threeModule.Vector3(axisX, 0, backZ), new threeModule.Vector3(axisX, MAX_HEIGHT, backZ)], 0.55);
       const tickLines: THREE.Vector3[] = [];
       const guides: THREE.Vector3[] = [];
       const showTickLabel = ticks.map(() => false);
@@ -410,7 +408,8 @@ export function useTerrainScene(
         const isLast = index === ticks.length - 1;
         const farEnough = lastShownTick < 0 || tick.height - ticks[lastShownTick].height > minimumLabelGap;
         if (tick.count === 0 || farEnough || isLast) {
-          if (isLast && !farEnough && lastShownTick >= 0 && ticks[lastShownTick].count !== 0) showTickLabel[lastShownTick] = false;
+          if (isLast && !farEnough && lastShownTick >= 0 && ticks[lastShownTick].count !== 0)
+            showTickLabel[lastShownTick] = false;
           showTickLabel[index] = true;
           lastShownTick = index;
         }
@@ -469,15 +468,7 @@ export function useTerrainScene(
           index,
         );
       } else {
-        addLabel(
-          label,
-          x,
-          0.03,
-          halfZ + 0.18,
-          'terrain-axis-label terrain-month-label',
-          'month',
-          index,
-        );
+        addLabel(label, x, 0.03, halfZ + 0.18, 'terrain-axis-label terrain-month-label', 'month', index);
       }
       if (!sideView && index > 0) {
         const boundary = x - CELL_SPACING / 2;
@@ -490,7 +481,10 @@ export function useTerrainScene(
     if (!sideView) addAxisSegments(gridLines, 0.22);
 
     if (options.view.value === 'top') {
-      const weekdayFormatter = new Intl.DateTimeFormat(String(options.locale.value), { weekday: 'narrow', timeZone: 'UTC' });
+      const weekdayFormatter = new Intl.DateTimeFormat(String(options.locale.value), {
+        weekday: 'narrow',
+        timeZone: 'UTC',
+      });
       for (const weekday of [1, 3, 5]) {
         const label = weekdayFormatter.format(new Date(Date.UTC(2024, 0, weekday, 12)));
         addLabel(
@@ -866,10 +860,7 @@ export function useTerrainScene(
   async function init(): Promise<void> {
     if (initialized) return;
     try {
-      const [THREE, css2d] = await Promise.all([
-        import('three'),
-        import('three/addons/renderers/CSS2DRenderer.js'),
-      ]);
+      const [THREE, css2d] = await Promise.all([import('three'), import('three/addons/renderers/CSS2DRenderer.js')]);
       threeModule = THREE;
       const canvas = canvasRef.value;
       const host = hostRef.value;
@@ -985,7 +976,13 @@ export function useTerrainScene(
           baseRotationX = terrainGroup.rotation.x;
           baseRotationY = terrainGroup.rotation.y;
         }
-        drag = { x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, pointerType: event.pointerType };
+        drag = {
+          x: event.clientX,
+          y: event.clientY,
+          startX: event.clientX,
+          startY: event.clientY,
+          pointerType: event.pointerType,
+        };
         canvas.setPointerCapture(event.pointerId);
       };
       const onPointerMove = (event: PointerEvent): void => {

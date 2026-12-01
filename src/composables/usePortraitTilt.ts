@@ -1,10 +1,7 @@
 import { onBeforeUnmount, type Ref } from 'vue';
 
 /** Pointer tilt for the about portrait. Honors reduced-motion and touch. */
-export function usePortraitTilt(
-  stageRef: Ref<HTMLElement | null>,
-  portraitRef: Ref<HTMLImageElement | null>,
-): void {
+export function usePortraitTilt(stageRef: Ref<HTMLElement | null>, portraitRef: Ref<HTMLImageElement | null>): void {
   if (typeof window === 'undefined') return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const reset = (): void => {

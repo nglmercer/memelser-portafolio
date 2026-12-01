@@ -4,7 +4,14 @@
       <span class="brand-icon">m.</span> memelser<span class="brand-slash">/</span>
     </a>
     <nav aria-label="Navegación principal">
-      <div ref="tabsRef" class="content-tabs" :class="{ 'has-pill': pillReady }" role="tablist" aria-label="Secciones" @keydown="onKeydown">
+      <div
+        ref="tabsRef"
+        class="content-tabs"
+        :class="{ 'has-pill': pillReady }"
+        role="tablist"
+        aria-label="Secciones"
+        @keydown="onKeydown"
+      >
         <span class="tab-pill" aria-hidden="true"></span>
         <button
           v-for="item in tabs"

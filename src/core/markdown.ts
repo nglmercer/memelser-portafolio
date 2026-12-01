@@ -54,9 +54,7 @@ export function renderMarkdown(source: string, labels: MarkdownLabels): Rendered
         return `<div class="code-block"><div class="code-head">${label}${button}</div><pre><code${cls}>${escapeHtml(token.text)}</code></pre></div>\n`;
       },
       table(this, token: Tokens.Table): string {
-        const head = token.header
-          .map((cell) => `<th>${this.parser.parseInline(cell.tokens)}</th>`)
-          .join('');
+        const head = token.header.map((cell) => `<th>${this.parser.parseInline(cell.tokens)}</th>`).join('');
         const rows = token.rows
           .map((row) => `<tr>${row.map((cell) => `<td>${this.parser.parseInline(cell.tokens)}</td>`).join('')}</tr>`)
           .join('');

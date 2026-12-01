@@ -7,7 +7,8 @@ const locales = Object.keys(translations);
 const keys = Object.keys(translations.es).sort();
 for (const [locale, dictionary] of Object.entries(translations)) {
   assert.deepEqual(Object.keys(dictionary).sort(), keys, `${locale}: incomplete dictionary`);
-  for (const [key, value] of Object.entries(dictionary)) assert(value.trim().length, `${locale}.${key}: empty translation`);
+  for (const [key, value] of Object.entries(dictionary))
+    assert(value.trim().length, `${locale}.${key}: empty translation`);
   for (const key of ['stars', 'snapshot', 'themeChanged']) {
     assert.deepEqual(dictionary[key].match(/\{\w+\}/g), translations.es[key].match(/\{\w+\}/g));
   }

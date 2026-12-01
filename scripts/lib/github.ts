@@ -60,7 +60,11 @@ export async function fetchAllRepos(user: string, token?: string): Promise<ApiRe
 }
 
 /** Most recent commits authored by the user across all their repos. */
-export async function fetchRecentCommits(user: string, token: string | undefined, limit: number): Promise<ApiCommitItem[]> {
+export async function fetchRecentCommits(
+  user: string,
+  token: string | undefined,
+  limit: number,
+): Promise<ApiCommitItem[]> {
   const data = await getJson<{ items: ApiCommitItem[] }>(
     `${API}/search/commits?q=${encodeURIComponent(`author:${user}`)}&sort=author-date&order=desc&per_page=${limit}`,
     token,

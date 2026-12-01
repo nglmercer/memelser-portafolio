@@ -1,0 +1,87 @@
+/* A single project control surface. */
+#repository-explorer {
+  position: relative;
+}
+#repository-explorer .explorer-compact-toolbar {
+  position: relative;
+  z-index: 3;
+  display: block;
+  margin-bottom: 0;
+  width: min(48%, 420px);
+}
+#repository-explorer .explorer-main {
+  display: block;
+  margin-top: -46px;
+}
+#repository-explorer .carousel-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 0 12px;
+  border: 0;
+  background: transparent;
+  margin: 0;
+}
+#repository-explorer .carousel-controls button,
+#repository-explorer #project-open {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  border-radius: 8px;
+  text-decoration: none;
+}
+#repository-explorer .carousel-pagination {
+  gap: 2px;
+}
+#repository-explorer #project-counter {
+  font-size: 0.8rem;
+  min-width: 65px;
+  text-align: center;
+  color: var(--muted);
+}
+#repository-explorer .browser-window {
+  border-radius: 14px;
+  overflow: hidden;
+}
+#repository-explorer #project-frame {
+  display: block;
+  width: 100%;
+  height: clamp(320px, 58vh, 580px);
+  border: 0;
+}
+#repository-explorer .project-picker-trigger {
+  border: 0;
+  background: transparent;
+  padding: 6px 0;
+  min-height: 34px;
+  font-size: 0.95rem;
+}
+#repository-explorer .project-picker-panel {
+  min-width: min(380px, 85vw);
+}
+@media (max-width: 600px) {
+  #repository-explorer .explorer-compact-toolbar {
+    width: 100%;
+    margin-bottom: 4px;
+  }
+  #repository-explorer .explorer-main {
+    margin-top: 0;
+  }
+  #repository-explorer .carousel-controls {
+    justify-content: flex-start;
+    padding-bottom: 10px;
+  }
+  #repository-explorer #project-open {
+    margin-inline-start: auto;
+  }
+  #repository-explorer .project-picker-panel {
+    width: min(380px, 85vw);
+  }
+}

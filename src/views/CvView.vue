@@ -4,7 +4,9 @@
       <router-link class="cv-back" to="/">{{ $t('home') }}</router-link>
       <button class="cv-print-button" type="button" @click="print">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2m-12-3h12v6H6z" />
+          <path
+            d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2m-12-3h12v6H6z"
+          />
         </svg>
         <span>{{ $t('cvPrint') }}</span>
       </button>
@@ -74,9 +76,7 @@ const github = useGithub();
 const projects = showcaseProjects.filter((project) => project.featured);
 const contributions = showcaseContributions;
 
-const topLanguages = computed(() =>
-  github.data.value ? Object.keys(github.data.value.languages).slice(0, 6) : [],
-);
+const topLanguages = computed(() => (github.data.value ? Object.keys(github.data.value.languages).slice(0, 6) : []));
 
 function tagLabel(tag: string): string {
   if (tag === 'streamingTag') return String(t('streamingTag'));
@@ -84,7 +84,12 @@ function tagLabel(tag: string): string {
 }
 
 function latest(item: (typeof showcaseContributions)[number]): string {
-  return item.items.map((entry) => entry.date).sort().at(-1) ?? '';
+  return (
+    item.items
+      .map((entry) => entry.date)
+      .sort()
+      .at(-1) ?? ''
+  );
 }
 
 function print(): void {

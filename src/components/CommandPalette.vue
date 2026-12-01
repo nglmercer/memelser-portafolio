@@ -80,7 +80,12 @@ const items = computed<Item[]>(() => {
   const loc = String(locale.value);
   const list: Item[] = [];
   for (const view of views) {
-    list.push({ id: `view-${view}`, group: String(t('paletteSections')), label: String(t(view)), run: () => emit('navigate', view) });
+    list.push({
+      id: `view-${view}`,
+      group: String(t('paletteSections')),
+      label: String(t(view)),
+      run: () => emit('navigate', view),
+    });
   }
   for (const slug of postSlugs) {
     const meta = postMeta(slug);
@@ -91,7 +96,12 @@ const items = computed<Item[]>(() => {
       run: () => emit('navigate', 'blog', slug),
     });
   }
-  list.push({ id: 'cv', group: String(t('paletteSections')), label: String(t('cvViewCv')), run: () => window.location.assign('/cv') });
+  list.push({
+    id: 'cv',
+    group: String(t('paletteSections')),
+    label: String(t('cvViewCv')),
+    run: () => window.location.assign('/cv'),
+  });
   list.push({
     id: 'github',
     group: String(t('paletteSections')),
@@ -99,7 +109,12 @@ const items = computed<Item[]>(() => {
     run: () => window.open('https://github.com/nglmercer', '_blank', 'noopener'),
   });
   for (const theme of themes) {
-    list.push({ id: `theme-${theme}`, group: String(t('theme')), label: String(t(themeLabels[theme] ?? theme)), run: () => setTheme(theme) });
+    list.push({
+      id: `theme-${theme}`,
+      group: String(t('theme')),
+      label: String(t(themeLabels[theme] ?? theme)),
+      run: () => setTheme(theme),
+    });
   }
   for (const code of supportedLanguages) {
     list.push({

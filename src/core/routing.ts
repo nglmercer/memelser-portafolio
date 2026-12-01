@@ -1,14 +1,7 @@
 export const views = ['home', 'projects', 'blog', 'about'] as const;
 export type View = (typeof views)[number];
 
-export const postSlugs = [
-  'napi-vm',
-  'napi-bindings',
-  'obs-rs',
-  'ferrite',
-  'webdeck-pairing',
-  'tiktools-core',
-] as const;
+export const postSlugs = ['napi-vm', 'napi-bindings', 'obs-rs', 'ferrite', 'webdeck-pairing', 'tiktools-core'] as const;
 export type PostSlug = (typeof postSlugs)[number];
 
 export interface Route {

@@ -1,0 +1,186 @@
+/* Theme and language preference menus. */
+.preference-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.preference-menu {
+  position: relative;
+}
+.preference-trigger {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface);
+  cursor: pointer;
+  font-size: 0.8125rem;
+  line-height: 1.2;
+  user-select: none;
+}
+.preference-trigger::-webkit-details-marker {
+  display: none;
+}
+.preference-trigger svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.preference-trigger .dropdown-caret {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s;
+}
+.preference-menu[open] .dropdown-caret {
+  transform: rotate(180deg);
+}
+.preference-menu[open] .preference-trigger,
+.preference-trigger:hover {
+  border-color: var(--accent);
+}
+.preference-panel {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 12px);
+  width: 230px;
+  max-width: calc(100vw - 32px);
+  max-height: min(500px, 70svh);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 16px 48px #0004;
+  z-index: 50;
+}
+.preference-panel fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.preference-panel legend {
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 6px 10px 12px;
+  width: 100%;
+}
+.preference-choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+.preference-choice:hover,
+.preference-choice:focus-within {
+  background: color-mix(in srgb, var(--accent) 9%, var(--surface));
+}
+.preference-choice:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+.choice-radio {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+}
+.choice-check {
+  margin-inline-start: auto;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  flex-shrink: 0;
+}
+.choice-radio:checked ~ .choice-check {
+  opacity: 1;
+}
+.theme-swatches {
+  display: flex;
+  direction: ltr;
+  flex-shrink: 0;
+}
+.theme-swatches i {
+  width: 14px;
+  height: 20px;
+  border: 1px solid #ffffff35;
+}
+.theme-swatches i:first-child {
+  border-radius: 5px 0 0 5px;
+}
+.theme-swatches i:last-child {
+  border-radius: 0 5px 5px 0;
+}
+.preference-choice > span[lang] {
+  unicode-bidi: isolate;
+}
+.language-panel {
+  width: 200px;
+}
+#language-code {
+  min-width: 20px;
+  direction: ltr;
+  letter-spacing: 0.5px;
+}
+
+.preference-trigger {
+  border: 0;
+  border-radius: 50px;
+  background: var(--surface);
+  min-height: 44px;
+  font-size: 0.875rem;
+}
+.preference-panel {
+  border-radius: 18px;
+  padding: 12px;
+  box-shadow: 0 20px 60px #0002;
+}
+.preference-panel legend {
+  font-size: 0.875rem;
+}
+.preference-choice {
+  min-height: 48px;
+  border-radius: 10px;
+}
+.theme-swatches i {
+  width: 16px;
+  height: 24px;
+}
+:lang(ar) h1,
+:lang(hi) h1,
+:lang(zh) h1,
+:lang(ja) h1,
+:lang(ko) h1,
+:lang(ar) h2,
+:lang(hi) h2,
+:lang(zh) h2,
+:lang(ja) h2,
+:lang(ko) h2 {
+  letter-spacing: 0;
+  line-height: 1.4;
+}
