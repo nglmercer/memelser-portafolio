@@ -45,12 +45,17 @@ async function getJson<T>(url: string, token?: string): Promise<T> {
   return (await response.json()) as T;
 }
 
-/** All public repos for a user, newest activity first, across every page. */
+/**
+ * All repos owned by a user, newest activity first, across every page.
+ * `type=owner` (not `all`): `all` also returns repos under other accounts the
+ * user collaborates on (e.g. hernan-lc/*), which broke the snapshot contract
+ * that every repo URL lives under github.com/<user>/.
+ */
 export async function fetchAllRepos(user: string, token?: string): Promise<ApiRepo[]> {
   const repos: ApiRepo[] = [];
   for (let page = 1; ; page++) {
     const batch = await getJson<ApiRepo[]>(
-      `${API}/users/${encodeURIComponent(user)}/repos?per_page=100&page=${page}&type=all&sort=updated`,
+      `${API}/users/${encodeURIComponent(user)}/repos?per_page=100&page=${page}&type=owner&sort=updated`,
       token,
     );
     repos.push(...batch);
@@ -77,10 +82,15 @@ export async function fetchProfileUrl(user: string, token?: string): Promise<str
   return profile.html_url;
 }
 
+function httpsOnly(value: string | null | undefined): string | null {
+  return value && /^https:\/\//.test(value) ? value : null;
+}
+
 /** Map one API repo to the snapshot shape. Curated `demo` links survive via `previous`. */
 export function mapRepo(api: ApiRepo, previous: Map<number, GithubRepo>): GithubRepo {
   const old = previous.get(api.id);
-  const homepage = api.homepage && /^https:\/\//.test(api.homepage) ? api.homepage : null;
+  const homepage = httpsOnly(api.homepage);
+  const curated = httpsOnly(old?.demo) ?? httpsOnly(old?.homepage);
   return {
     id: api.id,
     name: api.name,
@@ -93,8 +103,8 @@ export function mapRepo(api: ApiRepo, previous: Map<number, GithubRepo>): Github
     isFork: api.fork,
     topics: api.topics ?? [],
     updated: api.updated_at,
-    demo: old?.demo ?? homepage,
-    homepage: old?.homepage ?? homepage,
+    demo: curated ?? homepage,
+    homepage: curated ?? homepage,
     archived: api.archived,
   };
 }

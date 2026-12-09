@@ -3,16 +3,17 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e9edf3">
-  <title>memelser · Desarrollo en otra dimensión</title>
-  <meta name="description" content="Portafolio de memelser / nglmercer. Desarrollador web, desktop y multiplataforma en Perú. Proyectos de streaming, Rust e integraciones.">
+  <title>memelser · Rust &amp; TypeScript Developer — Streaming, Native Bindings, Desktop</title>
+  <meta name="description" content="Portfolio of memelser / nglmercer (Hernan Laime Condori): Rust and TypeScript developer in Peru, remote available. Streaming tools, native Node.js bindings, desktop apps, and merged open-source contributions to Sonora, napi-rs, Perry and Vize.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="memelser">
-  <meta property="og:title" content="memelser · Desarrollo en otra dimensión">
-  <meta property="og:description" content="Portafolio de memelser / nglmercer. Desarrollador web, desktop y multiplataforma en Perú. Proyectos de streaming, Rust e integraciones.">
+  <meta property="og:url" content="https://memeserver.uk/">
+  <meta property="og:title" content="memelser · Rust &amp; TypeScript Developer">
+  <meta property="og:description" content="Rust and TypeScript developer from Peru (remote, UTC−5): live-streaming tools, native bindings for Node.js/Bun/Deno and desktop apps. Merged contributions to Sonora, napi-rs, Perry and Vize.">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="memelser · Desarrollo en otra dimensión">
-  <meta name="twitter:description" content="Desarrollador web, desktop y multiplataforma en Perú.">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"memelser","alternateName":"nglmercer","jobTitle":"Web, desktop and multiplatform developer","address":{"@type":"PostalAddress","addressCountry":"PE"},"sameAs":["https://github.com/nglmercer"]}</script>
+  <meta name="twitter:title" content="memelser · Rust &amp; TypeScript Developer">
+  <meta name="twitter:description" content="Rust · TypeScript · streaming · native bindings · desktop. Remote from Peru (UTC−5).">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hernan Laime Condori","alternateName":["memelser","nglmercer"],"jobTitle":"Rust and TypeScript Developer","description":"Web, desktop and cross-platform developer specializing in live streaming, native bindings and real-time systems.","address":{"@type":"PostalAddress","addressCountry":"PE"},"email":"mailto:nglmercer@gmail.com","url":"https://memeserver.uk/","sameAs":["https://github.com/nglmercer","https://memeserver.uk/"]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap">
@@ -49,7 +50,43 @@
     <div class="loader-name" aria-hidden="true">memelser/</div>
     <div class="loader-bar" aria-hidden="true"><i></i></div>
   </div>
-  <script>setTimeout(function(){var l=document.getElementById('app-loader');if(l)l.classList.add('show')},300)</script>
+  <script>
+    (function () {
+      var loading = {
+        es: 'Cargando portafolio',
+        en: 'Loading portfolio',
+        pt: 'Carregando portfólio',
+        fr: 'Chargement du portfolio',
+        de: 'Portfolio wird geladen',
+        zh: '正在加载作品集',
+        ja: 'ポートフォリオを読み込み中',
+        ko: '포트폴리오 불러오는 중',
+        ar: 'جارٍ تحميل معرض الأعمال',
+        hi: 'पोर्टफ़ोलियो लोड हो रहा है',
+      };
+      var lang = 'es';
+      try {
+        var param = new URLSearchParams(location.search).get('lang');
+        var saved = localStorage.getItem('memelser.language');
+        var nav = (navigator.languages || [navigator.language || '']).map(function (l) {
+          return String(l).toLowerCase().replace('_', '-').split('-')[0];
+        });
+        lang = [param, saved].concat(nav).map(function (l) {
+          return l && String(l).toLowerCase().replace('_', '-').split('-')[0];
+        }).filter(function (l) { return l && loading[l]; })[0] || 'es';
+      } catch (error) {}
+      var loader = document.getElementById('app-loader');
+      if (loader) {
+        loader.setAttribute('aria-label', loading[lang]);
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+      }
+      setTimeout(function () {
+        var l = document.getElementById('app-loader');
+        if (l) l.classList.add('show');
+      }, 300);
+    })();
+  </script>
   <div id="app"></div>
   <script type="module" src="/src/main.ts"></script>
 </body>

@@ -1,11 +1,12 @@
-import { boltIcon, chipIcon, codeIcon, gridIcon, videoIcon, windowIcon } from './portfolio';
+import { boltIcon, chipIcon, codeIcon, gridIcon, playIcon, videoIcon, windowIcon } from './portfolio';
 import type { PostSlug } from '../core/routing';
+import { postCopy } from './postCopy';
 
-/** Articles are written in Spanish and English; other locales read the English version. */
-export interface Localized {
-  es: string;
-  en: string;
-}
+/**
+ * Article copy in every supported locale (es, en, pt, fr, de, zh, ja, ko, ar, hi).
+ * Keys are locale codes; `localized()` falls back to English when a locale is absent.
+ */
+export type Localized = Record<string, string>;
 
 export interface PostMeta {
   slug: PostSlug;
@@ -21,7 +22,22 @@ export interface PostMeta {
   excerpt: Localized;
 }
 
-export const postList: PostMeta[] = [
+const posts: PostMeta[] = [
+  {
+    slug: 'portfolio-orbit',
+    repo: 'memelser-portafolio',
+    category: 'toolchainCategory',
+    icon: playIcon,
+    minutes: 4,
+    title: {
+      es: 'Este portafolio como sistema orbital: Three.js, Vitest y Cloudflare',
+      en: 'This portfolio as an orbital system: Three.js, Vitest and Cloudflare',
+    },
+    excerpt: {
+      es: 'Cómo convertí mi actividad de GitHub en un átomo orbital 3D interactivo, migré los scripts de verificación a Vitest y lo despliego como un Worker de Cloudflare con sincronización diaria por KV.',
+      en: 'How I turned my GitHub activity into an interactive 3D orbital atom, migrated my verification scripts to Vitest, and ship it as a Cloudflare Worker with a daily KV sync.',
+    },
+  },
   {
     slug: 'napi-vm',
     repo: 'napi-vm',
@@ -103,8 +119,15 @@ export const postList: PostMeta[] = [
   },
 ];
 
+/** Metadata plus the per-locale title/excerpt copy from `postCopy`. */
+export const postList: PostMeta[] = posts.map((post) => ({
+  ...post,
+  title: { ...post.title, ...postCopy[post.slug]?.title },
+  excerpt: { ...post.excerpt, ...postCopy[post.slug]?.excerpt },
+}));
+
 export function localized(text: Localized, locale: string): string {
-  return locale === 'es' ? text.es : text.en;
+  return text[locale] ?? text.en ?? text.es ?? '';
 }
 
 export function postMeta(slug: PostSlug): PostMeta {

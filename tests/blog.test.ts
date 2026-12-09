@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { renderMarkdown } from '../src/core/markdown';
 import { hasPost, postSlugs } from '../src/core/routing';
 import { localized, postList } from '../src/data/posts';
+import { supportedLanguages } from '../src/core/language';
 
 const labels = { copy: 'Copy' };
 
@@ -33,9 +34,18 @@ describe('renderMarkdown', () => {
 describe('articles', () => {
   it.each(postList.map((post) => post.slug))('%s', (slug) => {
     const post = postList.find((p) => p.slug === slug)!;
-    expect(post.title.es && post.title.en && post.excerpt.es && post.excerpt.en, `${slug}: missing copy`).toBeTruthy();
-    expect(localized(post.title, 'es'), `${slug}: titles must be translated`).not.toBe(localized(post.title, 'en'));
-    for (const language of ['es', 'en']) {
+    for (const locale of supportedLanguages) {
+      expect(post.title[locale]?.trim(), `${slug}: missing ${locale} title`).toBeTruthy();
+      expect(post.excerpt[locale]?.trim(), `${slug}: missing ${locale} excerpt`).toBeTruthy();
+      const others = supportedLanguages.filter((other) => other !== locale);
+      for (const other of others) {
+        if (locale < other)
+          expect(localized(post.title, locale), `${slug}: ${locale} title must differ from ${other}`).not.toBe(
+            localized(post.title, other),
+          );
+      }
+    }
+    for (const language of supportedLanguages) {
       const source = readFileSync(new URL(`../src/content/blog/${slug}.${language}.md`, import.meta.url), 'utf8');
       const { html, headings } = renderMarkdown(source, labels);
       expect(headings.length, `${slug}.${language}: expected a few sections`).toBeGreaterThanOrEqual(3);

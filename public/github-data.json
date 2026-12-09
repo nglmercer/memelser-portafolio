@@ -1,32 +1,192 @@
 {
-  "snapshot": "2026-10-19",
+  "snapshot": "2026-12-09",
   "profile": "https://github.com/nglmercer",
   "repos": [
     {
-      "id": 1182565564,
-      "name": "commandclient",
-      "fullName": "nglmercer/commandclient",
-      "description": "a small REST API on your own machine for sending chat messages and commands as your Minecraft player.",
-      "url": "https://github.com/nglmercer/commandclient",
-      "language": "Java",
-      "stars": 0,
-      "forks": 1,
+      "id": 1329988281,
+      "name": "tiktok-signer",
+      "fullName": "nglmercer/tiktok-signer",
+      "description": "Self-hosted TikTok LIVE transport written in Rust.",
+      "url": "https://github.com/nglmercer/tiktok-signer",
+      "language": "Rust",
+      "stars": 8,
+      "forks": 5,
       "isFork": false,
       "topics": [],
-      "updated": "2026-10-19T18:20:01Z",
+      "updated": "2026-12-09T14:39:40Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1451830665,
+      "name": "desktop-rust",
+      "fullName": "nglmercer/desktop-rust",
+      "description": "Focus on what matters instead of fighting with Git.",
+      "url": "https://github.com/nglmercer/desktop-rust",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-08T22:12:09Z",
+      "demo": "https://github.com/apps/desktop",
+      "homepage": "https://github.com/apps/desktop",
+      "archived": false
+    },
+    {
+      "id": 1487858417,
+      "name": "freehand-bun",
+      "fullName": "nglmercer/freehand-bun",
+      "description": "Headless zero-configuration coding-agent runtime compiled to standalone Bun binaries",
+      "url": "https://github.com/nglmercer/freehand-bun",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-08T02:40:54Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1486244605,
+      "name": "gpuijs",
+      "fullName": "nglmercer/gpuijs",
+      "description": null,
+      "url": "https://github.com/nglmercer/gpuijs",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-07T22:57:41Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1247094070,
+      "name": "freellmapiV2",
+      "fullName": "nglmercer/freellmapiV2",
+      "description": "One OpenAI-compatible endpoint.",
+      "url": "https://github.com/nglmercer/freellmapiV2",
+      "language": "Rust",
+      "stars": 28,
+      "forks": 8,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-07T16:39:03Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1473973934,
+      "name": "bc250-encoding-decoding-fix",
+      "fullName": "nglmercer/bc250-encoding-decoding-fix",
+      "description": "Custom VA-API video driver for AMD BC-250, using Vulkan RDNA 2 compute shaders to enable H.264 hardware-accelerated encoding.",
+      "url": "https://github.com/nglmercer/bc250-encoding-decoding-fix",
+      "language": "C",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-07T06:36:07Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1486588649,
+      "name": "desktop",
+      "fullName": "nglmercer/desktop",
+      "description": "Free and open source streaming software built on OBS and Electron.",
+      "url": "https://github.com/nglmercer/desktop",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-07T05:31:02Z",
+      "demo": "https://streamlabs.com",
+      "homepage": "https://streamlabs.com",
+      "archived": false
+    },
+    {
+      "id": 1486528747,
+      "name": "obs-studio-node",
+      "fullName": "nglmercer/obs-studio-node",
+      "description": "libOBS (OBS Studio) for Node.Js, Electron and similar tools",
+      "url": "https://github.com/nglmercer/obs-studio-node",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-07T04:15:35Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1485267721,
+      "name": "vize",
+      "fullName": "nglmercer/vize",
+      "description": "blazing fast Vue.js toolchain. compiler, linter, type checker, formatter, lsp, story system, editors.  already 37k+ tests.",
+      "url": "https://github.com/nglmercer/vize",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-06T17:19:18Z",
+      "demo": "https://vizejs.dev",
+      "homepage": "https://vizejs.dev",
+      "archived": false
+    },
+    {
+      "id": 890684551,
+      "name": "android-linux-desktop",
+      "fullName": "nglmercer/android-linux-desktop",
+      "description": "Documentation and testing of programs, applications and uses of the Linux environment in Android using Termux, both for root users with chroot Linux (root) and proot Linux (noroot)",
+      "url": "https://github.com/nglmercer/android-linux-desktop",
+      "language": "Shell",
+      "stars": 7,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-05T10:14:08Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1482220997,
+      "name": "test-utils",
+      "fullName": "nglmercer/test-utils",
+      "description": "Vue Test Utils for Vue 3",
+      "url": "https://github.com/nglmercer/test-utils",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-03T14:05:46Z",
+      "demo": "https://test-utils.vuejs.org",
+      "homepage": "https://test-utils.vuejs.org",
       "archived": false
     },
     {
       "id": 713208689,
       "name": "TikTools-app",
       "fullName": "nglmercer/TikTools-app",
-      "description": "app for automatize and configure your streams in tiktok ",
+      "description": "app for automatize and configure your streams in livestreamings like \"tiktok\" or anothers planned in future ",
       "url": "https://github.com/nglmercer/TikTools-app",
       "language": "Rust",
-      "stars": 26,
-      "forks": 6,
+      "stars": 29,
+      "forks": 7,
       "isFork": false,
       "topics": [
         "interactive",
@@ -35,25 +195,262 @@
         "streaming",
         "tiktok"
       ],
-      "updated": "2026-10-19T16:53:29Z",
-      "demo": null,
-      "homepage": "",
+      "updated": "2026-12-01T20:34:51Z",
+      "demo": "https://nglmercer.github.io/TikTools-app/",
+      "homepage": "https://nglmercer.github.io/TikTools-app/",
       "archived": false
     },
     {
-      "id": 1179252100,
-      "name": "SonicBoom",
-      "fullName": "nglmercer/SonicBoom",
-      "description": "Rust TTS server and reusable engine powered by Supertonic 3, with OpenAI-compatible HTTP APIs.",
-      "url": "https://github.com/nglmercer/SonicBoom",
+      "id": 1441528714,
+      "name": "liquid-agent",
+      "fullName": "nglmercer/liquid-agent",
+      "description": "Local-only agent for macOS and Linux: LFM3 1.7B / 2B Omni with Auto 200M approvals, Betterwright browser, and voice chat",
+      "url": "https://github.com/nglmercer/liquid-agent",
       "language": "Rust",
-      "stars": 3,
-      "forks": 2,
+      "stars": 1,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-30T14:06:39Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 768414549,
+      "name": "TikLiveApp",
+      "fullName": "nglmercer/TikLiveApp",
+      "description": "depreceated docs for tiktok live app check new \"TikTools-app\"",
+      "url": "https://github.com/nglmercer/TikLiveApp",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "isFork": false,
+      "topics": [
+        "live",
+        "minecraft",
+        "speechchat",
+        "tiktok",
+        "tts",
+        "voz"
+      ],
+      "updated": "2026-11-27T02:30:11Z",
+      "demo": "https://nglmercer.github.io/TikLiveApp/",
+      "homepage": "https://nglmercer.github.io/TikLiveApp/",
+      "archived": false
+    },
+    {
+      "id": 1465731620,
+      "name": "modelsuite-onnx",
+      "fullName": "nglmercer/modelsuite-onnx",
+      "description": "framework that discovers, analyses, converts, optimises, validates and benchmarks ML models, starting with ONNX",
+      "url": "https://github.com/nglmercer/modelsuite-onnx",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-22T23:50:40Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1467676935,
+      "name": "crypto-glue",
+      "fullName": "nglmercer/crypto-glue",
+      "description": "RustCrypto Glue",
+      "url": "https://github.com/nglmercer/crypto-glue",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
       "isFork": true,
       "topics": [],
-      "updated": "2026-10-19T16:16:03Z",
+      "updated": "2026-11-22T16:06:40Z",
+      "demo": "https://kanidm.github.io/crypto-glue/crypto_glue/",
+      "homepage": "https://kanidm.github.io/crypto-glue/crypto_glue/",
+      "archived": false
+    },
+    {
+      "id": 688298188,
+      "name": "TikTok-web-plugin-mixitupapp",
+      "fullName": "nglmercer/TikTok-web-plugin-mixitupapp",
+      "description": "SOUND ALERT and comand-action tiktok plugin for mixitupapp // sonidos alertas y comandos y acciones tiktok conectado a mixitupapp",
+      "url": "https://github.com/nglmercer/TikTok-web-plugin-mixitupapp",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 3,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-19T16:10:00Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1460890269,
+      "name": "fluid-captions-obs",
+      "fullName": "nglmercer/fluid-captions-obs",
+      "description": "Live multilingual captions for OBS with Fluid Speech Pro (Bun engine + C++ OBS plugin)",
+      "url": "https://github.com/nglmercer/fluid-captions-obs",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-17T04:02:31Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1459448488,
+      "name": "tiktok-live-horizon-mod",
+      "fullName": "nglmercer/tiktok-live-horizon-mod",
+      "description": "Native Horizon server mod that turns TikTok LIVE events (chat, gifts, likes, follows) into in-game actions. Port of the Paper plugin commad-tiktok-mod.",
+      "url": "https://github.com/nglmercer/tiktok-live-horizon-mod",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [
+        "horizon",
+        "minecraft",
+        "rust",
+        "tiktok",
+        "tiktok-live"
+      ],
+      "updated": "2026-11-16T02:19:54Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1459442737,
+      "name": "horizon",
+      "fullName": "nglmercer/horizon",
+      "description": "Minecraft: Java Edition 26.3 rewritten from scratch in Rust, checked against vanilla with 281 differential harnesses. Get it with the Horizon launcher.",
+      "url": "https://github.com/nglmercer/horizon",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-16T02:11:24Z",
+      "demo": "https://playhorizon.dev",
+      "homepage": "https://playhorizon.dev",
+      "archived": false
+    },
+    {
+      "id": 1458008702,
+      "name": "lore",
+      "fullName": "nglmercer/lore",
+      "description": "Lore is a next-generation, open source version control system",
+      "url": "https://github.com/nglmercer/lore",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-14T17:39:51Z",
+      "demo": "https://lore.org",
+      "homepage": "https://lore.org",
+      "archived": false
+    },
+    {
+      "id": 1389766918,
+      "name": "WebDeck",
+      "fullName": "nglmercer/WebDeck",
+      "description": "The free stream deck alternative",
+      "url": "https://github.com/nglmercer/WebDeck",
+      "language": "Rust",
+      "stars": 3,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-12T17:28:39Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1017788587,
+      "name": "wshook-extension",
+      "fullName": "nglmercer/wshook-extension",
+      "description": "browser extension designed to intercept and decode messages from TikTok Live,Twitch and Kick streams. It captures various events like chats, gifts, likes, and follows, and provides the ability to forward these events to a specified webhook URL or display them in a separate window.",
+      "url": "https://github.com/nglmercer/wshook-extension",
+      "language": "TypeScript",
+      "stars": 4,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-12T14:55:48Z",
+      "demo": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
+      "homepage": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
+      "archived": false
+    },
+    {
+      "id": 1444413230,
+      "name": "RemakeBackend",
+      "fullName": "nglmercer/RemakeBackend",
+      "description": "backend for authentication, add-on registration, and updates",
+      "url": "https://github.com/nglmercer/RemakeBackend",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-12T07:54:06Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1444602892,
+      "name": "pgrust",
+      "fullName": "nglmercer/pgrust",
+      "description": "Postgres rewritten in Rust, now faster than Postgres and Clickhouse",
+      "url": "https://github.com/nglmercer/pgrust",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-11T14:26:22Z",
+      "demo": "https://pgrust.com",
+      "homepage": "https://pgrust.com",
+      "archived": false
+    },
+    {
+      "id": 1341305712,
+      "name": "better-auth-rs",
+      "fullName": "nglmercer/better-auth-rs",
+      "description": "Better Auth",
+      "url": "https://github.com/nglmercer/better-auth-rs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-11T12:54:52Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1437466924,
+      "name": "termux-personal",
+      "fullName": "nglmercer/termux-personal",
+      "description": "Personal Termux-based Android terminal",
+      "url": "https://github.com/nglmercer/termux-personal",
+      "language": "Java",
+      "stars": 3,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-09T17:57:50Z",
+      "demo": null,
+      "homepage": null,
       "archived": false
     },
     {
@@ -67,9 +464,313 @@
       "forks": 1,
       "isFork": false,
       "topics": [],
-      "updated": "2026-10-19T11:10:32Z",
+      "updated": "2026-11-07T14:17:22Z",
       "demo": "https://www.npmjs.com/package/napi-vm",
       "homepage": "https://www.npmjs.com/package/napi-vm",
+      "archived": false
+    },
+    {
+      "id": 1448834837,
+      "name": "plugins-example-tiktools",
+      "fullName": "nglmercer/plugins-example-tiktools",
+      "description": "Example and first-party plugins for TikTools (extracted from TikTools-app)",
+      "url": "https://github.com/nglmercer/plugins-example-tiktools",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-06T23:46:58Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1448457726,
+      "name": "mistral.rs",
+      "fullName": "nglmercer/mistral.rs",
+      "description": "Fast, flexible LLM inference",
+      "url": "https://github.com/nglmercer/mistral.rs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-06T17:40:41Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1448470784,
+      "name": "candle",
+      "fullName": "nglmercer/candle",
+      "description": "Minimalist ML framework for Rust",
+      "url": "https://github.com/nglmercer/candle",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-06T17:40:28Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1339972281,
+      "name": "minecraft-server-rs",
+      "fullName": "nglmercer/minecraft-server-rs",
+      "description": "A fast, single-binary Minecraft server control panel. Pterodactyl-style, Minecraft-only, no PHP/MySQL/Redis/Docker.",
+      "url": "https://github.com/nglmercer/minecraft-server-rs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-06T12:21:21Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1364731534,
+      "name": "sonora",
+      "fullName": "nglmercer/sonora",
+      "description": "A native music streaming client, built with Rust and GPUI",
+      "url": "https://github.com/nglmercer/sonora",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-03T01:16:37Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1438600237,
+      "name": "L4D2api",
+      "fullName": "nglmercer/L4D2api",
+      "description": "Standalone L4D2 VScript addon (.vpk) + Rust IPC client/installer SDK for TikTools local-host integration",
+      "url": "https://github.com/nglmercer/L4D2api",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-02T02:56:45Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1427482590,
+      "name": "commad-tiktok-mod",
+      "fullName": "nglmercer/commad-tiktok-mod",
+      "description": "send command from a tiktok live",
+      "url": "https://github.com/nglmercer/commad-tiktok-mod",
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-29T03:07:52Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1179252100,
+      "name": "SonicBoom",
+      "fullName": "nglmercer/SonicBoom",
+      "description": "Rust TTS server and reusable engine powered by Supertonic 3, with OpenAI-compatible HTTP APIs.",
+      "url": "https://github.com/nglmercer/SonicBoom",
+      "language": "Rust",
+      "stars": 4,
+      "forks": 3,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-28T13:17:15Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1437102559,
+      "name": "termux-packages",
+      "fullName": "nglmercer/termux-packages",
+      "description": "A package build system for Termux.",
+      "url": "https://github.com/nglmercer/termux-packages",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-28T13:09:42Z",
+      "demo": "https://termux.dev",
+      "homepage": "https://termux.dev",
+      "archived": false
+    },
+    {
+      "id": 1436551323,
+      "name": "ANT-system",
+      "fullName": "nglmercer/ANT-system",
+      "description": "Organizational method system for managing files and folders with consistency, clarity, and automation-friendly structure.",
+      "url": "https://github.com/nglmercer/ANT-system",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-28T03:24:13Z",
+      "demo": "https://ant.mikeworld.dev/",
+      "homepage": "https://ant.mikeworld.dev/",
+      "archived": false
+    },
+    {
+      "id": 1435326079,
+      "name": "termux-app",
+      "fullName": "nglmercer/termux-app",
+      "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+      "url": "https://github.com/nglmercer/termux-app",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-27T06:13:18Z",
+      "demo": "https://f-droid.org/en/packages/com.termux",
+      "homepage": "https://f-droid.org/en/packages/com.termux",
+      "archived": false
+    },
+    {
+      "id": 1422672744,
+      "name": "Vivid",
+      "fullName": "nglmercer/Vivid",
+      "description": "Android version of the open-source Moblin IRL streaming app. Vivid lets you broadcast high-quality live video to platforms like Twitch, YouTube, Facebook, Kick or your own SRT server, with advanced features like multi-network bonding, OBS WebSocket control, configurable overlays, and full I18n support.",
+      "url": "https://github.com/nglmercer/Vivid",
+      "language": "Kotlin",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-25T11:08:03Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1394104134,
+      "name": "ferrite-fw",
+      "fullName": "nglmercer/ferrite-fw",
+      "description": "Rust-native dev server, JS/TS compilation, npm resolution, SSR runtime, and production packager",
+      "url": "https://github.com/nglmercer/ferrite-fw",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-24T20:24:16Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1414493399,
+      "name": "obs-tiktok-widgets",
+      "fullName": "nglmercer/obs-tiktok-widgets",
+      "description": "Native OBS TikTok LIVE widgets: shared Rust connection, Browser Source DOM events, Qt dock and local widgets. Development preview.",
+      "url": "https://github.com/nglmercer/obs-tiktok-widgets",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-21T13:32:02Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1182565564,
+      "name": "commandclient",
+      "fullName": "nglmercer/commandclient",
+      "description": "a small REST API on your own machine for sending chat messages and commands as your Minecraft player.",
+      "url": "https://github.com/nglmercer/commandclient",
+      "language": "Java",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-20T19:35:42Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1378949212,
+      "name": "obs-multi-rtmp",
+      "fullName": "nglmercer/obs-multi-rtmp",
+      "description": "OBS複数サイト同時配信プラグイン",
+      "url": "https://github.com/nglmercer/obs-multi-rtmp",
+      "language": "C++",
+      "stars": 0,
+      "forks": 1,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-20T16:46:23Z",
+      "demo": "https://sorayuki.github.io/obs-multi-rtmp/",
+      "homepage": "https://sorayuki.github.io/obs-multi-rtmp/",
+      "archived": false
+    },
+    {
+      "id": 1426292526,
+      "name": "PEAKapi",
+      "fullName": "nglmercer/PEAKapi",
+      "description": "A local, authenticated REST API for PEAK. Lets a live stream spawn items, entities and hazards in a running game.",
+      "url": "https://github.com/nglmercer/PEAKapi",
+      "language": "C#",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-20T03:47:46Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1426453673,
+      "name": "UnityDoorstop-PEAK",
+      "fullName": "nglmercer/UnityDoorstop-PEAK",
+      "description": "Doorstop -- run C# before Unity does! With a UnityPlayer runtime patcher for PEAK",
+      "url": "https://github.com/nglmercer/UnityDoorstop-PEAK",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-20T03:29:30Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1426055556,
+      "name": "memelser-portafolio",
+      "fullName": "nglmercer/memelser-portafolio",
+      "description": "Portfolio of memelser / nglmercer — Vue 3 + TypeScript on Cloudflare",
+      "url": "https://github.com/nglmercer/memelser-portafolio",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-19T22:00:10Z",
+      "demo": "https://memeserver.uk/",
+      "homepage": "https://memeserver.uk/",
       "archived": false
     },
     {
@@ -89,70 +790,6 @@
       "archived": false
     },
     {
-      "id": 1329988281,
-      "name": "tiktok-signer",
-      "fullName": "nglmercer/tiktok-signer",
-      "description": "Self-hosted TikTok LIVE transport written in Rust.",
-      "url": "https://github.com/nglmercer/tiktok-signer",
-      "language": "TypeScript",
-      "stars": 8,
-      "forks": 3,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-17T22:40:17Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1422672744,
-      "name": "Vivid",
-      "fullName": "nglmercer/Vivid",
-      "description": "Android version of the open-source Moblin IRL streaming app. Vivid lets you broadcast high-quality live video to platforms like Twitch, YouTube, Facebook, Kick or your own SRT server, with advanced features like multi-network bonding, OBS WebSocket control, configurable overlays, and full I18n support.",
-      "url": "https://github.com/nglmercer/Vivid",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "isFork": true,
-      "topics": [],
-      "updated": "2026-10-16T21:08:35Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1389766918,
-      "name": "WebDeck",
-      "fullName": "nglmercer/WebDeck",
-      "description": "The free stream deck alternative",
-      "url": "https://github.com/nglmercer/WebDeck",
-      "language": "Rust",
-      "stars": 3,
-      "forks": 1,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-16T20:17:15Z",
-      "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1378949212,
-      "name": "obs-multi-rtmp",
-      "fullName": "nglmercer/obs-multi-rtmp",
-      "description": "OBS複数サイト同時配信プラグイン",
-      "url": "https://github.com/nglmercer/obs-multi-rtmp",
-      "language": "C++",
-      "stars": 0,
-      "forks": 1,
-      "isFork": true,
-      "topics": [],
-      "updated": "2026-10-16T19:09:16Z",
-      "demo": "https://sorayuki.github.io/obs-multi-rtmp/",
-      "homepage": "https://sorayuki.github.io/obs-multi-rtmp/",
-      "archived": false
-    },
-    {
       "id": 1399063231,
       "name": "ugreen-studio-cli",
       "fullName": "nglmercer/ugreen-studio-cli",
@@ -166,22 +803,6 @@
       "updated": "2026-10-15T13:43:47Z",
       "demo": null,
       "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1247094070,
-      "name": "freellmapiV2",
-      "fullName": "nglmercer/freellmapiV2",
-      "description": "One OpenAI-compatible endpoint.",
-      "url": "https://github.com/nglmercer/freellmapiV2",
-      "language": "Rust",
-      "stars": 18,
-      "forks": 5,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-15T01:30:43Z",
-      "demo": null,
-      "homepage": "",
       "archived": false
     },
     {
@@ -201,38 +822,6 @@
       "archived": false
     },
     {
-      "id": 1414493399,
-      "name": "obs-tiktok-widgets",
-      "fullName": "nglmercer/obs-tiktok-widgets",
-      "description": "Native OBS TikTok LIVE widgets: shared Rust connection, Browser Source DOM events, Qt dock and local widgets. Development preview.",
-      "url": "https://github.com/nglmercer/obs-tiktok-widgets",
-      "language": "C++",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-12T20:43:03Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1394104134,
-      "name": "ferrite-fw",
-      "fullName": "nglmercer/ferrite-fw",
-      "description": "Rust-native dev server, JS/TS compilation, npm resolution, SSR runtime, and production packager",
-      "url": "https://github.com/nglmercer/ferrite-fw",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-05T16:23:59Z",
-      "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
       "id": 1368948096,
       "name": "textintel",
       "fullName": "nglmercer/textintel",
@@ -245,7 +834,7 @@
       "topics": [],
       "updated": "2026-09-30T15:21:59Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -261,23 +850,7 @@
       "topics": [],
       "updated": "2026-09-29T21:00:05Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1364731534,
-      "name": "sonora",
-      "fullName": "nglmercer/sonora",
-      "description": "A native music streaming client, built with Rust and GPUI",
-      "url": "https://github.com/nglmercer/sonora",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": true,
-      "topics": [],
-      "updated": "2026-09-29T16:22:42Z",
-      "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -325,7 +898,7 @@
       "topics": [],
       "updated": "2026-09-25T15:06:55Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -341,7 +914,7 @@
       "topics": [],
       "updated": "2026-09-25T01:30:37Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -405,22 +978,6 @@
       "topics": [],
       "updated": "2026-09-21T17:44:04Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1339972281,
-      "name": "minecraft-server-rs",
-      "fullName": "nglmercer/minecraft-server-rs",
-      "description": "A fast, single-binary Minecraft server control panel. Pterodactyl-style, Minecraft-only, no PHP/MySQL/Redis/Docker.",
-      "url": "https://github.com/nglmercer/minecraft-server-rs",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 1,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-09-20T05:29:35Z",
-      "demo": null,
       "homepage": null,
       "archived": false
     },
@@ -437,7 +994,7 @@
       "topics": [],
       "updated": "2026-09-19T12:39:58Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -469,7 +1026,7 @@
       "topics": [],
       "updated": "2026-09-11T13:17:26Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -485,7 +1042,7 @@
       "topics": [],
       "updated": "2026-09-09T16:11:18Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -528,7 +1085,7 @@
       "url": "https://github.com/nglmercer/java-path-rs",
       "language": "Rust",
       "stars": 0,
-      "forks": 0,
+      "forks": 1,
       "isFork": false,
       "topics": [],
       "updated": "2026-09-07T02:52:31Z",
@@ -584,7 +1141,7 @@
       ],
       "updated": "2026-09-03T04:32:54Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -616,7 +1173,7 @@
       "topics": [],
       "updated": "2026-08-30T22:12:16Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -632,7 +1189,7 @@
       "topics": [],
       "updated": "2026-08-29T19:47:42Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -648,7 +1205,7 @@
       "topics": [],
       "updated": "2026-08-28T02:24:11Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -680,7 +1237,7 @@
       "topics": [],
       "updated": "2026-08-25T22:10:46Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -714,7 +1271,7 @@
       ],
       "updated": "2026-08-22T18:12:13Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -762,7 +1319,7 @@
       "topics": [],
       "updated": "2026-08-21T16:34:36Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -777,22 +1334,6 @@
       "isFork": false,
       "topics": [],
       "updated": "2026-08-21T04:39:03Z",
-      "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1341305712,
-      "name": "better-auth-rs",
-      "fullName": "nglmercer/better-auth-rs",
-      "description": null,
-      "url": "https://github.com/nglmercer/better-auth-rs",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-08-21T03:56:35Z",
       "demo": null,
       "homepage": null,
       "archived": false
@@ -842,7 +1383,7 @@
       "topics": [],
       "updated": "2026-08-11T21:09:25Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -858,7 +1399,7 @@
       "topics": [],
       "updated": "2026-08-09T02:37:33Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -874,7 +1415,7 @@
       "topics": [],
       "updated": "2026-08-07T23:58:52Z",
       "demo": null,
-      "homepage": "http://rustlang-es.org/",
+      "homepage": null,
       "archived": false
     },
     {
@@ -922,7 +1463,7 @@
       "topics": [],
       "updated": "2026-08-07T07:41:47Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -941,7 +1482,7 @@
       ],
       "updated": "2026-07-30T19:28:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -973,7 +1514,7 @@
       "topics": [],
       "updated": "2026-07-30T01:09:26Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1056,7 +1597,7 @@
       ],
       "updated": "2026-07-23T00:55:49Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1108,7 +1649,7 @@
       ],
       "updated": "2026-07-14T20:22:02Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1156,7 +1697,7 @@
       "topics": [],
       "updated": "2026-06-25T02:53:07Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1252,7 +1793,7 @@
       "topics": [],
       "updated": "2026-06-07T23:24:59Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1332,7 +1873,7 @@
       "topics": [],
       "updated": "2026-05-27T04:58:54Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1380,7 +1921,7 @@
       "topics": [],
       "updated": "2026-05-21T16:18:45Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1412,7 +1953,7 @@
       "topics": [],
       "updated": "2026-05-20T05:22:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1428,7 +1969,7 @@
       "topics": [],
       "updated": "2026-05-18T23:55:56Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1480,22 +2021,6 @@
       "archived": false
     },
     {
-      "id": 890684551,
-      "name": "android-linux-desktop",
-      "fullName": "nglmercer/android-linux-desktop",
-      "description": "Documentation and testing of programs, applications and uses of the Linux environment in Android using Termux, both for root users with chroot Linux (root) and proot Linux (noroot)",
-      "url": "https://github.com/nglmercer/android-linux-desktop",
-      "language": "Shell",
-      "stars": 6,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-05-06T04:34:31Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
       "id": 1180528957,
       "name": "pluginmanager-desktop",
       "fullName": "nglmercer/pluginmanager-desktop",
@@ -1508,7 +2033,7 @@
       "topics": [],
       "updated": "2026-04-29T02:42:46Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1572,23 +2097,7 @@
       "topics": [],
       "updated": "2026-04-19T05:20:05Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1017788587,
-      "name": "wshook-extension",
-      "fullName": "nglmercer/wshook-extension",
-      "description": "browser extension designed to intercept and decode messages from TikTok Live,Twitch and Kick streams. It captures various events like chats, gifts, likes, and follows, and provides the ability to forward these events to a specified webhook URL or display them in a separate window.",
-      "url": "https://github.com/nglmercer/wshook-extension",
-      "language": "TypeScript",
-      "stars": 4,
-      "forks": 1,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-04-18T06:18:02Z",
-      "demo": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
-      "homepage": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1636,7 +2145,7 @@
       "topics": [],
       "updated": "2026-04-12T22:10:32Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1719,7 +2228,7 @@
       "topics": [],
       "updated": "2026-04-06T17:06:15Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1751,7 +2260,7 @@
       "topics": [],
       "updated": "2026-04-05T02:48:40Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1767,7 +2276,7 @@
       "topics": [],
       "updated": "2026-04-04T22:29:31Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1804,7 +2313,7 @@
       "topics": [],
       "updated": "2026-04-02T21:48:18Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1820,7 +2329,7 @@
       "topics": [],
       "updated": "2026-03-25T23:44:24Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1836,7 +2345,7 @@
       "topics": [],
       "updated": "2026-03-17T04:16:44Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1852,7 +2361,7 @@
       "topics": [],
       "updated": "2026-03-11T15:53:03Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1868,7 +2377,7 @@
       "topics": [],
       "updated": "2026-03-11T04:40:46Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1884,7 +2393,7 @@
       "topics": [],
       "updated": "2026-03-11T04:22:12Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1906,7 +2415,7 @@
       ],
       "updated": "2026-03-09T16:35:06Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1922,7 +2431,7 @@
       "topics": [],
       "updated": "2026-03-09T05:38:25Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1986,7 +2495,7 @@
       "topics": [],
       "updated": "2026-02-24T23:32:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2002,7 +2511,7 @@
       "topics": [],
       "updated": "2026-02-24T21:51:52Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2018,7 +2527,7 @@
       "topics": [],
       "updated": "2026-02-24T21:30:13Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2034,7 +2543,7 @@
       "topics": [],
       "updated": "2026-02-23T06:38:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2130,7 +2639,7 @@
       "topics": [],
       "updated": "2026-02-12T13:33:57Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2178,7 +2687,7 @@
       "topics": [],
       "updated": "2026-02-09T23:16:04Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2194,7 +2703,7 @@
       "topics": [],
       "updated": "2026-02-07T22:17:15Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2290,7 +2799,7 @@
       "topics": [],
       "updated": "2026-01-24T01:22:00Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2338,7 +2847,7 @@
       "topics": [],
       "updated": "2026-01-20T02:54:13Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2437,7 +2946,7 @@
       "topics": [],
       "updated": "2026-01-06T22:48:02Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2501,7 +3010,7 @@
       "topics": [],
       "updated": "2026-01-03T11:31:45Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2634,7 +3143,7 @@
       "topics": [],
       "updated": "2025-12-18T18:28:48Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2714,7 +3223,7 @@
       "topics": [],
       "updated": "2025-11-29T03:07:18Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2992,7 +3501,7 @@
       "topics": [],
       "updated": "2025-10-08T22:35:45Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3105,22 +3614,6 @@
       "updated": "2025-09-01T05:04:37Z",
       "demo": "https://veado.tube/docs/tech/api/",
       "homepage": "https://veado.tube/docs/tech/api/",
-      "archived": false
-    },
-    {
-      "id": 688298188,
-      "name": "TikTok-web-plugin-mixitupapp",
-      "fullName": "nglmercer/TikTok-web-plugin-mixitupapp",
-      "description": "SOUND ALERT and comand-action tiktok plugin for mixitupapp // sonidos alertas y comandos y acciones tiktok conectado a mixitupapp",
-      "url": "https://github.com/nglmercer/TikTok-web-plugin-mixitupapp",
-      "language": "JavaScript",
-      "stars": 2,
-      "forks": 3,
-      "isFork": false,
-      "topics": [],
-      "updated": "2025-08-31T21:50:02Z",
-      "demo": null,
-      "homepage": "",
       "archived": false
     },
     {
@@ -3296,7 +3789,7 @@
       "topics": [],
       "updated": "2025-07-21T22:28:41Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3312,7 +3805,7 @@
       "topics": [],
       "updated": "2025-07-20T16:27:59Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3376,7 +3869,7 @@
       "topics": [],
       "updated": "2025-07-08T22:38:33Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3392,7 +3885,7 @@
       "topics": [],
       "updated": "2025-07-02T05:41:54Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3440,7 +3933,7 @@
       "topics": [],
       "updated": "2025-06-12T03:47:36Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3600,7 +4093,7 @@
       "topics": [],
       "updated": "2025-04-18T06:15:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3781,7 +4274,7 @@
       ],
       "updated": "2025-02-12T02:28:33Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3845,7 +4338,7 @@
       "topics": [],
       "updated": "2025-02-12T02:28:06Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3881,29 +4374,6 @@
       "archived": false
     },
     {
-      "id": 768414549,
-      "name": "TikLiveApp",
-      "fullName": "nglmercer/TikLiveApp",
-      "description": "documentacion en español de tiktok interactive live web app https://github.com/nglmercer/Tiktok-Live-TTS-APPv2",
-      "url": "https://github.com/nglmercer/TikLiveApp",
-      "language": "HTML",
-      "stars": 2,
-      "forks": 0,
-      "isFork": false,
-      "topics": [
-        "live",
-        "minecraft",
-        "speechchat",
-        "tiktok",
-        "tts",
-        "voz"
-      ],
-      "updated": "2024-09-29T02:31:36Z",
-      "demo": "https://nglmercer.github.io/TikLiveApp/",
-      "homepage": "https://nglmercer.github.io/TikLiveApp/",
-      "archived": false
-    },
-    {
       "id": 797007038,
       "name": "mi-portafolio-2.0",
       "fullName": "nglmercer/mi-portafolio-2.0",
@@ -3932,7 +4402,7 @@
       "topics": [],
       "updated": "2024-08-20T04:05:41Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -5893,166 +6363,165 @@
   ],
   "commits": [
     {
-      "sha": "abc2f82009da62f92eb41bc5d09abfea4bdc388a",
-      "message": "Merge pull request #2 from hernan-lc/main",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/abc2f82009da62f92eb41bc5d09abfea4bdc388a",
-      "date": "2026-10-19T11:19:51.000-07:00"
-    },
-    {
-      "sha": "96ebaf5c1df0da77c8a5d39a92664fae2aeb1869",
-      "message": "chore: keep the generated release notes out of the repository",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/96ebaf5c1df0da77c8a5d39a92664fae2aeb1869",
-      "date": "2026-10-19T12:46:25.000-05:00"
-    },
-    {
-      "sha": "e7e0b41b952dd26b0c84670f9657ed0171d4c82b",
-      "message": "ci(release): title the published release with the canonical v<version>",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/e7e0b41b952dd26b0c84670f9657ed0171d4c82b",
-      "date": "2026-10-19T12:46:11.000-05:00"
-    },
-    {
-      "sha": "fd96d7c7a1166d9ab7caf44e779915d57c084afb",
-      "message": "ci(release): release any tag that names modVersion, not just v<version>",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/fd96d7c7a1166d9ab7caf44e779915d57c084afb",
-      "date": "2026-10-19T12:38:59.000-05:00"
-    },
-    {
-      "sha": "632db83dbfbea2454383a83ec5c27b2af6916d0e",
-      "message": "Add release.published trigger to build and attach artifacts on web UI releases",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/632db83dbfbea2454383a83ec5c27b2af6916d0e",
-      "date": "2026-10-19T12:17:48.000-05:00"
-    },
-    {
-      "sha": "7058b63a27e024c43578a742304041dec3a4a35b",
-      "message": "fix all cargo clippy issues",
+      "sha": "5c28509fbdf565693c3ecaffe2130bee9ba6bd35",
+      "message": "chore(examples): bump example lockfiles to 4.7.0",
       "repo": "nglmercer/TikTools-app",
-      "url": "https://github.com/nglmercer/TikTools-app/commit/7058b63a27e024c43578a742304041dec3a4a35b",
-      "date": "2026-10-19T11:53:23.000-05:00"
+      "url": "https://github.com/nglmercer/TikTools-app/commit/5c28509fbdf565693c3ecaffe2130bee9ba6bd35",
+      "date": "2026-12-09T11:40:47.000-05:00"
     },
     {
-      "sha": "7eda423eb8fb21cbf3b7b4006b261e3d401e9d15",
-      "message": "Refactor web studio and secure voice cloning workflows",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/7eda423eb8fb21cbf3b7b4006b261e3d401e9d15",
-      "date": "2026-10-19T11:14:38.000-05:00"
+      "sha": "a680327c8d1a86cae0568b58dad7fae82de3ffd9",
+      "message": "chore: release v4.7.0",
+      "repo": "nglmercer/TikTools-app",
+      "url": "https://github.com/nglmercer/TikTools-app/commit/a680327c8d1a86cae0568b58dad7fae82de3ffd9",
+      "date": "2026-12-09T11:12:34.000-05:00"
     },
     {
-      "sha": "e3910df0a9ae47ba265ffa32ae8a1aad18779728",
-      "message": "Check super receivers before property key expressions",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/e3910df0a9ae47ba265ffa32ae8a1aad18779728",
-      "date": "2026-10-19T06:02:36.000-05:00"
+      "sha": "0545484c84b95344fb38b805196fa8d0bd134cd2",
+      "message": "style: format guest identity refresh",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/0545484c84b95344fb38b805196fa8d0bd134cd2",
+      "date": "2026-12-09T10:42:25.000-05:00"
     },
     {
-      "sha": "15e6436a255eaf6bbd3677d1e013c5a9009b419d",
-      "message": "Enumerate public hash-named properties independently of private class storage",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/15e6436a255eaf6bbd3677d1e013c5a9009b419d",
-      "date": "2026-10-19T05:59:29.000-05:00"
+      "sha": "e779f4819374e460ec6b34f3d4ab6229c231b615",
+      "message": "Merge remote-tracking branch 'origin/main'",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/e779f4819374e460ec6b34f3d4ab6229c231b615",
+      "date": "2026-12-09T10:41:31.000-05:00"
     },
     {
-      "sha": "6f846a9ea2f0994aba9d60d24b408bf819a8fcf1",
-      "message": "Preserve optional-chain references across members calls and deletion",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/6f846a9ea2f0994aba9d60d24b408bf819a8fcf1",
-      "date": "2026-10-19T05:51:40.000-05:00"
+      "sha": "40c7bdb39d5ece8c0862047e74aa4bbad6148c59",
+      "message": "test(site): fix stale chat-template expectation in widget editing spec",
+      "repo": "nglmercer/TikTools-app",
+      "url": "https://github.com/nglmercer/TikTools-app/commit/40c7bdb39d5ece8c0862047e74aa4bbad6148c59",
+      "date": "2026-12-09T10:36:31.000-05:00"
     },
     {
-      "sha": "3e801a7b2b2a676d1391b182266c27a16f296a6f",
-      "message": "Archive completed full Test262 run and retain all measured timeout losses",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/3e801a7b2b2a676d1391b182266c27a16f296a6f",
-      "date": "2026-10-19T05:44:50.000-05:00"
+      "sha": "10135c35d99d855b46bd6d5e6207c7b49533e504",
+      "message": "docs(contracts): refresh provenance after signer pin bump",
+      "repo": "nglmercer/TikTools-app",
+      "url": "https://github.com/nglmercer/TikTools-app/commit/10135c35d99d855b46bd6d5e6207c7b49533e504",
+      "date": "2026-12-09T10:32:54.000-05:00"
     },
     {
-      "sha": "4d0473b2bfff01dd245001ee81235b058591e516",
-      "message": "Add parameterized Minecraft functions and automation engine",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/4d0473b2bfff01dd245001ee81235b058591e516",
-      "date": "2026-10-19T05:40:09.000-05:00"
+      "sha": "df1c57174711cdc87a934825cfe1329737a36671",
+      "message": "feat(cloud): in-app notifications, overlay pruning, assets owner FK, signer pin bump",
+      "repo": "nglmercer/RemakeBackend",
+      "url": "https://github.com/nglmercer/RemakeBackend/commit/df1c57174711cdc87a934825cfe1329737a36671",
+      "date": "2026-12-09T10:27:19.000-05:00"
     },
     {
-      "sha": "682333c70ccdbdcf25bff7080cc1d7a6d7de17b1",
-      "message": "Update CMakeLists.txt",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/682333c70ccdbdcf25bff7080cc1d7a6d7de17b1",
-      "date": "2026-10-18T22:45:18.000-05:00"
+      "sha": "86d8b3b0ac73ba0a77430be75406d64caf065b05",
+      "message": "style: satisfy strict workspace lint checks",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/86d8b3b0ac73ba0a77430be75406d64caf065b05",
+      "date": "2026-12-09T10:27:04.000-05:00"
     },
     {
-      "sha": "24d03f0d4337785987cc4d43dd63e51e460d477c",
-      "message": "Update install-vulkan.ps1",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/24d03f0d4337785987cc4d43dd63e51e460d477c",
-      "date": "2026-10-18T22:28:32.000-05:00"
+      "sha": "de9c2a78effea43dd5d3acf29382b780bce18404",
+      "message": "feat(ttl-sign-server): periodically refresh the guest identity",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/de9c2a78effea43dd5d3acf29382b780bce18404",
+      "date": "2026-12-09T10:13:25.000-05:00"
     },
     {
-      "sha": "1c153fa159a06fb75829ebc802febf84738322e0",
-      "message": "feat(qwen): enable Vulkan by default in Windows and Linux releases",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/1c153fa159a06fb75829ebc802febf84738322e0",
-      "date": "2026-10-18T22:02:05.000-05:00"
+      "sha": "e291562a76969bc6446a2700123ad90219157f3c",
+      "message": "chore(deps): bump tiktok-signer pin to fb16fee (repost classification)",
+      "repo": "nglmercer/TikTools-app",
+      "url": "https://github.com/nglmercer/TikTools-app/commit/e291562a76969bc6446a2700123ad90219157f3c",
+      "date": "2026-12-09T10:12:37.000-05:00"
     },
     {
-      "sha": "5955a6ea528e1d5de61d7f34d2c7acd043b85345",
-      "message": "Resolve var destructuring references before source getters and defaults",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/5955a6ea528e1d5de61d7f34d2c7acd043b85345",
-      "date": "2026-10-18T20:53:10.000-05:00"
+      "sha": "fb16fee9840b218d72609cf7563548fbdbb01c2c",
+      "message": "Merge remote-tracking branch 'origin/main'",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/fb16fee9840b218d72609cf7563548fbdbb01c2c",
+      "date": "2026-12-09T09:58:03.000-05:00"
     },
     {
-      "sha": "87e36436abdc97ae0863f526d5accc7599060e03",
-      "message": "Convert host JSON inputs iteratively to enforce depth limits without stack overflow",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/87e36436abdc97ae0863f526d5accc7599060e03",
-      "date": "2026-10-18T20:48:43.000-05:00"
+      "sha": "b40c879ae8fbe90feab47917d9a7f5a8011f029b",
+      "message": "docs: clarify complete live-event schema coverage",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/b40c879ae8fbe90feab47917d9a7f5a8011f029b",
+      "date": "2026-12-09T09:56:50.000-05:00"
     },
     {
-      "sha": "c5db6e1f930a69c290b73dbdfe9be859ca51972b",
-      "message": "Forward native object descriptors and symbol property operations",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/c5db6e1f930a69c290b73dbdfe9be859ca51972b",
-      "date": "2026-10-18T20:46:47.000-05:00"
+      "sha": "0351e17668816c22751adb57ba452a2dde2ac93e",
+      "message": "feat(ttl-live-events): normalize eleven remaining schema-backed live event methods",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/0351e17668816c22751adb57ba452a2dde2ac93e",
+      "date": "2026-12-09T09:53:24.000-05:00"
     },
     {
-      "sha": "126f518fbffb8755635722a26c2194397ead8157",
-      "message": "Preserve immutable bridge mirrors and decode callback results before snapshots",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/126f518fbffb8755635722a26c2194397ead8157",
-      "date": "2026-10-18T20:43:01.000-05:00"
+      "sha": "100c4df765a1f0bac9bd554e5f45dcf45876c82e",
+      "message": "fix(deploy): drop cache-mount flags the hosted builder rejects",
+      "repo": "nglmercer/RemakeBackend",
+      "url": "https://github.com/nglmercer/RemakeBackend/commit/100c4df765a1f0bac9bd554e5f45dcf45876c82e",
+      "date": "2026-12-09T09:44:41.000-05:00"
     },
     {
-      "sha": "0ce54c4f3431e1acafa859f2477ffd57f1ae1094",
-      "message": "Preserve pending host work on promise species chains",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/0ce54c4f3431e1acafa859f2477ffd57f1ae1094",
-      "date": "2026-10-18T20:39:33.000-05:00"
+      "sha": "c45ea05746bc5a971d2aa720c099e76cdbc71a70",
+      "message": "feat(ttl-live-events): normalize fourteen remaining schema-backed live event methods",
+      "repo": "nglmercer/tiktok-signer",
+      "url": "https://github.com/nglmercer/tiktok-signer/commit/c45ea05746bc5a971d2aa720c099e76cdbc71a70",
+      "date": "2026-12-09T09:40:05.000-05:00"
+    },
+    {
+      "sha": "fb35807ad1ec179ff11db24bf0c2c623f655e3ea",
+      "message": "fix(deploy): build within hosted builder deadlines (thin LTO + cache mounts)",
+      "repo": "nglmercer/RemakeBackend",
+      "url": "https://github.com/nglmercer/RemakeBackend/commit/fb35807ad1ec179ff11db24bf0c2c623f655e3ea",
+      "date": "2026-12-09T09:39:07.000-05:00"
+    },
+    {
+      "sha": "92fd75e7a98aeb681c95d2dea39f06b26c37cfc0",
+      "message": "docs(contracts): regenerate control API and CLI docs",
+      "repo": "nglmercer/TikTools-app",
+      "url": "https://github.com/nglmercer/TikTools-app/commit/92fd75e7a98aeb681c95d2dea39f06b26c37cfc0",
+      "date": "2026-12-09T09:34:05.000-05:00"
+    },
+    {
+      "sha": "31e50f484698a95c133ccdf5ac588474f18ee00b",
+      "message": "fix(signer): enable tungstenite TLS and dial like the desktop client",
+      "repo": "nglmercer/RemakeBackend",
+      "url": "https://github.com/nglmercer/RemakeBackend/commit/31e50f484698a95c133ccdf5ac588474f18ee00b",
+      "date": "2026-12-09T09:27:29.000-05:00"
+    },
+    {
+      "sha": "a73999a6dbd84db0425618266a1311bb49b49eff",
+      "message": "feat(live-events): expose reposts as first-class automation events",
+      "repo": "nglmercer/TikTools-app",
+      "url": "https://github.com/nglmercer/TikTools-app/commit/a73999a6dbd84db0425618266a1311bb49b49eff",
+      "date": "2026-12-09T09:23:20.000-05:00"
+    },
+    {
+      "sha": "bf47eeebdb82ed3cdc31341baf6707e173ce177e",
+      "message": "feat(catalog): include published overlays in v3 catalog items; demo fixtures",
+      "repo": "nglmercer/RemakeBackend",
+      "url": "https://github.com/nglmercer/RemakeBackend/commit/bf47eeebdb82ed3cdc31341baf6707e173ce177e",
+      "date": "2026-12-09T09:12:04.000-05:00"
     }
   ],
   "stats": {
-    "publicRepos": 250,
-    "ownedRepos": 189,
-    "forkedRepos": 61,
-    "stars": 157,
+    "publicRepos": 279,
+    "ownedRepos": 202,
+    "forkedRepos": 77,
+    "stars": 174,
     "contributions": 7315,
     "activeDays": 333
   },
   "languages": {
-    "TypeScript": 82,
-    "Rust": 60,
-    "JavaScript": 19,
-    "Java": 5,
-    "Astro": 4,
+    "TypeScript": 84,
+    "Rust": 67,
+    "JavaScript": 20,
+    "Java": 7,
     "HTML": 4,
+    "Python": 4,
+    "Astro": 4,
     "Shell": 3,
     "Vue": 3,
-    "Python": 3,
-    "C#": 1,
-    "C++": 1,
+    "C#": 2,
     "Slint": 1,
     "Go": 1,
     "C": 1

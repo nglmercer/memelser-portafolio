@@ -6,9 +6,14 @@ const sources = import.meta.glob('../content/blog/*.md', { query: '?raw', import
   () => Promise<string>
 >;
 
-/** Loads the Markdown source on demand (one chunk per article and language). */
+/**
+ * Loads the Markdown source on demand (one chunk per article and language).
+ * Every article is published in all supported locales; English is the
+ * fallback for any locale without a translation chunk.
+ */
 export function loadPostSource(slug: PostSlug, locale: string): Promise<string> {
-  const language = locale === 'es' ? 'es' : 'en';
-  const load = sources[`../content/blog/${slug}.${language}.md`];
-  return load ? load() : Promise.reject(new Error(`Missing article: ${slug}.${language}`));
+  const load = sources[`../content/blog/${slug}.${locale}.md`];
+  if (load) return load();
+  const fallback = sources[`../content/blog/${slug}.en.md`];
+  return fallback ? fallback() : Promise.reject(new Error(`Missing article: ${slug}.${locale}`));
 }

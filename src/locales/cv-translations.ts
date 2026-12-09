@@ -5,6 +5,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: 'Contacto',
     cvPrint: 'Imprimir / Guardar PDF',
     cvViewCv: 'Ver CV imprimible',
+    cvRemote: "Disponibilidad: remoto desde Perú (UTC−5)",
+    cvLanguages: "Español nativo · Inglés profesional (lectura y escritura técnica)",
   },
   en: {
     cvProfile: 'Profile',
@@ -12,6 +14,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: 'Contact',
     cvPrint: 'Print / Save as PDF',
     cvViewCv: 'View printable CV',
+    cvRemote: "Availability: remote from Peru (UTC−5)",
+    cvLanguages: "Native Spanish · Professional English (technical reading and writing)",
   },
   pt: {
     cvProfile: 'Perfil',
@@ -19,6 +23,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: 'Contato',
     cvPrint: 'Imprimir / Salvar PDF',
     cvViewCv: 'Ver CV para impressão',
+    cvRemote: "Disponibilidade: remoto do Peru (UTC−5)",
+    cvLanguages: "Espanhol nativo · Inglês profissional (leitura e escrita técnica)",
   },
   fr: {
     cvProfile: 'Profil',
@@ -26,6 +32,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: 'Contact',
     cvPrint: 'Imprimer / Enregistrer en PDF',
     cvViewCv: 'Voir le CV imprimable',
+    cvRemote: "Disponibilité : remote depuis le Pérou (UTC−5)",
+    cvLanguages: "Espagnol natif · Anglais professionnel (lecture et écriture techniques)",
   },
   de: {
     cvProfile: 'Profil',
@@ -33,6 +41,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: 'Kontakt',
     cvPrint: 'Drucken / Als PDF speichern',
     cvViewCv: 'Druckfertigen Lebenslauf ansehen',
+    cvRemote: "Verfügbarkeit: remote aus Peru (UTC−5)",
+    cvLanguages: "Spanisch Muttersprache · Berufliches Englisch (technisches Lesen und Schreiben)",
   },
   zh: {
     cvProfile: '简介',
@@ -40,6 +50,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: '联系方式',
     cvPrint: '打印 / 保存为 PDF',
     cvViewCv: '查看可打印简历',
+    cvRemote: "可远程办公（秘鲁，UTC−5）",
+    cvLanguages: "西班牙语母语 · 英语专业水平（技术读写）",
   },
   ja: {
     cvProfile: 'プロフィール',
@@ -47,6 +59,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: '連絡先',
     cvPrint: '印刷 / PDFで保存',
     cvViewCv: '印刷用履歴書を見る',
+    cvRemote: "対応形態：ペルー（UTC−5）からリモート可",
+    cvLanguages: "スペイン語ネイティブ · 英語は業務レベル（技術文書の読み書き）",
   },
   ko: {
     cvProfile: '프로필',
@@ -54,6 +68,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: '연락처',
     cvPrint: '인쇄 / PDF로 저장',
     cvViewCv: '인쇄용 이력서 보기',
+    cvRemote: "근무 형태: 페루(UTC−5)에서 원격 근무 가능",
+    cvLanguages: "스페인어 원어민 · 영어 비즈니스 레벨(기술 자료 읽고 쓰기)",
   },
   ar: {
     cvProfile: 'الملف',
@@ -61,6 +77,8 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: 'التواصل',
     cvPrint: 'طباعة / حفظ PDF',
     cvViewCv: 'عرض السيرة الذاتية القابلة للطباعة',
+    cvRemote: "التوفّر: عن بُعد من بيرو (UTC−5)",
+    cvLanguages: "الإسبانية لغة أم · الإنجليزية بمستوى مهني (قراءة وكتابة تقنية)",
   },
   hi: {
     cvProfile: 'प्रोफ़ाइल',
@@ -68,5 +86,7 @@ export const cvTranslations: Record<string, Record<string, string>> = {
     cvContact: 'संपर्क',
     cvPrint: 'प्रिंट / PDF सहेजें',
     cvViewCv: 'प्रिंट करने योग्य CV देखें',
+    cvRemote: "उपलब्धता: पेरू (UTC−5) से रिमोट",
+    cvLanguages: "स्पेनिश मूल · पेशेवर अंग्रेज़ी (तकनीकी पठन-पाठन)",
   },
 };

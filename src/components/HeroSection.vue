@@ -6,6 +6,7 @@
         <span>{{ $t('headlineSecond') }}</span><span class="dimension">{{ $t('dimension') }}<span class="period"
           >.</span></span>
       </h1>
+      <p class="hero-role"><span>{{ $t('heroRole') }}</span></p>
       <p>{{ $t('intro') }}</p>
       <a class="button primary" href="?view=projects" @click.prevent="goProjects">
         <span>{{ $t('explore') }}</span>
@@ -15,6 +16,7 @@
         </svg>
       </a>
       <div class="hero-links">
+        <a class="text-link" href="mailto:nglmercer@gmail.com"><span>{{ $t('emailMe') }}</span></a>
         <router-link class="text-link" to="/cv"><span>{{ $t('cvViewCv') }}</span></router-link>
         <a class="text-link" href="https://github.com/nglmercer" target="_blank" rel="noopener noreferrer">
           <span>{{ $t('github') }}</span>
