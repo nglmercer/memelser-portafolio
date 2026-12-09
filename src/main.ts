@@ -10,7 +10,7 @@ import './preferences.css';
 import './responsive.css';
 import './portrait.css';
 import './landing.css';
-import './terrain.css';
+import './contributions.css';
 import './explorer.css';
 import './explorer-detail.css';
 import './about.css';

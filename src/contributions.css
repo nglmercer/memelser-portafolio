@@ -1,0 +1,525 @@
+/* Contribution cosmos: cinematic stage, HUD, transport and controls. */
+
+.cosmos-stage {
+  width: 100%;
+}
+.cosmos-surface {
+  position: relative;
+  height: 540px;
+  overflow: hidden;
+  /* The stage renders on its own deep base; the theme accent still drives the glow. */
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, #14181f);
+  border-radius: 24px;
+  background: #04060a;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 5%),
+    inset 0 0 110px rgb(0 0 0 / 40%),
+    0 26px 90px rgb(0 0 0 / 38%);
+  outline: none;
+  touch-action: none;
+  --cosmos-text: #eef4ff;
+  --cosmos-muted: #9caec7;
+  --cosmos-panel: rgb(4 6 10 / 78%);
+  --cosmos-panel-strong: rgb(4 6 10 / 88%);
+  --cosmos-line: rgb(190 210 235 / 22%);
+}
+.cosmos-surface:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+.cosmos-surface canvas {
+  position: relative;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.cosmos-surface canvas:active {
+  cursor: grabbing;
+}
+.cosmos-unavailable {
+  display: grid;
+  place-items: center;
+}
+.cosmos-unavailable canvas {
+  display: none;
+}
+.cosmos-fallback {
+  padding: 24px;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.cosmos-caption {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 12px 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+  text-align: center;
+}
+.cosmos-caption > span:first-child {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* Overlay layer above the canvas. */
+.cosmos-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.cosmos-overlay > * {
+  pointer-events: auto;
+}
+.cosmos-tooltip {
+  position: absolute;
+  z-index: 7;
+  transform: translate(-50%, -130%);
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--cosmos-panel-strong);
+  color: var(--cosmos-text);
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px rgb(0 0 0 / 32%);
+}
+.cosmos-intro-hint {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 12px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.6;
+  animation: cosmos-hint-sweep 2.4s ease-in-out infinite;
+}
+@keyframes cosmos-hint-sweep {
+  0%,
+  100% {
+    transform: scaleX(0.25);
+    opacity: 0.25;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 0.6;
+  }
+}
+
+/* HUD: current date, running counters, progress. */
+.cosmos-hud {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 4;
+  width: min(280px, calc(100% - 24px));
+  padding: 12px 14px;
+  border: 1px solid var(--cosmos-line);
+  border-radius: 16px;
+  background: var(--cosmos-panel);
+  color: var(--cosmos-text);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 34px rgb(0 0 0 / 30%);
+}
+.cosmos-hud-date {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.cosmos-hud-date strong {
+  font-family: var(--display);
+  font-size: 0.98rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+.cosmos-hud-date span {
+  overflow: hidden;
+  color: var(--cosmos-muted);
+  font-size: 0.6875rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cosmos-hud-stats {
+  margin: 8px 0 0;
+}
+.cosmos-hud-day dt {
+  color: var(--cosmos-muted);
+  font-size: 0.625rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.cosmos-hud-total {
+  margin: 1px 0 0;
+  font-family: var(--display);
+  font-size: 1.45rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 680;
+  line-height: 1.1;
+}
+.cosmos-hud-total em {
+  margin-inline-start: 4px;
+  color: var(--cosmos-muted);
+  font-size: 0.72rem;
+  font-style: normal;
+  font-weight: 500;
+}
+.cosmos-hud-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.cosmos-hud-pair > div {
+  padding: 6px 8px;
+  border: 1px solid rgb(190 210 235 / 15%);
+  border-radius: 10px;
+  background: rgb(255 255 255 / 4%);
+}
+.cosmos-hud-pair dt {
+  color: var(--cosmos-muted);
+  font-size: 0.6rem;
+}
+.cosmos-hud-pair dd {
+  margin: 1px 0 0;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+.cosmos-hud-progress {
+  height: 3px;
+  margin-top: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--line) 45%, transparent);
+}
+.cosmos-hud-progress i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--line), var(--accent) 70%, var(--text));
+  transition: width 0.2s linear;
+}
+
+.cosmos-hud-progress-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 9px;
+  color: var(--cosmos-muted);
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.cosmos-hud-progress-label strong {
+  color: var(--cosmos-text);
+  font-weight: 700;
+}
+
+/* Controls: floating tool groups, top-right. */
+.cosmos-controls {
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.cosmos-controls-group {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--cosmos-line);
+  border-radius: 999px;
+  background: var(--cosmos-panel-strong);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 30%);
+}
+.cosmos-tool {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+.cosmos-tool .icon {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cosmos-tool:hover,
+.cosmos-tool:focus-visible {
+  color: var(--text);
+  background: var(--surface);
+}
+.cosmos-tool.is-active {
+  color: var(--accent);
+  background: var(--surface);
+}
+.cosmos-speed span {
+  font-size: 0.64rem;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.cosmos-tool[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 10px);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: min(240px, 70vw);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.75rem;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+  box-shadow: 0 8px 24px #0005;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 0.15s,
+    transform 0.15s;
+}
+.cosmos-tool[data-tooltip]:hover::after,
+.cosmos-tool[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+[dir="rtl"] .cosmos-tool[data-tooltip]::after {
+  transform: translate(50%, 4px);
+}
+[dir="rtl"] .cosmos-tool[data-tooltip]:hover::after,
+[dir="rtl"] .cosmos-tool[data-tooltip]:focus-visible::after {
+  transform: translate(50%, 0);
+}
+
+
+.cosmos-overlay .cosmos-tool {
+  color: var(--cosmos-muted);
+}
+.cosmos-overlay .cosmos-tool:hover,
+.cosmos-overlay .cosmos-tool:focus-visible {
+  color: var(--cosmos-text);
+  background: rgb(255 255 255 / 8%);
+}
+.cosmos-overlay .cosmos-tool.is-active {
+  color: var(--accent-hot, var(--accent));
+  background: rgb(255 255 255 / 10%);
+}
+.cosmos-overlay .cosmos-tool[data-tooltip]::after {
+  border-color: var(--cosmos-line);
+  background: var(--cosmos-panel-strong);
+  color: var(--cosmos-text);
+}
+.cosmos-scrubber {
+  width: 100%;
+}
+
+/* Transport: buttons + scrubber under the stage. */
+.cosmos-transport {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  margin-top: 10px;
+}
+.cosmos-transport-buttons {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--line) 84%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 72%, transparent);
+  backdrop-filter: blur(10px);
+}
+.cosmos-play {
+  color: var(--accent);
+}
+.cosmos-play[aria-pressed="true"] {
+  color: var(--text);
+  background: var(--surface);
+}
+.cosmos-track {
+  position: relative;
+  flex: 1;
+  height: 42px;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: none;
+}
+.cosmos-track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.cosmos-track-rail {
+  position: absolute;
+  inset: 8px 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--surface) 62%, transparent);
+  border: 1px solid color-mix(in srgb, var(--line) 62%, transparent);
+}
+.cosmos-track-bar {
+  flex: 1;
+  min-height: 2px;
+  border-radius: 1px;
+  background: color-mix(in srgb, var(--line) 85%, transparent);
+}
+.cosmos-track-fill {
+  position: absolute;
+  inset-block: 8px;
+  left: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  pointer-events: none;
+}
+.cosmos-tick {
+  position: absolute;
+  top: 100%;
+  width: 1px;
+  height: 8px;
+  background: var(--line);
+  pointer-events: none;
+}
+.cosmos-tick em {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  font-size: 0.66rem;
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.cosmos-knob {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent), 0 4px 14px rgb(0 0 0 / 42%);
+  pointer-events: none;
+  transition: box-shadow 0.2s ease;
+}
+.cosmos-knob.is-playing {
+  box-shadow:
+    0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent),
+    0 0 18px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.cosmos-knob i {
+  position: absolute;
+  inset: 5px;
+  border-radius: 50%;
+  background: var(--accent-ink);
+}
+
+/* Fullscreen: the stage owns the viewport, HUD keeps its corners. */
+.cosmos-stage:fullscreen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 20px var(--gutter);
+  background: #04060a;
+}
+.cosmos-stage:fullscreen .cosmos-surface {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+.cosmos-stage:fullscreen .cosmos-transport {
+  max-width: 980px;
+  align-self: center;
+}
+
+@media (max-width: 760px) {
+  .cosmos-surface {
+    height: 430px;
+  }
+  .cosmos-transport {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+  .cosmos-transport-buttons {
+    align-self: center;
+  }
+  .cosmos-hud {
+    width: min(250px, calc(100% - 20px));
+    top: 9px;
+    inset-inline-start: 9px;
+    padding: 10px 12px;
+  }
+  .cosmos-hud-total {
+    font-size: 1.2rem;
+  }
+  .cosmos-controls {
+    top: 9px;
+    inset-inline-end: 9px;
+  }
+  .cosmos-tick em {
+    display: none;
+  }
+}
+@media (max-width: 420px) {
+  .cosmos-surface {
+    height: 360px;
+  }
+  .cosmos-hud-pair {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cosmos-intro-hint,
+  .cosmos-hud-progress i,
+  .cosmos-knob {
+    transition: none;
+    animation: none;
+  }
+}
+
+.cosmos-overlay {
+  transition: opacity 0.6s ease;
+}
+.cosmos-overlay-idle {
+  opacity: 0;
+  pointer-events: none;
+}
+.cosmos-overlay-idle * {
+  pointer-events: none !important;
+}

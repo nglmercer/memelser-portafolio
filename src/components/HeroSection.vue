@@ -21,53 +21,67 @@
         </a>
       </div>
     </div>
-    <div ref="stageRef" class="hero-visual terrain-stage">
-      <div ref="hostRef" class="terrain-surface" :class="{ 'terrain-unavailable': failed }">
-        <canvas
-          v-show="!failed"
-          id="terrain"
-          ref="canvasRef"
-          width="640"
-          height="640"
-          tabindex="0"
-          role="img"
-          :aria-label="String($t('terrainLabel'))"
-          aria-describedby="terrain-interaction-hint"
-          @keydown="handleKey"
-        ></canvas>
-        <TerrainStatsCard v-if="!failed && days.length" :stats="stats" :max="terrainMax" />
-        <div
-          v-if="tooltip && selected"
-          class="terrain-tooltip"
-          :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
-        >
-          {{ selectedText }}
+    <div ref="stageRef" class="hero-visual cosmos-stage">
+      <div
+        ref="hostRef"
+        class="cosmos-surface"
+        :class="{ 'cosmos-unavailable': sceneFailed }"
+        tabindex="0"
+        role="img"
+        :aria-label="String($t('cosmosLabel'))"
+        aria-describedby="cosmos-interaction-hint"
+        @keydown="handleKey"
+      >
+        <div v-if="scene && !sceneFailed" class="cosmos-overlay" :class="{ 'cosmos-overlay-idle': !uiVisible }">
+          <ContributionHud :sample="sample" :meta-total="meta.total" />
+          <span v-if="introPlaying" class="cosmos-intro-hint" aria-hidden="true"></span>
+          <ContributionControls
+            :world="world"
+            :camera-mode="cameraMode"
+            :is-fullscreen="isFullscreen"
+            @set-world="scene.setWorld"
+            @set-camera-mode="scene.setCameraMode"
+            @zoom="scene.zoom"
+            @reset-view="scene.resetView"
+            @replay-intro="scene.replayIntro"
+            @fullscreen="toggleFullscreen"
+          />
+          <div
+            v-if="selected && tooltip"
+            class="cosmos-tooltip"
+            :style="{ left: tooltip.x + 'px', top: tooltip.y + 'px' }"
+          >
+            {{ selectedText }}
+          </div>
         </div>
-        <span id="terrain-interaction-hint" class="sr-only">{{ $t('terrainHint') }}</span>
+        <span id="cosmos-interaction-hint" class="sr-only">{{ $t('cosmosHint') }}</span>
         <span class="sr-only" aria-live="polite">{{ selectedText }}</span>
-        <div v-if="failed" class="terrain-fallback">{{ $t('terrainLabel') }}</div>
-        <TerrainControls
-          v-if="!failed"
-          :period="period"
-          :periods="periods"
-          :scale="scale"
-          :view="view"
-          :paused="paused"
-          :is-fullscreen="isFullscreen"
-          @update:period="period = $event"
-          @update:scale="scale = $event"
-          @update:view="view = $event"
-          @toggle="toggle"
-          @replay="replay"
-          @reset="reset"
-          @zoom="zoom"
-          @fullscreen="toggleFullscreen"
-        />
+        <div v-if="sceneFailed" class="cosmos-fallback">{{ $t('cosmosTitle') }}</div>
       </div>
-      <div class="terrain-caption">
-        <span>{{ $t('terrainTitle') }}</span>
-        <span v-if="loading">· {{ $t('terrainLoading') }}</span>
-        <span v-else>· {{ $t('terrainTotal', { count: totalFormatted }) }}</span>
+      <TimelineScrubber
+        v-if="scene && !sceneFailed"
+        class="cosmos-scrubber"
+        :length="meta.length"
+        :cursor="cursor"
+        :playing="playing"
+        :direction="direction"
+        :rate="rate"
+        :histogram="meta.histogram"
+        :ticks="ticks"
+        :aria-text="ariaText"
+        @seek="onSeek"
+        @fling="scene.fling"
+        @toggle="scene.toggle"
+        @reverse="scene.play(scene.playing.value && scene.direction.value === -1 ? 1 : -1)"
+        @jump-year="scene.jumpYear"
+        @cycle-rate="scene.cycleRate"
+        @nudge="onNudge"
+        @seek-end="syncCursor"
+      />
+      <div class="cosmos-caption">
+        <span>{{ $t('cosmosTitle') }}</span>
+        <span v-if="loading">· {{ $t('cosmosLoading') }}</span>
+        <span v-else>· {{ $t('cosmosOf', { total: meta.totalFormatted }) }}</span>
       </div>
     </div>
     <div class="hero-bottom">
@@ -77,50 +91,125 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { useTerrainScene, type TerrainView } from '../composables/useTerrainScene';
+import { buildActivityModel, computeHistogram, type ActivityModel } from '../contributions/core/model';
 import type { GithubStore } from '../composables/useGithub';
-import { periodDays, terrainPeriods, terrainStats, type HeightScale } from '../three/terrainModel';
-import TerrainControls from './terrain/TerrainControls.vue';
-import TerrainStatsCard from './terrain/TerrainStatsCard.vue';
+import { useContributionsScene } from '../composables/useContributionsScene';
+import ContributionControls from './contributions/ContributionControls.vue';
+import ContributionHud from './contributions/ContributionHud.vue';
+import TimelineScrubber from './contributions/TimelineScrubber.vue';
 
 const props = defineProps<{ store: GithubStore }>();
 const emit = defineEmits<{ (e: 'projects'): void }>();
 const { locale, t } = useI18n();
 
-const canvasRef = ref<HTMLCanvasElement | null>(null);
-const hostRef = ref<HTMLElement | null>(null);
 const stageRef = ref<HTMLElement | null>(null);
-const period = ref('recent');
-const scale = ref<HeightScale>('linear');
-const view = ref<TerrainView>('iso');
+const hostRef = ref<HTMLElement | null>(null);
 const isFullscreen = ref(false);
-const periods = computed(() => (props.store.data.value ? terrainPeriods(props.store.data.value) : ['recent']));
-const days = computed(() => (props.store.data.value ? periodDays(props.store.data.value, period.value) : []));
+
+const history = computed<readonly { date: string; count: number; level: number }[]>(() => props.store.data.value?.history ?? []);
+const days = history;
+const { scene, failed: sceneFailed, start } = useContributionsScene(hostRef, days);
 const loading = computed(() => props.store.loading.value);
-const stats = computed(() => terrainStats(days.value));
-const terrainMax = computed(() => days.value.reduce((maximum, day) => Math.max(maximum, day.count), 0));
-const totalFormatted = computed(() => formatNumber(stats.value.total));
-const axisLabel = computed(() => String(t('terrainAxis')));
-const { paused, failed, selected, tooltip, toggle, reset, init, handleKey, zoom, replay } = useTerrainScene(
-  canvasRef,
-  hostRef,
-  days,
-  { scale, view, locale, axisLabel },
+
+const meta = computed(() => {
+  const model: ActivityModel = buildActivityModel(history.value);
+  if (!scene.value) {
+    return {
+      length: model.length,
+      total: model.total,
+      years: model.years.map((span) => ({ key: span.key, start: span.start, end: span.end })),
+      histogram: Array.from(computeHistogram(model)),
+      totalFormatted: formatNumber(model.total),
+    };
+  }
+  return {
+    length: scene.value.meta.length,
+    total: scene.value.meta.total,
+    years: scene.value.meta.years,
+    histogram: Array.from(scene.value.meta.histogram),
+    totalFormatted: formatNumber(scene.value.meta.total),
+  };
+});
+
+const cursor = computed(() => scene.value?.cursor.value ?? 0);
+const playing = computed(() => scene.value?.playing.value ?? false);
+const direction = computed<1 | -1>(() => scene.value?.direction.value ?? 1);
+const rate = computed(() => scene.value?.rate.value ?? 12);
+const introPlaying = computed(() => scene.value?.introPlaying.value ?? false);
+const sample = computed(
+  () =>
+    scene.value?.sample.value ?? {
+      index: 0,
+      fraction: 0,
+      date: history.value[0]?.date ?? '',
+      nextDate: null,
+      count: 0,
+      dayCount: 0,
+      level: 0,
+      totalSoFar: 0,
+      activeDaysSoFar: 0,
+      streakSoFar: 0,
+      bestSoFar: null,
+      year: null,
+      month: null,
+      yearProgress: 0,
+      totalProgress: 0,
+    },
 );
+const selected = computed(() => scene.value?.selected.value ?? null);
+const tooltip = computed(() => scene.value?.tooltip.value ?? null);
+const world = computed(() => scene.value?.world.value ?? 'galaxy');
+const cameraMode = computed(() => scene.value?.cameraMode.value ?? 'orbit');
+
+const ticks = computed(() =>
+  meta.value.years.map((span) => ({
+    index: span.start,
+    label: span.key,
+    position: meta.value.length > 1 ? span.start / (meta.value.length - 1) : 0,
+  })),
+);
+
+function formatNumber(value: number): string {
+  return new Intl.NumberFormat(String(locale.value)).format(value);
+}
+
+const ariaText = computed(() => {
+  if (!sample.value.date) return '';
+  const date = new Intl.DateTimeFormat(String(locale.value), { dateStyle: 'long', timeZone: 'UTC' }).format(
+    new Date(sample.value.date + 'T12:00:00Z'),
+  );
+  return `${date} · ${t('cosmosDay', { count: formatNumber(sample.value.dayCount) })}`;
+});
 
 const selectedText = computed(() => {
   if (!selected.value) return '';
   const date = new Intl.DateTimeFormat(String(locale.value), { dateStyle: 'medium', timeZone: 'UTC' }).format(
     new Date(selected.value.date + 'T12:00:00Z'),
   );
-  const count = formatNumber(selected.value.count);
-  return `${date} · ${t('terrainDay', { count })}`;
+  return `${date} · ${t('cosmosDay', { count: formatNumber(selected.value.count) })}`;
 });
 
-function formatNumber(value: number): string {
-  return new Intl.NumberFormat(String(locale.value)).format(value);
+function onSeek(position: number): void {
+  scene.value?.seek(position);
+}
+
+function onNudge(days: number): void {
+  scene.value?.nudge(days);
+}
+
+function syncCursor(): void {
+  // Reading the ref keeps the transport honest after a fling settles.
+  void cursor.value;
+}
+
+function handleKey(event: KeyboardEvent): void {
+  scene.value?.handleKey(event);
+}
+
+function goProjects(): void {
+  emit('projects');
 }
 
 function syncFullscreen(): void {
@@ -132,14 +221,28 @@ async function toggleFullscreen(): Promise<void> {
   else await stageRef.value?.requestFullscreen().catch(() => {});
 }
 
+const uiVisible = ref(true);
+let uiHideTimer: ReturnType<typeof setTimeout> | undefined;
+const pokeUi = (): void => {
+  uiVisible.value = true;
+  if (uiHideTimer) clearTimeout(uiHideTimer);
+  uiHideTimer = setTimeout(() => {
+    uiVisible.value = false;
+  }, 3800);
+};
+onMounted(() => {
+  pokeUi();
+  stageRef.value?.addEventListener('pointermove', pokeUi, { passive: true });
+  stageRef.value?.addEventListener('pointerdown', pokeUi, { passive: true });
+});
+onBeforeUnmount(() => {
+  if (uiHideTimer) clearTimeout(uiHideTimer);
+});
+
 onMounted(() => {
   document.addEventListener('fullscreenchange', syncFullscreen);
-  init();
+  void start();
 });
 
 onBeforeUnmount(() => document.removeEventListener('fullscreenchange', syncFullscreen));
-
-function goProjects(): void {
-  emit('projects');
-}
 </script>

@@ -6,6 +6,7 @@ import { expandedTranslations } from './expanded-translations';
 import { blogTranslations } from './blog-translations';
 import { blogUiTranslations } from './blog-ui-translations';
 import { portfolioTranslations } from './portfolio-translations';
+import { cosmosTranslations } from './cosmos-translations';
 import { messages as ar } from './base/ar';
 import { messages as de } from './base/de';
 import { messages as en } from './base/en';
@@ -92,6 +93,7 @@ export const translations: Record<string, Record<string, string>> = Object.fromE
         ...blogUiTranslations[locale],
         ...expandedTranslations[locale],
         ...fluidTranslations[locale],
+        ...cosmosTranslations[locale],
         ...visualTranslations[locale],
         ...filterTranslations[locale],
         ...cvTranslations[locale],
