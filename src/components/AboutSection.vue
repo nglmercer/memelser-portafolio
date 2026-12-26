@@ -32,14 +32,14 @@
           <path d="m8 7-5 5 5 5m8-10 5 5-5 5M14 4l-4 16" />
         </svg>
         <h3><span>{{ $t('webPractice') }}</span></h3>
-        <span>TypeScript · APIs · WebSockets</span>
+        <span>TypeScript · Vue · APIs · WebSockets</span>
       </div>
       <div>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <rect x="3" y="3" width="18" height="13" rx="2" /><path d="M12 16v5M7 21h10" />
         </svg>
         <h3><span>{{ $t('desktopPractice') }}</span></h3>
-        <span>Rust · Node.js · Webviews</span>
+        <span>Rust · NAPI-RS · Node.js · Webviews</span>
       </div>
       <div>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">

@@ -5,7 +5,6 @@
         <h1 id="blog-heading" tabindex="-1">{{ $t('blog') }}</h1>
         <div>
           <p>{{ $t('metaBlogDescription') }}</p>
-          <p v-if="!isNative" class="blog-note">{{ $t('blogFallbackNote') }}</p>
         </div>
       </div>
       <div class="article-grid">
@@ -61,7 +60,6 @@
             {{ localized(current.title, String(locale)) }}
           </h1>
           <p class="article-lead">{{ localized(current.excerpt, String(locale)) }}</p>
-          <p v-if="!isNative" class="blog-note">{{ $t('blogFallbackNote') }}</p>
           <div v-if="html" ref="proseRef" class="article-prose" v-html="html" @click="onProseClick"></div>
           <p v-else-if="failed" class="blog-note" role="alert">{{ $t('githubError') }}</p>
           <div v-else class="article-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -111,7 +109,6 @@ const emit = defineEmits<{
 }>();
 
 const { locale, t } = useI18n();
-const isNative = computed(() => locale.value === 'es' || locale.value === 'en');
 const current = computed(() => (props.post ? postMeta(props.post) : null));
 
 const html = ref('');

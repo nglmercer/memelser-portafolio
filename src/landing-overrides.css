@@ -1,3 +1,10 @@
+/* Hero: job-title line between the headline and the intro copy. */
+.hero-role {
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+
 /* Hero: quiet secondary links under the primary call to action. */
 .hero-links {
   display: flex;

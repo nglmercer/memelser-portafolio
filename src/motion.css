@@ -25,6 +25,7 @@
     animation-delay: 0.12s;
   }
   .hero-copy p,
+  .hero-role,
   .hero-copy .button,
   .hero-links {
     animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;

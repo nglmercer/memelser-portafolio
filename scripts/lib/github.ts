@@ -82,6 +82,7 @@ export async function fetchProfileUrl(user: string, token?: string): Promise<str
 export function mapRepo(api: ApiRepo, previous: Map<number, GithubRepo>): GithubRepo {
   const old = previous.get(api.id);
   const homepage = api.homepage && /^https:\/\//.test(api.homepage) ? api.homepage : null;
+  const curated = old?.demo && /^https:\/\//.test(old.demo) && old.demo !== old.homepage ? old.demo : null;
   return {
     id: api.id,
     name: api.name,
@@ -94,7 +95,7 @@ export function mapRepo(api: ApiRepo, previous: Map<number, GithubRepo>): Github
     isFork: api.fork,
     topics: api.topics ?? [],
     updated: api.updated_at,
-    demo: old?.demo && old.demo !== old.homepage ? old.demo : homepage,
+    demo: curated ?? homepage,
     homepage,
     archived: api.archived,
   };

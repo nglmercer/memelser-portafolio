@@ -33,13 +33,15 @@
       <section class="cv-section">
         <h2>{{ $t('cvSkills') }}</h2>
         <ul class="cv-skills">
-          <li><strong>{{ $t('webPractice') }}</strong><span>TypeScript · APIs · WebSockets</span></li>
-          <li><strong>{{ $t('desktopPractice') }}</strong><span>Rust · Node.js · Webviews</span></li>
+          <li><strong>{{ $t('webPractice') }}</strong><span>TypeScript · Vue · APIs · WebSockets</span></li>
+          <li><strong>{{ $t('desktopPractice') }}</strong><span>Rust · NAPI-RS · Node.js · Webviews</span></li>
           <li><strong>{{ $t('livePractice') }}</strong><span>{{ $t('liveSkills') }}</span></li>
+          <li><strong>Tooling</strong><span>Vitest · Vite · Three.js · Cloudflare Workers/KV</span></li>
         </ul>
         <p v-if="topLanguages.length" class="cv-languages">
           <strong>{{ $t('githubLanguages') }}:</strong> {{ topLanguages.join(' · ') }}
         </p>
+        <p class="cv-languages">{{ $t('cvRemote') }} · {{ $t('cvLanguages') }}</p>
       </section>
       <section class="cv-section">
         <h2>{{ $t('featuredHeading') }}</h2>
