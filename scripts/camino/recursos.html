@@ -1,0 +1,28 @@
+<figure id="camino-panorama" class="camino-panorama" aria-label="Panorámica de Camino del Año capturada en Horizon">
+  <img src="panorama.jpg" alt="Vista panorámica de las terrazas y los puentes del Camino del Año">
+  <canvas tabindex="0" aria-label="Arrastra o usa las flechas para mirar en 360 grados" hidden></canvas>
+  <figcaption>360° · Arrastra para girar</figcaption>
+</figure>
+<section id="camino-resources" class="camino-dock" hidden aria-labelledby="camino-resources-title">
+  <div class="camino-dock-row">
+    <div class="camino-dock-title">
+      <p>Horizon Web</p>
+      <h1 id="camino-resources-title">Camino del Año</h1>
+    </div>
+    <input id="camino-resource-file" type="file" accept=".tar.gz,.tgz,application/gzip" hidden disabled>
+    <button id="camino-play" type="button" disabled>Cargar recursos</button>
+    <details id="camino-resource-help" class="camino-help-menu">
+      <summary aria-label="Ayuda y créditos">?</summary>
+      <div class="camino-help-drawer">
+        <h2>Juega con tus recursos</h2>
+        <p>Prepara <a href="https://github.com/nobuildersnotools/horizon-web/blob/cf7085fe1a5718ea7c00a04711cd08583f2e9407/web/README.md#build-and-run">Horizon Web</a> con tu copia de Minecraft 26.3 y descarga el <a href="preparar-recursos.py" download>preparador</a>.</p>
+        <pre>python3 preparar-recursos.py web/dist/fs recursos-camino.tar.gz</pre>
+        <p>Abre el paquete con «Cargar recursos». Se lee en tu navegador. Una vez dentro, usa WASD para caminar y Esc para soltar el ratón.</p>
+        <p><a href="horizon-source.txt">Código fuente</a> · <a href="horizon-web.patch">Parche</a> · <a href="horizon-license.txt">Licencia</a></p>
+        <p>Demo de memelser, independiente de Mojang y Microsoft.</p>
+      </div>
+    </details>
+  </div>
+  <p class="camino-disclaimer">Demo no oficial de Minecraft. <a href="mailto:nglmercer@gmail.com">Contacto</a></p>
+  <p class="camino-resource-status" role="status" aria-live="polite" hidden></p>
+</section>

@@ -1,32 +1,358 @@
 {
-  "snapshot": "2026-10-19",
-  "profile": "https://github.com/nglmercer",
+  "snapshot": "2026-12-26",
+  "profile": {
+    "login": "nglmercer",
+    "url": "https://github.com/nglmercer"
+  },
   "repos": [
     {
-      "id": 1182565564,
-      "name": "commandclient",
-      "fullName": "nglmercer/commandclient",
-      "description": "a small REST API on your own machine for sending chat messages and commands as your Minecraft player.",
-      "url": "https://github.com/nglmercer/commandclient",
-      "language": "Java",
+      "id": 1512074510,
+      "name": "SteamLinkAudioDrivers",
+      "fullName": "nglmercer/SteamLinkAudioDrivers",
+      "description": "The Steam Link audio drivers for Windows 8.1 and 10 PCs, hosted here since I couldn't find an official Valve download for them.",
+      "url": "https://github.com/nglmercer/SteamLinkAudioDrivers",
+      "language": null,
       "stars": 0,
-      "forks": 1,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-26T03:40:11Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1512069248,
+      "name": "Serein",
+      "fullName": "nglmercer/Serein",
+      "description": "Tiny, Performant & 100% Native client for Discord made in Rust",
+      "url": "https://github.com/nglmercer/Serein",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-26T03:32:28Z",
+      "demo": "https://discord.gg/UqTDGCENaN",
+      "homepage": "https://discord.gg/UqTDGCENaN",
+      "archived": false
+    },
+    {
+      "id": 1512025630,
+      "name": "cooling-lab",
+      "fullName": "nglmercer/cooling-lab",
+      "description": "Interactive ASRock BC-250 cooling configurator with 3D assemblies, power routing, thermal estimates and parametric CAD.",
+      "url": "https://github.com/nglmercer/cooling-lab",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
       "isFork": false,
       "topics": [],
-      "updated": "2026-10-19T18:20:01Z",
+      "updated": "2026-12-26T02:42:19Z",
+      "demo": "https://nglmercer.github.io/cooling-lab/",
+      "homepage": "https://nglmercer.github.io/cooling-lab/",
+      "archived": false
+    },
+    {
+      "id": 1511967050,
+      "name": "litz-audio",
+      "fullName": "nglmercer/litz-audio",
+      "description": "Low-latency audio over LAN between a PC and an Android phone",
+      "url": "https://github.com/nglmercer/litz-audio",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-26T00:56:10Z",
+      "demo": "https://arturoatomplay.github.io/litz-audio/",
+      "homepage": "https://arturoatomplay.github.io/litz-audio/",
+      "archived": false
+    },
+    {
+      "id": 1502658834,
+      "name": "obs-studio",
+      "fullName": "nglmercer/obs-studio",
+      "description": "OBS-STUDIO-RUST is an independent fork of obsproject/obs-studio rewrite in rust with all the problems fixed.",
+      "url": "https://github.com/nglmercer/obs-studio",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-23T13:49:46Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1508006227,
+      "name": "sonora-core",
+      "fullName": "nglmercer/sonora-core",
+      "description": "What every Sonora app shares: providers, playback, lyrics and the rules of listening",
+      "url": "https://github.com/nglmercer/sonora-core",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-23T02:24:28Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1495560328,
+      "name": "fastenhancer-students",
+      "fullName": "nglmercer/fastenhancer-students",
+      "description": "Pesos ONNX/PyTorch de estudiantes FastEnhancer destilados y reentrenados (denoising + dereverberación streaming 48 kHz), con validación reproducible",
+      "url": "https://github.com/nglmercer/fastenhancer-students",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-22T22:44:14Z",
+      "demo": "https://github.com/nglmercer/nnnoiseless",
+      "homepage": "https://github.com/nglmercer/nnnoiseless",
+      "archived": false
+    },
+    {
+      "id": 1321091944,
+      "name": "nnnoiseless",
+      "fullName": "RemakeLive/nnnoiseless",
+      "description": "RNNoise signal path for real-time speech denoising",
+      "url": "https://github.com/RemakeLive/nnnoiseless",
+      "language": "Rust",
+      "stars": 5,
+      "forks": 1,
+      "isFork": false,
+      "topics": [
+        "onnx",
+        "voice-isolation"
+      ],
+      "updated": "2026-12-22T22:38:07Z",
+      "demo": "https://remakelive.github.io/nnnoiseless/",
+      "homepage": "https://remakelive.github.io/nnnoiseless/",
+      "archived": false
+    },
+    {
+      "id": 1346782935,
+      "name": "windrust",
+      "fullName": "RemakeLive/windrust",
+      "description": "WindRust is a utility CSS compiler written in Rust.",
+      "url": "https://github.com/RemakeLive/windrust",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-22T18:34:52Z",
+      "demo": "https://remakelive.github.io/windrust/",
+      "homepage": "https://remakelive.github.io/windrust/",
+      "archived": false
+    },
+    {
+      "id": 1495584979,
+      "name": "vizepress",
+      "fullName": "RemakeLive/vizepress",
+      "description": "Static documentation with Vite, Vue and Vize. TypeScript-first authoring, local search and a VitePress migration path.",
+      "url": "https://github.com/RemakeLive/vizepress",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-22T17:50:40Z",
+      "demo": "https://remakelive.github.io/vizepress/",
+      "homepage": "https://remakelive.github.io/vizepress/",
+      "archived": false
+    },
+    {
+      "id": 1506329734,
+      "name": "prebind",
+      "fullName": "RemakeLive/prebind",
+      "description": "Rust-first bindings to precompiled, pinned library providers",
+      "url": "https://github.com/RemakeLive/prebind",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-22T04:32:46Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1437466924,
+      "name": "termux-personal",
+      "fullName": "nglmercer/termux-personal",
+      "description": "Personal Termux-based Android terminal",
+      "url": "https://github.com/nglmercer/termux-personal",
+      "language": "Java",
+      "stars": 4,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-22T03:04:14Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1505834897,
+      "name": "LiquidLilly-stack",
+      "fullName": "nglmercer/LiquidLilly-stack",
+      "description": "Stack for local full-duplex speech-to-speech model LiquidLilly",
+      "url": "https://github.com/nglmercer/LiquidLilly-stack",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-21T15:29:28Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1505758153,
+      "name": "lumen",
+      "fullName": "nglmercer/lumen",
+      "description": "A from-scratch JavaScript engine in Rust — std only, zero deps, three tiers incl. an ARM64 JIT, 100% test262 (53,400/53,400)",
+      "url": "https://github.com/nglmercer/lumen",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-21T14:28:28Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1444602892,
+      "name": "pgrust",
+      "fullName": "nglmercer/pgrust",
+      "description": "Postgres rewritten in Rust, now faster than Postgres and Clickhouse",
+      "url": "https://github.com/nglmercer/pgrust",
+      "language": "Rust",
+      "stars": 1,
+      "forks": 2,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-21T13:42:58Z",
+      "demo": "https://pgrust.com",
+      "homepage": "https://pgrust.com",
+      "archived": false
+    },
+    {
+      "id": 1504723209,
+      "name": "freefall",
+      "fullName": "nglmercer/freefall",
+      "description": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
+      "url": "https://github.com/nglmercer/freefall",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-20T18:56:22Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1444413230,
+      "name": "RemakeBackend",
+      "fullName": "RemakeLive/RemakeBackend",
+      "description": "backend for authentication, add-on registration, and updates",
+      "url": "https://github.com/RemakeLive/RemakeBackend",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 2,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-20T17:40:02Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1446969141,
+      "name": "RemakeBackend",
+      "fullName": "hernan-lc/RemakeBackend",
+      "description": "backend for authentication, add-on registration, and updates",
+      "url": "https://github.com/hernan-lc/RemakeBackend",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-20T17:39:59Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1502602000,
+      "name": "subtitle-overlay",
+      "fullName": "nglmercer/subtitle-overlay",
+      "description": "Native Linux X11 and Wayland passive text overlay library with multilingual live captions",
+      "url": "https://github.com/nglmercer/subtitle-overlay",
+      "language": "Rust",
+      "stars": 2,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-20T16:14:57Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1503699134,
+      "name": "yuxta",
+      "fullName": "nglmercer/yuxta",
+      "description": "Your tablet, to one side: turn any device with a browser into a real extended monitor for Linux: Hyprland, Sway, KDE Plasma and GNOME on Wayland, X11 experimental. Low-latency H.264 over your local network, touch input, no app to install, and a browser control page if you'd rather skip the terminal.",
+      "url": "https://github.com/nglmercer/yuxta",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-19T21:09:27Z",
+      "demo": "https://yimis-source.github.io/yuxta/",
+      "homepage": "https://yimis-source.github.io/yuxta/",
+      "archived": false
+    },
+    {
+      "id": 1502916849,
+      "name": "obs-studio-libs",
+      "fullName": "nglmercer/obs-studio-libs",
+      "description": "Prebuilt glibc 2.28 (manylinux_2_28) build dependencies for OBS-Studio-Rust's Linux AppImage: Qt 6, FFmpeg + codecs, PipeWire, ... Served as release assets with a zackees/manifest.json catalog (obs-rust/obs-studio#525, #926).",
+      "url": "https://github.com/nglmercer/obs-studio-libs",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-19T06:07:40Z",
+      "demo": null,
+      "homepage": null,
       "archived": false
     },
     {
       "id": 713208689,
       "name": "TikTools-app",
-      "fullName": "nglmercer/TikTools-app",
-      "description": "app for automatize and configure your streams in tiktok ",
-      "url": "https://github.com/nglmercer/TikTools-app",
+      "fullName": "RemakeLive/TikTools-app",
+      "description": "app for automatize and configure your streams in livestreamings like \"tiktok\" or anothers planned in future ",
+      "url": "https://github.com/RemakeLive/TikTools-app",
       "language": "Rust",
-      "stars": 26,
-      "forks": 6,
+      "stars": 29,
+      "forks": 8,
       "isFork": false,
       "topics": [
         "interactive",
@@ -35,25 +361,726 @@
         "streaming",
         "tiktok"
       ],
-      "updated": "2026-10-19T16:53:29Z",
-      "demo": null,
-      "homepage": "",
+      "updated": "2026-12-19T02:28:53Z",
+      "demo": "https://remakelive.github.io/TikTools-app/",
+      "homepage": "https://remakelive.github.io/TikTools-app/",
       "archived": false
     },
     {
-      "id": 1179252100,
-      "name": "SonicBoom",
-      "fullName": "nglmercer/SonicBoom",
-      "description": "Rust TTS server and reusable engine powered by Supertonic 3, with OpenAI-compatible HTTP APIs.",
-      "url": "https://github.com/nglmercer/SonicBoom",
+      "id": 1378949212,
+      "name": "obs-multi-rtmp",
+      "fullName": "nglmercer/obs-multi-rtmp",
+      "description": "OBS複数サイト同時配信プラグイン",
+      "url": "https://github.com/nglmercer/obs-multi-rtmp",
+      "language": "C++",
+      "stars": 0,
+      "forks": 1,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-19T01:51:02Z",
+      "demo": "https://sorayuki.github.io/obs-multi-rtmp/",
+      "homepage": "https://sorayuki.github.io/obs-multi-rtmp/",
+      "archived": false
+    },
+    {
+      "id": 1502571275,
+      "name": "Panel",
+      "fullName": "nglmercer/Panel",
+      "description": "Aether Panel is a unified platform for managing game servers, web services, and virtual machines from a single, modern, secure, and extensible interface. Control, automate, and monitor your infrastructure without fragmentation.",
+      "url": "https://github.com/nglmercer/Panel",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-18T21:24:14Z",
+      "demo": "https://www.aetherpanel.es/",
+      "homepage": "https://www.aetherpanel.es/",
+      "archived": false
+    },
+    {
+      "id": 1329988281,
+      "name": "tiktok-signer",
+      "fullName": "RemakeLive/tiktok-signer",
+      "description": "Self-hosted TikTok LIVE transport written in Rust.",
+      "url": "https://github.com/RemakeLive/tiktok-signer",
+      "language": "Rust",
+      "stars": 9,
+      "forks": 6,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-18T07:03:43Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1080885826,
+      "name": "kick-rust",
+      "fullName": "RemakeLive/kick-rust",
+      "description": "A minimal Rust library for connecting to Kick.com WebSocket chat and receiving real-time messages.",
+      "url": "https://github.com/RemakeLive/kick-rust",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-16T18:50:17Z",
+      "demo": "https://crates.io/crates/kick-rust",
+      "homepage": "https://crates.io/crates/kick-rust",
+      "archived": false
+    },
+    {
+      "id": 1341305712,
+      "name": "better-auth-rs",
+      "fullName": "RemakeLive/better-auth-rs",
+      "description": "Better Auth",
+      "url": "https://github.com/RemakeLive/better-auth-rs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-16T16:18:39Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1448834837,
+      "name": "plugins-example-tiktools",
+      "fullName": "RemakeLive/plugins-example-tiktools",
+      "description": "Example and first-party plugins for TikTools (extracted from TikTools-app)",
+      "url": "https://github.com/RemakeLive/plugins-example-tiktools",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-16T16:18:38Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1467159002,
+      "name": "plugins-example-tiktools",
+      "fullName": "hernan-lc/plugins-example-tiktools",
+      "description": "Example and first-party plugins for TikTools (extracted from TikTools-app)",
+      "url": "https://github.com/hernan-lc/plugins-example-tiktools",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-16T16:18:35Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1490983174,
+      "name": "midulive",
+      "fullName": "nglmercer/midulive",
+      "description": "Native macOS app to stream live to Twitch, YouTube, Kick, TikTok, Instagram and X at once. One hardware encode, light on your Mac. Written in Rust.",
+      "url": "https://github.com/nglmercer/midulive",
       "language": "Rust",
       "stars": 3,
       "forks": 2,
       "isFork": true,
       "topics": [],
-      "updated": "2026-10-19T16:16:03Z",
+      "updated": "2026-12-16T03:59:49Z",
+      "demo": "https://midu.live",
+      "homepage": "https://midu.live",
+      "archived": false
+    },
+    {
+      "id": 1498023417,
+      "name": "es-en-translate",
+      "fullName": "nglmercer/es-en-translate",
+      "description": "Spanish–English translation models and training tools",
+      "url": "https://github.com/nglmercer/es-en-translate",
+      "language": "HTML",
+      "stars": 1,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-15T17:15:00Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1496845843,
+      "name": "forge",
+      "fullName": "nglmercer/forge",
+      "description": "Drop-in Rust compiler backend and shared build cache. Zero LLVM. Targets x86-64, AArch64, and WebAssembly.",
+      "url": "https://github.com/nglmercer/forge",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-14T20:02:40Z",
+      "demo": "https://forge.prismsdk.dev/",
+      "homepage": "https://forge.prismsdk.dev/",
+      "archived": false
+    },
+    {
+      "id": 1496592739,
+      "name": "bluez",
+      "fullName": "nglmercer/bluez",
+      "description": "Main BlueZ tree",
+      "url": "https://github.com/nglmercer/bluez",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-14T16:19:59Z",
+      "demo": "https://bluez.github.io/",
+      "homepage": "https://bluez.github.io/",
+      "archived": false
+    },
+    {
+      "id": 1496508057,
+      "name": "amdgpu-wddm",
+      "fullName": "nglmercer/amdgpu-wddm",
+      "description": "Open Windows (WDDM) driver stack for AMD GPUs, developed first on the ASRock BC-250 (gfx1013). Not affiliated with AMD, ASRock or Microsoft.",
+      "url": "https://github.com/nglmercer/amdgpu-wddm",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-14T15:13:49Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1446584230,
+      "name": "desktop-rust",
+      "fullName": "hernan-lc/desktop-rust",
+      "description": "Focus on what matters instead of fighting with Git.",
+      "url": "https://github.com/hernan-lc/desktop-rust",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-14T09:38:16Z",
+      "demo": "https://github.com/apps/desktop",
+      "homepage": "https://github.com/apps/desktop",
+      "archived": false
+    },
+    {
+      "id": 1495188913,
+      "name": "bc250-sleep",
+      "fullName": "nglmercer/bc250-sleep",
+      "description": null,
+      "url": "https://github.com/nglmercer/bc250-sleep",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-13T15:34:48Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1494979024,
+      "name": "NexusTimer",
+      "fullName": "nglmercer/NexusTimer",
+      "description": "The speedcubing timer that does it all: smart cubes, stackmat, deep stats, alg database, trainer, live races, works offline and more.",
+      "url": "https://github.com/nglmercer/NexusTimer",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-13T12:07:05Z",
+      "demo": "https://nexustimer.com",
+      "homepage": "https://nexustimer.com",
+      "archived": false
+    },
+    {
+      "id": 1491035383,
+      "name": "bc250-eac-linux",
+      "fullName": "nglmercer/bc250-eac-linux",
+      "description": "Research and tooling for EAC Linux v2/Fortnite readiness on the ASRock AMD BC-250",
+      "url": "https://github.com/nglmercer/bc250-eac-linux",
+      "language": "Shell",
+      "stars": 1,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-13T03:02:41Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1357642030,
+      "name": "TikTools-app",
+      "fullName": "hernan-lc/TikTools-app",
+      "description": "mirror for tiktools-app for verify ci and create releases",
+      "url": "https://github.com/hernan-lc/TikTools-app",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-12T00:06:46Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1486244605,
+      "name": "gpuijs",
+      "fullName": "nglmercer/gpuijs",
+      "description": "React, Vue and Solid apps rendered natively by GPUI.",
+      "url": "https://github.com/nglmercer/gpuijs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-11T20:36:12Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1493023539,
+      "name": "devin-marketplace",
+      "fullName": "nglmercer/devin-marketplace",
+      "description": null,
+      "url": "https://github.com/nglmercer/devin-marketplace",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-11T18:11:02Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1493020845,
+      "name": "codex-on-devin",
+      "fullName": "nglmercer/codex-on-devin",
+      "description": "Run the official Codex CLI in Devin with reusable personal ChatGPT authentication, a persistent encrypted vault, and operator workflows.",
+      "url": "https://github.com/nglmercer/codex-on-devin",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-11T18:08:51Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1491883283,
+      "name": "horizon-livecam-mod",
+      "fullName": "nglmercer/horizon-livecam-mod",
+      "description": "Horizon native server mod for browser spectator cameras, live streaming, timelapses, and recording controls",
+      "url": "https://github.com/nglmercer/horizon-livecam-mod",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-11T00:09:53Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1490416078,
+      "name": "nx",
+      "fullName": "nglmercer/nx",
+      "description": "The Monorepo Platform that amplifies both developers and AI agents. Nx optimizes your builds, scales your CI, and fixes failed PRs automatically. Ship in half the time.",
+      "url": "https://github.com/nglmercer/nx",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-09T20:27:42Z",
+      "demo": "https://nx.dev",
+      "homepage": "https://nx.dev",
+      "archived": false
+    },
+    {
+      "id": 1490307420,
+      "name": "magnitude",
+      "fullName": "nglmercer/magnitude",
+      "description": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs. Works on Apple Silicon, NVIDIA, AMD, Intel, or just a CPU.",
+      "url": "https://github.com/nglmercer/magnitude",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-09T18:38:14Z",
+      "demo": "https://magnitude.dev",
+      "homepage": "https://magnitude.dev",
+      "archived": false
+    },
+    {
+      "id": 1451830665,
+      "name": "desktop-rust",
+      "fullName": "nglmercer/desktop-rust",
+      "description": "Focus on what matters instead of fighting with Git.",
+      "url": "https://github.com/nglmercer/desktop-rust",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-08T22:12:09Z",
+      "demo": "https://github.com/apps/desktop",
+      "homepage": "https://github.com/apps/desktop",
+      "archived": false
+    },
+    {
+      "id": 1487858417,
+      "name": "freehand-bun",
+      "fullName": "nglmercer/freehand-bun",
+      "description": "Headless zero-configuration coding-agent runtime compiled to standalone Bun binaries",
+      "url": "https://github.com/nglmercer/freehand-bun",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-08T02:40:54Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1247094070,
+      "name": "freellmapiV2",
+      "fullName": "nglmercer/freellmapiV2",
+      "description": "One OpenAI-compatible endpoint.",
+      "url": "https://github.com/nglmercer/freellmapiV2",
+      "language": "Rust",
+      "stars": 28,
+      "forks": 8,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-07T16:39:03Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1473973934,
+      "name": "bc250-encoding-decoding-fix",
+      "fullName": "nglmercer/bc250-encoding-decoding-fix",
+      "description": "Custom VA-API video driver for AMD BC-250, using Vulkan RDNA 2 compute shaders to enable H.264 hardware-accelerated encoding.",
+      "url": "https://github.com/nglmercer/bc250-encoding-decoding-fix",
+      "language": "C",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-07T06:36:07Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1486588649,
+      "name": "desktop",
+      "fullName": "nglmercer/desktop",
+      "description": "Free and open source streaming software built on OBS and Electron.",
+      "url": "https://github.com/nglmercer/desktop",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-07T05:31:02Z",
+      "demo": "https://streamlabs.com",
+      "homepage": "https://streamlabs.com",
+      "archived": false
+    },
+    {
+      "id": 1486528747,
+      "name": "obs-studio-node",
+      "fullName": "nglmercer/obs-studio-node",
+      "description": "libOBS (OBS Studio) for Node.Js, Electron and similar tools",
+      "url": "https://github.com/nglmercer/obs-studio-node",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-07T04:15:35Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1485267721,
+      "name": "vize",
+      "fullName": "nglmercer/vize",
+      "description": "blazing fast Vue.js toolchain. compiler, linter, type checker, formatter, lsp, story system, editors.  already 37k+ tests.",
+      "url": "https://github.com/nglmercer/vize",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-06T17:19:18Z",
+      "demo": "https://vizejs.dev",
+      "homepage": "https://vizejs.dev",
+      "archived": false
+    },
+    {
+      "id": 890684551,
+      "name": "android-linux-desktop",
+      "fullName": "nglmercer/android-linux-desktop",
+      "description": "Documentation and testing of programs, applications and uses of the Linux environment in Android using Termux, both for root users with chroot Linux (root) and proot Linux (noroot)",
+      "url": "https://github.com/nglmercer/android-linux-desktop",
+      "language": "Shell",
+      "stars": 7,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-12-05T10:14:08Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1482220997,
+      "name": "test-utils",
+      "fullName": "nglmercer/test-utils",
+      "description": "Vue Test Utils for Vue 3",
+      "url": "https://github.com/nglmercer/test-utils",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-12-03T14:05:46Z",
+      "demo": "https://test-utils.vuejs.org",
+      "homepage": "https://test-utils.vuejs.org",
+      "archived": false
+    },
+    {
+      "id": 1441528714,
+      "name": "liquid-agent",
+      "fullName": "nglmercer/liquid-agent",
+      "description": "Local-only agent for macOS and Linux: LFM3 1.7B / 2B Omni with Auto 200M approvals, Betterwright browser, and voice chat",
+      "url": "https://github.com/nglmercer/liquid-agent",
+      "language": "Rust",
+      "stars": 1,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-30T14:06:39Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 768414549,
+      "name": "TikLiveApp",
+      "fullName": "nglmercer/TikLiveApp",
+      "description": "depreceated docs for tiktok live app check new \"TikTools-app\"",
+      "url": "https://github.com/nglmercer/TikLiveApp",
+      "language": "HTML",
+      "stars": 2,
+      "forks": 0,
+      "isFork": false,
+      "topics": [
+        "live",
+        "minecraft",
+        "speechchat",
+        "tiktok",
+        "tts",
+        "voz"
+      ],
+      "updated": "2026-11-27T02:30:11Z",
+      "demo": "https://nglmercer.github.io/TikTools-app/",
+      "homepage": "https://nglmercer.github.io/TikTools-app/",
+      "archived": false
+    },
+    {
+      "id": 1465731620,
+      "name": "modelsuite-onnx",
+      "fullName": "nglmercer/modelsuite-onnx",
+      "description": "framework that discovers, analyses, converts, optimises, validates and benchmarks ML models, starting with ONNX",
+      "url": "https://github.com/nglmercer/modelsuite-onnx",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-22T23:50:40Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1467676935,
+      "name": "crypto-glue",
+      "fullName": "nglmercer/crypto-glue",
+      "description": "RustCrypto Glue",
+      "url": "https://github.com/nglmercer/crypto-glue",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-22T16:06:40Z",
+      "demo": "https://kanidm.github.io/crypto-glue/crypto_glue/",
+      "homepage": "https://kanidm.github.io/crypto-glue/crypto_glue/",
+      "archived": false
+    },
+    {
+      "id": 688298188,
+      "name": "TikTok-web-plugin-mixitupapp",
+      "fullName": "nglmercer/TikTok-web-plugin-mixitupapp",
+      "description": "SOUND ALERT and comand-action tiktok plugin for mixitupapp // sonidos alertas y comandos y acciones tiktok conectado a mixitupapp",
+      "url": "https://github.com/nglmercer/TikTok-web-plugin-mixitupapp",
+      "language": "JavaScript",
+      "stars": 1,
+      "forks": 3,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-19T16:10:00Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1460890269,
+      "name": "fluid-captions-obs",
+      "fullName": "nglmercer/fluid-captions-obs",
+      "description": "Live multilingual captions for OBS with Fluid Speech Pro (Bun engine + C++ OBS plugin)",
+      "url": "https://github.com/nglmercer/fluid-captions-obs",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-17T04:02:31Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1459448488,
+      "name": "tiktok-live-horizon-mod",
+      "fullName": "nglmercer/tiktok-live-horizon-mod",
+      "description": "Native Horizon server mod that turns TikTok LIVE events (chat, gifts, likes, follows) into in-game actions. Port of the Paper plugin commad-tiktok-mod.",
+      "url": "https://github.com/nglmercer/tiktok-live-horizon-mod",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [
+        "horizon",
+        "minecraft",
+        "rust",
+        "tiktok",
+        "tiktok-live"
+      ],
+      "updated": "2026-11-16T02:19:54Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1459442737,
+      "name": "horizon",
+      "fullName": "nglmercer/horizon",
+      "description": "Minecraft: Java Edition 26.3 rewritten from scratch in Rust, checked against vanilla with 281 differential harnesses. Get it with the Horizon launcher.",
+      "url": "https://github.com/nglmercer/horizon",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-16T02:11:24Z",
+      "demo": "https://playhorizon.dev",
+      "homepage": "https://playhorizon.dev",
+      "archived": false
+    },
+    {
+      "id": 1350551264,
+      "name": "minecraft-server-rs",
+      "fullName": "hernan-lc/minecraft-server-rs",
+      "description": "A fast, single-binary Minecraft server control panel. Pterodactyl-style, Minecraft-only, no PHP/MySQL/Redis/Docker.",
+      "url": "https://github.com/hernan-lc/minecraft-server-rs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-15T20:44:15Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1458008702,
+      "name": "lore",
+      "fullName": "nglmercer/lore",
+      "description": "Lore is a next-generation, open source version control system",
+      "url": "https://github.com/nglmercer/lore",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-14T17:39:51Z",
+      "demo": "https://lore.org",
+      "homepage": "https://lore.org",
+      "archived": false
+    },
+    {
+      "id": 1389766918,
+      "name": "WebDeck",
+      "fullName": "nglmercer/WebDeck",
+      "description": "The free stream deck alternative",
+      "url": "https://github.com/nglmercer/WebDeck",
+      "language": "Rust",
+      "stars": 3,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-12T17:28:39Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1017788587,
+      "name": "wshook-extension",
+      "fullName": "nglmercer/wshook-extension",
+      "description": "browser extension designed to intercept and decode messages from TikTok Live,Twitch and Kick streams. It captures various events like chats, gifts, likes, and follows, and provides the ability to forward these events to a specified webhook URL or display them in a separate window.",
+      "url": "https://github.com/nglmercer/wshook-extension",
+      "language": "TypeScript",
+      "stars": 4,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-12T14:55:48Z",
+      "demo": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
+      "homepage": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
       "archived": false
     },
     {
@@ -67,9 +1094,281 @@
       "forks": 1,
       "isFork": false,
       "topics": [],
-      "updated": "2026-10-19T11:10:32Z",
+      "updated": "2026-11-07T14:17:22Z",
       "demo": "https://www.npmjs.com/package/napi-vm",
       "homepage": "https://www.npmjs.com/package/napi-vm",
+      "archived": false
+    },
+    {
+      "id": 1448457726,
+      "name": "mistral.rs",
+      "fullName": "nglmercer/mistral.rs",
+      "description": "Fast, flexible LLM inference",
+      "url": "https://github.com/nglmercer/mistral.rs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-06T17:40:41Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1448470784,
+      "name": "candle",
+      "fullName": "nglmercer/candle",
+      "description": "Minimalist ML framework for Rust",
+      "url": "https://github.com/nglmercer/candle",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-06T17:40:28Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1339972281,
+      "name": "minecraft-server-rs",
+      "fullName": "nglmercer/minecraft-server-rs",
+      "description": "A fast, single-binary Minecraft server control panel. Pterodactyl-style, Minecraft-only, no PHP/MySQL/Redis/Docker.",
+      "url": "https://github.com/nglmercer/minecraft-server-rs",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-06T12:21:21Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1364731534,
+      "name": "sonora",
+      "fullName": "nglmercer/sonora",
+      "description": "A native music streaming client, built with Rust and GPUI",
+      "url": "https://github.com/nglmercer/sonora",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-11-03T01:16:37Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1438600237,
+      "name": "L4D2api",
+      "fullName": "nglmercer/L4D2api",
+      "description": "Standalone L4D2 VScript addon (.vpk) + Rust IPC client/installer SDK for TikTools local-host integration",
+      "url": "https://github.com/nglmercer/L4D2api",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-11-02T02:56:45Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1427482590,
+      "name": "commad-tiktok-mod",
+      "fullName": "nglmercer/commad-tiktok-mod",
+      "description": "send command from a tiktok live",
+      "url": "https://github.com/nglmercer/commad-tiktok-mod",
+      "language": "Java",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-29T03:07:52Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1179252100,
+      "name": "SonicBoom",
+      "fullName": "nglmercer/SonicBoom",
+      "description": "Rust TTS server and reusable engine powered by Supertonic 3, with OpenAI-compatible HTTP APIs.",
+      "url": "https://github.com/nglmercer/SonicBoom",
+      "language": "Rust",
+      "stars": 4,
+      "forks": 3,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-28T13:17:15Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1437102559,
+      "name": "termux-packages",
+      "fullName": "nglmercer/termux-packages",
+      "description": "A package build system for Termux.",
+      "url": "https://github.com/nglmercer/termux-packages",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-28T13:09:42Z",
+      "demo": "https://termux.dev",
+      "homepage": "https://termux.dev",
+      "archived": false
+    },
+    {
+      "id": 1436551323,
+      "name": "ANT-system",
+      "fullName": "nglmercer/ANT-system",
+      "description": "Organizational method system for managing files and folders with consistency, clarity, and automation-friendly structure.",
+      "url": "https://github.com/nglmercer/ANT-system",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-28T03:24:13Z",
+      "demo": "https://ant.mikeworld.dev/",
+      "homepage": "https://ant.mikeworld.dev/",
+      "archived": false
+    },
+    {
+      "id": 1435326079,
+      "name": "termux-app",
+      "fullName": "nglmercer/termux-app",
+      "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+      "url": "https://github.com/nglmercer/termux-app",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-27T06:13:18Z",
+      "demo": "https://f-droid.org/en/packages/com.termux",
+      "homepage": "https://f-droid.org/en/packages/com.termux",
+      "archived": false
+    },
+    {
+      "id": 1422672744,
+      "name": "Vivid",
+      "fullName": "nglmercer/Vivid",
+      "description": "Android version of the open-source Moblin IRL streaming app. Vivid lets you broadcast high-quality live video to platforms like Twitch, YouTube, Facebook, Kick or your own SRT server, with advanced features like multi-network bonding, OBS WebSocket control, configurable overlays, and full I18n support.",
+      "url": "https://github.com/nglmercer/Vivid",
+      "language": "Kotlin",
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-25T11:08:03Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1394104134,
+      "name": "ferrite-fw",
+      "fullName": "nglmercer/ferrite-fw",
+      "description": "Rust-native dev server, JS/TS compilation, npm resolution, SSR runtime, and production packager",
+      "url": "https://github.com/nglmercer/ferrite-fw",
+      "language": "Rust",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-24T20:24:16Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1414493399,
+      "name": "obs-tiktok-widgets",
+      "fullName": "nglmercer/obs-tiktok-widgets",
+      "description": "Native OBS TikTok LIVE widgets: shared Rust connection, Browser Source DOM events, Qt dock and local widgets. Development preview.",
+      "url": "https://github.com/nglmercer/obs-tiktok-widgets",
+      "language": "JavaScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-21T13:32:02Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1182565564,
+      "name": "commandclient",
+      "fullName": "nglmercer/commandclient",
+      "description": "a small REST API on your own machine for sending chat messages and commands as your Minecraft player.",
+      "url": "https://github.com/nglmercer/commandclient",
+      "language": "Java",
+      "stars": 0,
+      "forks": 1,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-20T19:35:42Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1426292526,
+      "name": "PEAKapi",
+      "fullName": "nglmercer/PEAKapi",
+      "description": "A local, authenticated REST API for PEAK. Lets a live stream spawn items, entities and hazards in a running game.",
+      "url": "https://github.com/nglmercer/PEAKapi",
+      "language": "C#",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-20T03:47:46Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1426453673,
+      "name": "UnityDoorstop-PEAK",
+      "fullName": "nglmercer/UnityDoorstop-PEAK",
+      "description": "Doorstop -- run C# before Unity does! With a UnityPlayer runtime patcher for PEAK",
+      "url": "https://github.com/nglmercer/UnityDoorstop-PEAK",
+      "language": null,
+      "stars": 0,
+      "forks": 0,
+      "isFork": true,
+      "topics": [],
+      "updated": "2026-10-20T03:29:30Z",
+      "demo": null,
+      "homepage": null,
+      "archived": false
+    },
+    {
+      "id": 1426055556,
+      "name": "memelser-portafolio",
+      "fullName": "nglmercer/memelser-portafolio",
+      "description": "Portfolio of memelser / nglmercer — Vue 3 + TypeScript on Cloudflare",
+      "url": "https://github.com/nglmercer/memelser-portafolio",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "isFork": false,
+      "topics": [],
+      "updated": "2026-10-19T22:00:10Z",
+      "demo": "https://memeserver.uk/",
+      "homepage": "https://memeserver.uk/",
       "archived": false
     },
     {
@@ -89,70 +1388,6 @@
       "archived": false
     },
     {
-      "id": 1329988281,
-      "name": "tiktok-signer",
-      "fullName": "nglmercer/tiktok-signer",
-      "description": "Self-hosted TikTok LIVE transport written in Rust.",
-      "url": "https://github.com/nglmercer/tiktok-signer",
-      "language": "TypeScript",
-      "stars": 8,
-      "forks": 3,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-17T22:40:17Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1422672744,
-      "name": "Vivid",
-      "fullName": "nglmercer/Vivid",
-      "description": "Android version of the open-source Moblin IRL streaming app. Vivid lets you broadcast high-quality live video to platforms like Twitch, YouTube, Facebook, Kick or your own SRT server, with advanced features like multi-network bonding, OBS WebSocket control, configurable overlays, and full I18n support.",
-      "url": "https://github.com/nglmercer/Vivid",
-      "language": null,
-      "stars": 0,
-      "forks": 0,
-      "isFork": true,
-      "topics": [],
-      "updated": "2026-10-16T21:08:35Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1389766918,
-      "name": "WebDeck",
-      "fullName": "nglmercer/WebDeck",
-      "description": "The free stream deck alternative",
-      "url": "https://github.com/nglmercer/WebDeck",
-      "language": "Rust",
-      "stars": 3,
-      "forks": 1,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-16T20:17:15Z",
-      "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1378949212,
-      "name": "obs-multi-rtmp",
-      "fullName": "nglmercer/obs-multi-rtmp",
-      "description": "OBS複数サイト同時配信プラグイン",
-      "url": "https://github.com/nglmercer/obs-multi-rtmp",
-      "language": "C++",
-      "stars": 0,
-      "forks": 1,
-      "isFork": true,
-      "topics": [],
-      "updated": "2026-10-16T19:09:16Z",
-      "demo": "https://sorayuki.github.io/obs-multi-rtmp/",
-      "homepage": "https://sorayuki.github.io/obs-multi-rtmp/",
-      "archived": false
-    },
-    {
       "id": 1399063231,
       "name": "ugreen-studio-cli",
       "fullName": "nglmercer/ugreen-studio-cli",
@@ -166,22 +1401,6 @@
       "updated": "2026-10-15T13:43:47Z",
       "demo": null,
       "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1247094070,
-      "name": "freellmapiV2",
-      "fullName": "nglmercer/freellmapiV2",
-      "description": "One OpenAI-compatible endpoint.",
-      "url": "https://github.com/nglmercer/freellmapiV2",
-      "language": "Rust",
-      "stars": 18,
-      "forks": 5,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-15T01:30:43Z",
-      "demo": null,
-      "homepage": "",
       "archived": false
     },
     {
@@ -201,38 +1420,6 @@
       "archived": false
     },
     {
-      "id": 1414493399,
-      "name": "obs-tiktok-widgets",
-      "fullName": "nglmercer/obs-tiktok-widgets",
-      "description": "Native OBS TikTok LIVE widgets: shared Rust connection, Browser Source DOM events, Qt dock and local widgets. Development preview.",
-      "url": "https://github.com/nglmercer/obs-tiktok-widgets",
-      "language": "C++",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-12T20:43:03Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1394104134,
-      "name": "ferrite-fw",
-      "fullName": "nglmercer/ferrite-fw",
-      "description": "Rust-native dev server, JS/TS compilation, npm resolution, SSR runtime, and production packager",
-      "url": "https://github.com/nglmercer/ferrite-fw",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-10-05T16:23:59Z",
-      "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
       "id": 1368948096,
       "name": "textintel",
       "fullName": "nglmercer/textintel",
@@ -245,7 +1432,7 @@
       "topics": [],
       "updated": "2026-09-30T15:21:59Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -261,23 +1448,7 @@
       "topics": [],
       "updated": "2026-09-29T21:00:05Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1364731534,
-      "name": "sonora",
-      "fullName": "nglmercer/sonora",
-      "description": "A native music streaming client, built with Rust and GPUI",
-      "url": "https://github.com/nglmercer/sonora",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": true,
-      "topics": [],
-      "updated": "2026-09-29T16:22:42Z",
-      "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -325,7 +1496,7 @@
       "topics": [],
       "updated": "2026-09-25T15:06:55Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -341,7 +1512,7 @@
       "topics": [],
       "updated": "2026-09-25T01:30:37Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -405,39 +1576,7 @@
       "topics": [],
       "updated": "2026-09-21T17:44:04Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1339972281,
-      "name": "minecraft-server-rs",
-      "fullName": "nglmercer/minecraft-server-rs",
-      "description": "A fast, single-binary Minecraft server control panel. Pterodactyl-style, Minecraft-only, no PHP/MySQL/Redis/Docker.",
-      "url": "https://github.com/nglmercer/minecraft-server-rs",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 1,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-09-20T05:29:35Z",
-      "demo": null,
       "homepage": null,
-      "archived": false
-    },
-    {
-      "id": 1346782935,
-      "name": "tailwind-rs",
-      "fullName": "nglmercer/tailwind-rs",
-      "description": "runtime-agnostic utility CSS compiler platform written in Rust.",
-      "url": "https://github.com/nglmercer/tailwind-rs",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-09-19T12:39:58Z",
-      "demo": null,
-      "homepage": "",
       "archived": false
     },
     {
@@ -469,23 +1608,7 @@
       "topics": [],
       "updated": "2026-09-11T13:17:26Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1321091944,
-      "name": "nnnoiseless",
-      "fullName": "nglmercer/nnnoiseless",
-      "description": "RNNoise signal path for real-time speech denoising",
-      "url": "https://github.com/nglmercer/nnnoiseless",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-09-09T16:11:18Z",
-      "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -528,7 +1651,7 @@
       "url": "https://github.com/nglmercer/java-path-rs",
       "language": "Rust",
       "stars": 0,
-      "forks": 0,
+      "forks": 1,
       "isFork": false,
       "topics": [],
       "updated": "2026-09-07T02:52:31Z",
@@ -584,7 +1707,7 @@
       ],
       "updated": "2026-09-03T04:32:54Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -616,7 +1739,7 @@
       "topics": [],
       "updated": "2026-08-30T22:12:16Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -632,7 +1755,7 @@
       "topics": [],
       "updated": "2026-08-29T19:47:42Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -648,7 +1771,7 @@
       "topics": [],
       "updated": "2026-08-28T02:24:11Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -680,7 +1803,7 @@
       "topics": [],
       "updated": "2026-08-25T22:10:46Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -714,7 +1837,7 @@
       ],
       "updated": "2026-08-22T18:12:13Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -762,7 +1885,7 @@
       "topics": [],
       "updated": "2026-08-21T16:34:36Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -777,22 +1900,6 @@
       "isFork": false,
       "topics": [],
       "updated": "2026-08-21T04:39:03Z",
-      "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1341305712,
-      "name": "better-auth-rs",
-      "fullName": "nglmercer/better-auth-rs",
-      "description": null,
-      "url": "https://github.com/nglmercer/better-auth-rs",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-08-21T03:56:35Z",
       "demo": null,
       "homepage": null,
       "archived": false
@@ -842,7 +1949,7 @@
       "topics": [],
       "updated": "2026-08-11T21:09:25Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -858,7 +1965,7 @@
       "topics": [],
       "updated": "2026-08-09T02:37:33Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -874,7 +1981,7 @@
       "topics": [],
       "updated": "2026-08-07T23:58:52Z",
       "demo": null,
-      "homepage": "http://rustlang-es.org/",
+      "homepage": null,
       "archived": false
     },
     {
@@ -922,7 +2029,7 @@
       "topics": [],
       "updated": "2026-08-07T07:41:47Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -941,7 +2048,7 @@
       ],
       "updated": "2026-07-30T19:28:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -973,7 +2080,7 @@
       "topics": [],
       "updated": "2026-07-30T01:09:26Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1056,7 +2163,7 @@
       ],
       "updated": "2026-07-23T00:55:49Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1108,7 +2215,7 @@
       ],
       "updated": "2026-07-14T20:22:02Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1156,7 +2263,7 @@
       "topics": [],
       "updated": "2026-06-25T02:53:07Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1252,7 +2359,7 @@
       "topics": [],
       "updated": "2026-06-07T23:24:59Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1332,7 +2439,7 @@
       "topics": [],
       "updated": "2026-05-27T04:58:54Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1380,7 +2487,7 @@
       "topics": [],
       "updated": "2026-05-21T16:18:45Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1412,7 +2519,7 @@
       "topics": [],
       "updated": "2026-05-20T05:22:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1428,7 +2535,7 @@
       "topics": [],
       "updated": "2026-05-18T23:55:56Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1480,22 +2587,6 @@
       "archived": false
     },
     {
-      "id": 890684551,
-      "name": "android-linux-desktop",
-      "fullName": "nglmercer/android-linux-desktop",
-      "description": "Documentation and testing of programs, applications and uses of the Linux environment in Android using Termux, both for root users with chroot Linux (root) and proot Linux (noroot)",
-      "url": "https://github.com/nglmercer/android-linux-desktop",
-      "language": "Shell",
-      "stars": 6,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-05-06T04:34:31Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
       "id": 1180528957,
       "name": "pluginmanager-desktop",
       "fullName": "nglmercer/pluginmanager-desktop",
@@ -1508,7 +2599,7 @@
       "topics": [],
       "updated": "2026-04-29T02:42:46Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1572,23 +2663,7 @@
       "topics": [],
       "updated": "2026-04-19T05:20:05Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 1017788587,
-      "name": "wshook-extension",
-      "fullName": "nglmercer/wshook-extension",
-      "description": "browser extension designed to intercept and decode messages from TikTok Live,Twitch and Kick streams. It captures various events like chats, gifts, likes, and follows, and provides the ability to forward these events to a specified webhook URL or display them in a separate window.",
-      "url": "https://github.com/nglmercer/wshook-extension",
-      "language": "TypeScript",
-      "stars": 4,
-      "forks": 1,
-      "isFork": false,
-      "topics": [],
-      "updated": "2026-04-18T06:18:02Z",
-      "demo": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
-      "homepage": "https://addons.mozilla.org/en-US/firefox/addon/multistream-live-interceptor/",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1636,7 +2711,7 @@
       "topics": [],
       "updated": "2026-04-12T22:10:32Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1719,7 +2794,7 @@
       "topics": [],
       "updated": "2026-04-06T17:06:15Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1751,7 +2826,7 @@
       "topics": [],
       "updated": "2026-04-05T02:48:40Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1767,7 +2842,7 @@
       "topics": [],
       "updated": "2026-04-04T22:29:31Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1804,7 +2879,7 @@
       "topics": [],
       "updated": "2026-04-02T21:48:18Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1820,7 +2895,7 @@
       "topics": [],
       "updated": "2026-03-25T23:44:24Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1836,7 +2911,7 @@
       "topics": [],
       "updated": "2026-03-17T04:16:44Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1852,7 +2927,7 @@
       "topics": [],
       "updated": "2026-03-11T15:53:03Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1868,7 +2943,7 @@
       "topics": [],
       "updated": "2026-03-11T04:40:46Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1884,7 +2959,7 @@
       "topics": [],
       "updated": "2026-03-11T04:22:12Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1906,7 +2981,7 @@
       ],
       "updated": "2026-03-09T16:35:06Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1922,7 +2997,7 @@
       "topics": [],
       "updated": "2026-03-09T05:38:25Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -1986,7 +3061,7 @@
       "topics": [],
       "updated": "2026-02-24T23:32:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2002,7 +3077,7 @@
       "topics": [],
       "updated": "2026-02-24T21:51:52Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2018,7 +3093,7 @@
       "topics": [],
       "updated": "2026-02-24T21:30:13Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2034,7 +3109,7 @@
       "topics": [],
       "updated": "2026-02-23T06:38:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2130,7 +3205,7 @@
       "topics": [],
       "updated": "2026-02-12T13:33:57Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2178,7 +3253,7 @@
       "topics": [],
       "updated": "2026-02-09T23:16:04Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2194,7 +3269,7 @@
       "topics": [],
       "updated": "2026-02-07T22:17:15Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2290,7 +3365,7 @@
       "topics": [],
       "updated": "2026-01-24T01:22:00Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2338,7 +3413,7 @@
       "topics": [],
       "updated": "2026-01-20T02:54:13Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2437,7 +3512,7 @@
       "topics": [],
       "updated": "2026-01-06T22:48:02Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2501,7 +3576,7 @@
       "topics": [],
       "updated": "2026-01-03T11:31:45Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2634,7 +3709,7 @@
       "topics": [],
       "updated": "2025-12-18T18:28:48Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2714,7 +3789,7 @@
       "topics": [],
       "updated": "2025-11-29T03:07:18Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -2916,22 +3991,6 @@
       "archived": false
     },
     {
-      "id": 1080885826,
-      "name": "kick-rust",
-      "fullName": "nglmercer/kick-rust",
-      "description": "A minimal Rust library for connecting to Kick.com WebSocket chat and receiving real-time messages.",
-      "url": "https://github.com/nglmercer/kick-rust",
-      "language": "Rust",
-      "stars": 0,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2025-10-22T03:11:35Z",
-      "demo": "https://crates.io/crates/kick-rust",
-      "homepage": "https://crates.io/crates/kick-rust",
-      "archived": false
-    },
-    {
       "id": 1071200510,
       "name": "kick-js",
       "fullName": "nglmercer/kick-js",
@@ -2992,7 +4051,7 @@
       "topics": [],
       "updated": "2025-10-08T22:35:45Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3105,22 +4164,6 @@
       "updated": "2025-09-01T05:04:37Z",
       "demo": "https://veado.tube/docs/tech/api/",
       "homepage": "https://veado.tube/docs/tech/api/",
-      "archived": false
-    },
-    {
-      "id": 688298188,
-      "name": "TikTok-web-plugin-mixitupapp",
-      "fullName": "nglmercer/TikTok-web-plugin-mixitupapp",
-      "description": "SOUND ALERT and comand-action tiktok plugin for mixitupapp // sonidos alertas y comandos y acciones tiktok conectado a mixitupapp",
-      "url": "https://github.com/nglmercer/TikTok-web-plugin-mixitupapp",
-      "language": "JavaScript",
-      "stars": 2,
-      "forks": 3,
-      "isFork": false,
-      "topics": [],
-      "updated": "2025-08-31T21:50:02Z",
-      "demo": null,
-      "homepage": "",
       "archived": false
     },
     {
@@ -3296,23 +4339,7 @@
       "topics": [],
       "updated": "2025-07-21T22:28:41Z",
       "demo": null,
-      "homepage": "",
-      "archived": false
-    },
-    {
-      "id": 916353638,
-      "name": "server-minecraft-dashboard",
-      "fullName": "nglmercer/server-minecraft-dashboard",
-      "description": "a minecraft server manager",
-      "url": "https://github.com/nglmercer/server-minecraft-dashboard",
-      "language": "JavaScript",
-      "stars": 3,
-      "forks": 1,
-      "isFork": false,
-      "topics": [],
-      "updated": "2025-07-20T16:27:59Z",
-      "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3376,7 +4403,7 @@
       "topics": [],
       "updated": "2025-07-08T22:38:33Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3392,7 +4419,7 @@
       "topics": [],
       "updated": "2025-07-02T05:41:54Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3440,7 +4467,7 @@
       "topics": [],
       "updated": "2025-06-12T03:47:36Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3556,22 +4583,6 @@
       "archived": false
     },
     {
-      "id": 968486005,
-      "name": "ASTROEXPRESS",
-      "fullName": "nglmercer/ASTROEXPRESS",
-      "description": null,
-      "url": "https://github.com/nglmercer/ASTROEXPRESS",
-      "language": "JavaScript",
-      "stars": 1,
-      "forks": 0,
-      "isFork": false,
-      "topics": [],
-      "updated": "2025-04-27T03:01:43Z",
-      "demo": null,
-      "homepage": null,
-      "archived": false
-    },
-    {
       "id": 972484696,
       "name": "components",
       "fullName": "nglmercer/components",
@@ -3600,7 +4611,7 @@
       "topics": [],
       "updated": "2025-04-18T06:15:53Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3781,7 +4792,7 @@
       ],
       "updated": "2025-02-12T02:28:33Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3845,7 +4856,7 @@
       "topics": [],
       "updated": "2025-02-12T02:28:06Z",
       "demo": null,
-      "homepage": "",
+      "homepage": null,
       "archived": false
     },
     {
@@ -3881,29 +4892,6 @@
       "archived": false
     },
     {
-      "id": 768414549,
-      "name": "TikLiveApp",
-      "fullName": "nglmercer/TikLiveApp",
-      "description": "documentacion en español de tiktok interactive live web app https://github.com/nglmercer/Tiktok-Live-TTS-APPv2",
-      "url": "https://github.com/nglmercer/TikLiveApp",
-      "language": "HTML",
-      "stars": 2,
-      "forks": 0,
-      "isFork": false,
-      "topics": [
-        "live",
-        "minecraft",
-        "speechchat",
-        "tiktok",
-        "tts",
-        "voz"
-      ],
-      "updated": "2024-09-29T02:31:36Z",
-      "demo": "https://nglmercer.github.io/TikLiveApp/",
-      "homepage": "https://nglmercer.github.io/TikLiveApp/",
-      "archived": false
-    },
-    {
       "id": 797007038,
       "name": "mi-portafolio-2.0",
       "fullName": "nglmercer/mi-portafolio-2.0",
@@ -3917,22 +4905,6 @@
       "updated": "2024-08-21T22:38:46Z",
       "demo": "https://nglmercer.github.io/mi-portafolio-2.0/",
       "homepage": "https://nglmercer.github.io/mi-portafolio-2.0/",
-      "archived": false
-    },
-    {
-      "id": 840903247,
-      "name": "Reestream-deck",
-      "fullName": "nglmercer/Reestream-deck",
-      "description": "streamdeck streamvideo and controlmedia",
-      "url": "https://github.com/nglmercer/Reestream-deck",
-      "language": "JavaScript",
-      "stars": 2,
-      "forks": 0,
-      "isFork": true,
-      "topics": [],
-      "updated": "2024-08-20T04:05:41Z",
-      "demo": null,
-      "homepage": "",
       "archived": false
     },
     {
@@ -4066,1993 +5038,1992 @@
   ],
   "days": [
     {
-      "date": "2025-10-01",
-      "level": 1,
-      "count": 12
-    },
-    {
-      "date": "2025-10-02",
-      "level": 1,
-      "count": 16
-    },
-    {
-      "date": "2025-10-03",
-      "level": 1,
-      "count": 16
-    },
-    {
-      "date": "2025-10-04",
-      "level": 1,
-      "count": 6
-    },
-    {
-      "date": "2025-10-05",
-      "level": 1,
-      "count": 6
-    },
-    {
-      "date": "2025-10-06",
-      "level": 1,
-      "count": 4
-    },
-    {
-      "date": "2025-10-07",
-      "level": 1,
-      "count": 6
-    },
-    {
-      "date": "2025-10-08",
-      "level": 1,
-      "count": 9
-    },
-    {
-      "date": "2025-10-09",
-      "level": 1,
-      "count": 3
-    },
-    {
-      "date": "2025-10-10",
-      "level": 1,
-      "count": 7
-    },
-    {
-      "date": "2025-10-11",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-10-12",
-      "level": 1,
-      "count": 4
-    },
-    {
-      "date": "2025-10-13",
-      "level": 1,
-      "count": 7
-    },
-    {
-      "date": "2025-10-14",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-10-15",
-      "level": 1,
-      "count": 1
-    },
-    {
-      "date": "2025-10-16",
-      "level": 1,
-      "count": 6
-    },
-    {
-      "date": "2025-10-17",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-10-18",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-10-19",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-10-20",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-10-21",
-      "level": 1,
-      "count": 3
-    },
-    {
-      "date": "2025-10-22",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-10-23",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-10-24",
-      "level": 1,
-      "count": 2
-    },
-    {
-      "date": "2025-10-25",
-      "level": 1,
-      "count": 4
-    },
-    {
-      "date": "2025-10-26",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-10-27",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-10-28",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-10-29",
-      "level": 1,
-      "count": 1
-    },
-    {
-      "date": "2025-10-30",
-      "level": 1,
-      "count": 4
-    },
-    {
-      "date": "2025-10-31",
-      "level": 1,
-      "count": 6
-    },
-    {
-      "date": "2025-11-01",
-      "level": 1,
-      "count": 6
-    },
-    {
-      "date": "2025-11-02",
-      "level": 2,
-      "count": 28
-    },
-    {
-      "date": "2025-11-03",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-11-04",
-      "level": 1,
-      "count": 1
-    },
-    {
-      "date": "2025-11-05",
-      "level": 1,
-      "count": 3
-    },
-    {
-      "date": "2025-11-06",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-11-07",
-      "level": 1,
-      "count": 4
-    },
-    {
-      "date": "2025-11-08",
-      "level": 2,
-      "count": 22
-    },
-    {
-      "date": "2025-11-09",
-      "level": 2,
-      "count": 36
-    },
-    {
-      "date": "2025-11-10",
-      "level": 1,
-      "count": 2
-    },
-    {
-      "date": "2025-11-11",
-      "level": 1,
-      "count": 1
-    },
-    {
-      "date": "2025-11-12",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-11-13",
-      "level": 1,
-      "count": 10
-    },
-    {
-      "date": "2025-11-14",
-      "level": 1,
-      "count": 2
-    },
-    {
-      "date": "2025-11-15",
-      "level": 1,
-      "count": 1
-    },
-    {
-      "date": "2025-11-16",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-11-17",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-11-18",
-      "level": 1,
-      "count": 9
-    },
-    {
-      "date": "2025-11-19",
-      "level": 1,
-      "count": 7
-    },
-    {
-      "date": "2025-11-20",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-11-21",
-      "level": 1,
-      "count": 6
-    },
-    {
-      "date": "2025-11-22",
-      "level": 1,
-      "count": 9
-    },
-    {
-      "date": "2025-11-23",
-      "level": 1,
-      "count": 11
-    },
-    {
-      "date": "2025-11-24",
-      "level": 1,
-      "count": 5
-    },
-    {
-      "date": "2025-11-25",
-      "level": 1,
-      "count": 14
-    },
-    {
-      "date": "2025-11-26",
-      "level": 1,
-      "count": 14
-    },
-    {
-      "date": "2025-11-27",
-      "level": 1,
-      "count": 21
-    },
-    {
-      "date": "2025-11-28",
-      "level": 1,
-      "count": 17
-    },
-    {
-      "date": "2025-11-29",
-      "level": 1,
-      "count": 8
-    },
-    {
-      "date": "2025-11-30",
-      "level": 1,
-      "count": 2
-    },
-    {
-      "date": "2025-12-01",
-      "level": 1,
-      "count": 19
-    },
-    {
-      "date": "2025-12-02",
-      "level": 2,
-      "count": 25
-    },
-    {
-      "date": "2025-12-03",
-      "level": 1,
-      "count": 9
-    },
-    {
-      "date": "2025-12-04",
-      "level": 1,
-      "count": 15
-    },
-    {
-      "date": "2025-12-05",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-06",
-      "level": 1,
-      "count": 12
-    },
-    {
-      "date": "2025-12-07",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-08",
-      "level": 1,
-      "count": 8
-    },
-    {
-      "date": "2025-12-09",
-      "level": 2,
-      "count": 30
-    },
-    {
-      "date": "2025-12-10",
-      "level": 1,
-      "count": 1
-    },
-    {
-      "date": "2025-12-11",
-      "level": 2,
-      "count": 25
-    },
-    {
-      "date": "2025-12-12",
-      "level": 1,
-      "count": 10
-    },
-    {
-      "date": "2025-12-13",
-      "level": 0,
-      "count": 0
-    },
-    {
-      "date": "2025-12-14",
-      "level": 1,
-      "count": 7
-    },
-    {
-      "date": "2025-12-15",
-      "level": 1,
-      "count": 11
-    },
-    {
-      "date": "2025-12-16",
-      "level": 1,
-      "count": 18
-    },
-    {
-      "date": "2025-12-17",
-      "level": 2,
-      "count": 35
-    },
-    {
-      "date": "2025-12-18",
-      "level": 2,
-      "count": 36
-    },
-    {
-      "date": "2025-12-19",
-      "level": 2,
-      "count": 30
-    },
-    {
-      "date": "2025-12-20",
-      "level": 2,
-      "count": 22
-    },
-    {
-      "date": "2025-12-21",
-      "level": 2,
-      "count": 26
-    },
-    {
-      "date": "2025-12-22",
-      "level": 2,
-      "count": 26
-    },
-    {
-      "date": "2025-12-23",
-      "level": 2,
-      "count": 31
-    },
-    {
-      "date": "2025-12-24",
-      "level": 2,
-      "count": 31
-    },
-    {
-      "date": "2025-12-25",
-      "level": 1,
-      "count": 10
-    },
-    {
-      "date": "2025-12-26",
-      "level": 2,
-      "count": 32
-    },
-    {
       "date": "2025-12-27",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2025-12-28",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2025-12-29",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2025-12-30",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2025-12-31",
-      "level": 2,
-      "count": 43
+      "count": 43,
+      "level": 1
     },
     {
       "date": "2026-01-01",
-      "level": 2,
-      "count": 27
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-01-02",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-01-03",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-01-04",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-01-05",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-01-06",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-01-07",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-01-08",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-01-09",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-10",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-01-11",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-01-12",
-      "level": 2,
-      "count": 22
+      "count": 22,
+      "level": 1
     },
     {
       "date": "2026-01-13",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-14",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-01-15",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-01-16",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-17",
-      "level": 2,
-      "count": 31
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-01-18",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-01-19",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-20",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-01-21",
-      "level": 2,
-      "count": 29
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-01-22",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-01-23",
-      "level": 2,
-      "count": 27
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-01-24",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-01-25",
-      "level": 2,
-      "count": 30
+      "count": 30,
+      "level": 1
     },
     {
       "date": "2026-01-26",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-01-27",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-01-28",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-01-29",
-      "level": 2,
-      "count": 28
+      "count": 28,
+      "level": 1
     },
     {
       "date": "2026-01-30",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-01-31",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-02-01",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-02-02",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-02-03",
-      "level": 1,
-      "count": 15
+      "count": 15,
+      "level": 1
     },
     {
       "date": "2026-02-04",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-02-05",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-02-06",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-02-07",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-02-08",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-02-09",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-02-10",
-      "level": 3,
-      "count": 47
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-02-11",
-      "level": 1,
-      "count": 8
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-02-12",
-      "level": 3,
-      "count": 49
+      "count": 49,
+      "level": 1
     },
     {
       "date": "2026-02-13",
-      "level": 2,
-      "count": 38
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-02-14",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-02-15",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-02-16",
-      "level": 1,
-      "count": 3
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-02-17",
-      "level": 2,
-      "count": 22
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-02-18",
-      "level": 4,
-      "count": 68
+      "count": 66,
+      "level": 1
     },
     {
       "date": "2026-02-19",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-02-20",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-02-21",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-02-22",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-02-23",
-      "level": 1,
-      "count": 21
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-02-24",
-      "level": 2,
-      "count": 43
+      "count": 42,
+      "level": 1
     },
     {
       "date": "2026-02-25",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-02-26",
-      "level": 1,
-      "count": 12
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-02-27",
-      "level": 3,
-      "count": 48
+      "count": 47,
+      "level": 1
     },
     {
       "date": "2026-02-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-03-01",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-03-02",
-      "level": 2,
-      "count": 40
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-03-03",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-03-04",
-      "level": 1,
-      "count": 18
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-03-05",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-03-06",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-03-07",
-      "level": 3,
-      "count": 47
+      "count": 47,
+      "level": 1
     },
     {
       "date": "2026-03-08",
-      "level": 2,
-      "count": 25
+      "count": 25,
+      "level": 1
     },
     {
       "date": "2026-03-09",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-03-10",
-      "level": 1,
-      "count": 21
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-03-11",
-      "level": 1,
-      "count": 19
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-03-12",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-03-13",
-      "level": 1,
-      "count": 5
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-03-14",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-03-15",
-      "level": 1,
-      "count": 17
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-03-16",
-      "level": 1,
-      "count": 17
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-03-17",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-03-18",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-03-19",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-03-20",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-03-21",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-03-22",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-03-23",
-      "level": 1,
-      "count": 20
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-03-24",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-03-25",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-03-26",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-03-27",
-      "level": 1,
-      "count": 18
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-03-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-03-29",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-03-30",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-03-31",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-04-01",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-04-02",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-04-03",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-04-04",
-      "level": 1,
-      "count": 17
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-04-05",
-      "level": 2,
-      "count": 28
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-06",
-      "level": 3,
-      "count": 54
+      "count": 53,
+      "level": 1
     },
     {
       "date": "2026-04-07",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-08",
-      "level": 3,
-      "count": 47
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-04-09",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-04-10",
-      "level": 1,
-      "count": 18
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-04-11",
-      "level": 3,
-      "count": 50
+      "count": 50,
+      "level": 1
     },
     {
       "date": "2026-04-12",
-      "level": 2,
-      "count": 28
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-13",
-      "level": 2,
-      "count": 31
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-04-14",
-      "level": 2,
-      "count": 33
+      "count": 33,
+      "level": 1
     },
     {
       "date": "2026-04-15",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-04-16",
-      "level": 2,
-      "count": 38
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-04-17",
-      "level": 1,
-      "count": 17
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-04-18",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-04-19",
-      "level": 2,
-      "count": 32
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-04-20",
-      "level": 4,
-      "count": 86
+      "count": 84,
+      "level": 1
     },
     {
       "date": "2026-04-21",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-04-22",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-04-23",
-      "level": 2,
-      "count": 36
+      "count": 35,
+      "level": 1
     },
     {
       "date": "2026-04-24",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-04-25",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-04-26",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-27",
-      "level": 3,
-      "count": 48
+      "count": 47,
+      "level": 1
     },
     {
       "date": "2026-04-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-04-29",
-      "level": 1,
-      "count": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-04-30",
-      "level": 4,
-      "count": 69
+      "count": 69,
+      "level": 1
     },
     {
       "date": "2026-05-01",
-      "level": 1,
-      "count": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-02",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-03",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-04",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-05",
-      "level": 1,
-      "count": 17
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-05-06",
-      "level": 3,
-      "count": 44
+      "count": 44,
+      "level": 1
     },
     {
       "date": "2026-05-07",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-05-08",
-      "level": 2,
-      "count": 29
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-05-09",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-05-10",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-05-11",
-      "level": 2,
-      "count": 37
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-05-12",
-      "level": 3,
-      "count": 60
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-05-13",
-      "level": 1,
-      "count": 9
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-05-14",
-      "level": 1,
-      "count": 8
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-05-15",
-      "level": 3,
-      "count": 51
+      "count": 51,
+      "level": 1
     },
     {
       "date": "2026-05-16",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-05-17",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-05-18",
-      "level": 1,
-      "count": 5
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-05-19",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-05-20",
-      "level": 1,
-      "count": 2
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-05-21",
-      "level": 1,
-      "count": 16
+      "count": 15,
+      "level": 1
     },
     {
       "date": "2026-05-22",
-      "level": 2,
-      "count": 39
+      "count": 37,
+      "level": 1
     },
     {
       "date": "2026-05-23",
-      "level": 2,
-      "count": 33
+      "count": 32,
+      "level": 1
     },
     {
       "date": "2026-05-24",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-05-25",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-05-26",
-      "level": 2,
-      "count": 30
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-05-27",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-05-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-29",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-05-30",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-31",
-      "level": 2,
-      "count": 23
+      "count": 22,
+      "level": 1
     },
     {
       "date": "2026-06-01",
-      "level": 1,
-      "count": 18
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-06-02",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-06-03",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-06-04",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-06-05",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-06-06",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-06-07",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-06-08",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-06-09",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-06-10",
-      "level": 2,
-      "count": 37
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-06-11",
-      "level": 2,
-      "count": 35
+      "count": 35,
+      "level": 1
     },
     {
       "date": "2026-06-12",
-      "level": 2,
-      "count": 43
+      "count": 43,
+      "level": 1
     },
     {
       "date": "2026-06-13",
-      "level": 1,
-      "count": 4
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-06-14",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-06-15",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-06-16",
-      "level": 2,
-      "count": 38
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-06-17",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-06-18",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-06-19",
-      "level": 1,
-      "count": 20
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-06-20",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-06-21",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-06-22",
-      "level": 2,
-      "count": 43
+      "count": 42,
+      "level": 1
     },
     {
       "date": "2026-06-23",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-06-24",
-      "level": 4,
-      "count": 65
+      "count": 65,
+      "level": 1
     },
     {
       "date": "2026-06-25",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-06-26",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-06-27",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-06-28",
-      "level": 2,
-      "count": 25
+      "count": 25,
+      "level": 1
     },
     {
       "date": "2026-06-29",
-      "level": 3,
-      "count": 45
+      "count": 45,
+      "level": 1
     },
     {
       "date": "2026-06-30",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-07-01",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-07-02",
-      "level": 2,
-      "count": 29
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-07-03",
-      "level": 2,
-      "count": 27
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-07-04",
-      "level": 3,
-      "count": 54
+      "count": 54,
+      "level": 1
     },
     {
       "date": "2026-07-05",
-      "level": 3,
-      "count": 52
+      "count": 52,
+      "level": 1
     },
     {
       "date": "2026-07-06",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-07-07",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-08",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-07-09",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-07-10",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-11",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-07-12",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-07-13",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-07-14",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-07-15",
-      "level": 3,
-      "count": 64
+      "count": 64,
+      "level": 1
     },
     {
       "date": "2026-07-16",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-07-17",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-18",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-19",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-07-20",
-      "level": 2,
-      "count": 30
+      "count": 30,
+      "level": 1
     },
     {
       "date": "2026-07-21",
-      "level": 3,
-      "count": 44
+      "count": 44,
+      "level": 1
     },
     {
       "date": "2026-07-22",
-      "level": 2,
-      "count": 22
+      "count": 22,
+      "level": 1
     },
     {
       "date": "2026-07-23",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-07-24",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-07-25",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-07-26",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-07-27",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-07-28",
-      "level": 2,
-      "count": 35
+      "count": 35,
+      "level": 1
     },
     {
       "date": "2026-07-29",
-      "level": 3,
-      "count": 59
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-07-30",
-      "level": 3,
-      "count": 62
+      "count": 62,
+      "level": 1
     },
     {
       "date": "2026-07-31",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-08-01",
-      "level": 4,
-      "count": 80
+      "count": 80,
+      "level": 1
     },
     {
       "date": "2026-08-02",
-      "level": 3,
-      "count": 63
+      "count": 73,
+      "level": 1
     },
     {
       "date": "2026-08-03",
-      "level": 1,
-      "count": 9
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-08-04",
-      "level": 2,
-      "count": 25
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-08-05",
-      "level": 2,
-      "count": 31
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-08-06",
-      "level": 2,
-      "count": 25
+      "count": 25,
+      "level": 1
     },
     {
       "date": "2026-08-07",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-08-08",
-      "level": 2,
-      "count": 28
+      "count": 28,
+      "level": 1
     },
     {
       "date": "2026-08-09",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-08-10",
-      "level": 3,
-      "count": 60
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-08-11",
-      "level": 3,
-      "count": 48
+      "count": 48,
+      "level": 1
     },
     {
       "date": "2026-08-12",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-08-13",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-08-14",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-08-15",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-08-16",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-08-17",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-08-18",
-      "level": 2,
-      "count": 41
+      "count": 41,
+      "level": 1
     },
     {
       "date": "2026-08-19",
-      "level": 2,
-      "count": 41
+      "count": 41,
+      "level": 1
     },
     {
       "date": "2026-08-20",
-      "level": 2,
-      "count": 43
+      "count": 43,
+      "level": 1
     },
     {
       "date": "2026-08-21",
-      "level": 4,
-      "count": 80
+      "count": 80,
+      "level": 1
     },
     {
       "date": "2026-08-22",
-      "level": 4,
-      "count": 106
+      "count": 125,
+      "level": 2
     },
     {
       "date": "2026-08-23",
-      "level": 3,
-      "count": 61
+      "count": 64,
+      "level": 1
     },
     {
       "date": "2026-08-24",
-      "level": 4,
-      "count": 78
+      "count": 81,
+      "level": 1
     },
     {
       "date": "2026-08-25",
-      "level": 4,
-      "count": 80
+      "count": 91,
+      "level": 2
     },
     {
       "date": "2026-08-26",
-      "level": 4,
-      "count": 100
+      "count": 100,
+      "level": 2
     },
     {
       "date": "2026-08-27",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-08-28",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-08-29",
-      "level": 2,
-      "count": 30
+      "count": 30,
+      "level": 1
     },
     {
       "date": "2026-08-30",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-08-31",
-      "level": 3,
-      "count": 46
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-09-01",
-      "level": 2,
-      "count": 38
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-09-02",
-      "level": 2,
-      "count": 31
+      "count": 39,
+      "level": 1
     },
     {
       "date": "2026-09-03",
-      "level": 1,
-      "count": 5
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-09-04",
-      "level": 2,
-      "count": 25
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-09-05",
-      "level": 3,
-      "count": 53
+      "count": 86,
+      "level": 1
     },
     {
       "date": "2026-09-06",
-      "level": 3,
-      "count": 48
+      "count": 50,
+      "level": 1
     },
     {
       "date": "2026-09-07",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-09-08",
-      "level": 1,
-      "count": 10
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-09-09",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-09-10",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-09-11",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-09-12",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-09-13",
-      "level": 3,
-      "count": 63
+      "count": 63,
+      "level": 1
     },
     {
       "date": "2026-09-14",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-09-15",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-09-16",
-      "level": 2,
-      "count": 32
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-09-17",
-      "level": 2,
-      "count": 34
+      "count": 73,
+      "level": 1
     },
     {
       "date": "2026-09-18",
-      "level": 1,
-      "count": 17
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-09-19",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-09-20",
-      "level": 3,
-      "count": 44
+      "count": 85,
+      "level": 1
     },
     {
       "date": "2026-09-21",
-      "level": 3,
-      "count": 63
+      "count": 99,
+      "level": 2
     },
     {
       "date": "2026-09-22",
-      "level": 3,
-      "count": 63
+      "count": 66,
+      "level": 1
     },
     {
       "date": "2026-09-23",
-      "level": 4,
-      "count": 123
+      "count": 127,
+      "level": 2
     },
     {
       "date": "2026-09-24",
-      "level": 4,
-      "count": 84
+      "count": 87,
+      "level": 1
     },
     {
       "date": "2026-09-25",
-      "level": 3,
-      "count": 49
+      "count": 55,
+      "level": 1
     },
     {
       "date": "2026-09-26",
-      "level": 2,
-      "count": 24
+      "count": 37,
+      "level": 1
     },
     {
       "date": "2026-09-27",
-      "level": 1,
-      "count": 20
+      "count": 55,
+      "level": 1
     },
     {
       "date": "2026-09-28",
-      "level": 1,
-      "count": 10
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-09-29",
-      "level": 3,
-      "count": 48
+      "count": 61,
+      "level": 1
     },
     {
       "date": "2026-09-30",
-      "level": 1,
-      "count": 1
+      "count": 130,
+      "level": 2
+    },
+    {
+      "date": "2026-10-01",
+      "count": 40,
+      "level": 1
+    },
+    {
+      "date": "2026-10-02",
+      "count": 24,
+      "level": 1
+    },
+    {
+      "date": "2026-10-03",
+      "count": 144,
+      "level": 2
+    },
+    {
+      "date": "2026-10-04",
+      "count": 19,
+      "level": 1
+    },
+    {
+      "date": "2026-10-05",
+      "count": 47,
+      "level": 1
+    },
+    {
+      "date": "2026-10-06",
+      "count": 10,
+      "level": 1
+    },
+    {
+      "date": "2026-10-07",
+      "count": 2,
+      "level": 1
+    },
+    {
+      "date": "2026-10-08",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-10-09",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-10-10",
+      "count": 8,
+      "level": 1
+    },
+    {
+      "date": "2026-10-11",
+      "count": 13,
+      "level": 1
+    },
+    {
+      "date": "2026-10-12",
+      "count": 21,
+      "level": 1
+    },
+    {
+      "date": "2026-10-13",
+      "count": 117,
+      "level": 2
+    },
+    {
+      "date": "2026-10-14",
+      "count": 29,
+      "level": 1
+    },
+    {
+      "date": "2026-10-15",
+      "count": 20,
+      "level": 1
+    },
+    {
+      "date": "2026-10-16",
+      "count": 31,
+      "level": 1
+    },
+    {
+      "date": "2026-10-17",
+      "count": 54,
+      "level": 1
+    },
+    {
+      "date": "2026-10-18",
+      "count": 34,
+      "level": 1
+    },
+    {
+      "date": "2026-10-19",
+      "count": 35,
+      "level": 1
+    },
+    {
+      "date": "2026-10-20",
+      "count": 115,
+      "level": 2
+    },
+    {
+      "date": "2026-10-21",
+      "count": 18,
+      "level": 1
+    },
+    {
+      "date": "2026-10-22",
+      "count": 5,
+      "level": 1
+    },
+    {
+      "date": "2026-10-23",
+      "count": 43,
+      "level": 1
+    },
+    {
+      "date": "2026-10-24",
+      "count": 23,
+      "level": 1
+    },
+    {
+      "date": "2026-10-25",
+      "count": 32,
+      "level": 1
+    },
+    {
+      "date": "2026-10-26",
+      "count": 43,
+      "level": 1
+    },
+    {
+      "date": "2026-10-27",
+      "count": 72,
+      "level": 1
+    },
+    {
+      "date": "2026-10-28",
+      "count": 166,
+      "level": 2
+    },
+    {
+      "date": "2026-10-29",
+      "count": 44,
+      "level": 1
+    },
+    {
+      "date": "2026-10-30",
+      "count": 18,
+      "level": 1
+    },
+    {
+      "date": "2026-10-31",
+      "count": 24,
+      "level": 1
+    },
+    {
+      "date": "2026-11-01",
+      "count": 70,
+      "level": 1
+    },
+    {
+      "date": "2026-11-02",
+      "count": 34,
+      "level": 1
+    },
+    {
+      "date": "2026-11-03",
+      "count": 107,
+      "level": 2
+    },
+    {
+      "date": "2026-11-04",
+      "count": 35,
+      "level": 1
+    },
+    {
+      "date": "2026-11-05",
+      "count": 72,
+      "level": 1
+    },
+    {
+      "date": "2026-11-06",
+      "count": 69,
+      "level": 1
+    },
+    {
+      "date": "2026-11-07",
+      "count": 14,
+      "level": 1
+    },
+    {
+      "date": "2026-11-08",
+      "count": 45,
+      "level": 1
+    },
+    {
+      "date": "2026-11-09",
+      "count": 251,
+      "level": 3
+    },
+    {
+      "date": "2026-11-10",
+      "count": 57,
+      "level": 1
+    },
+    {
+      "date": "2026-11-11",
+      "count": 59,
+      "level": 1
+    },
+    {
+      "date": "2026-11-12",
+      "count": 142,
+      "level": 2
+    },
+    {
+      "date": "2026-11-13",
+      "count": 205,
+      "level": 3
+    },
+    {
+      "date": "2026-11-14",
+      "count": 72,
+      "level": 1
+    },
+    {
+      "date": "2026-11-15",
+      "count": 34,
+      "level": 1
+    },
+    {
+      "date": "2026-11-16",
+      "count": 10,
+      "level": 1
+    },
+    {
+      "date": "2026-11-17",
+      "count": 31,
+      "level": 1
+    },
+    {
+      "date": "2026-11-18",
+      "count": 54,
+      "level": 1
+    },
+    {
+      "date": "2026-11-19",
+      "count": 47,
+      "level": 1
+    },
+    {
+      "date": "2026-11-20",
+      "count": 42,
+      "level": 1
+    },
+    {
+      "date": "2026-11-21",
+      "count": 20,
+      "level": 1
+    },
+    {
+      "date": "2026-11-22",
+      "count": 27,
+      "level": 1
+    },
+    {
+      "date": "2026-11-23",
+      "count": 47,
+      "level": 1
+    },
+    {
+      "date": "2026-11-24",
+      "count": 87,
+      "level": 1
+    },
+    {
+      "date": "2026-11-25",
+      "count": 200,
+      "level": 3
+    },
+    {
+      "date": "2026-11-26",
+      "count": 176,
+      "level": 3
+    },
+    {
+      "date": "2026-11-27",
+      "count": 306,
+      "level": 4
+    },
+    {
+      "date": "2026-11-28",
+      "count": 186,
+      "level": 3
+    },
+    {
+      "date": "2026-11-29",
+      "count": 67,
+      "level": 1
+    },
+    {
+      "date": "2026-11-30",
+      "count": 60,
+      "level": 1
+    },
+    {
+      "date": "2026-12-01",
+      "count": 100,
+      "level": 2
+    },
+    {
+      "date": "2026-12-02",
+      "count": 186,
+      "level": 3
+    },
+    {
+      "date": "2026-12-03",
+      "count": 218,
+      "level": 3
+    },
+    {
+      "date": "2026-12-04",
+      "count": 165,
+      "level": 2
+    },
+    {
+      "date": "2026-12-05",
+      "count": 223,
+      "level": 3
+    },
+    {
+      "date": "2026-12-06",
+      "count": 132,
+      "level": 2
+    },
+    {
+      "date": "2026-12-07",
+      "count": 129,
+      "level": 2
+    },
+    {
+      "date": "2026-12-08",
+      "count": 257,
+      "level": 3
+    },
+    {
+      "date": "2026-12-09",
+      "count": 169,
+      "level": 2
+    },
+    {
+      "date": "2026-12-10",
+      "count": 163,
+      "level": 2
+    },
+    {
+      "date": "2026-12-11",
+      "count": 336,
+      "level": 4
+    },
+    {
+      "date": "2026-12-12",
+      "count": 104,
+      "level": 2
+    },
+    {
+      "date": "2026-12-13",
+      "count": 147,
+      "level": 2
+    },
+    {
+      "date": "2026-12-14",
+      "count": 183,
+      "level": 3
+    },
+    {
+      "date": "2026-12-15",
+      "count": 135,
+      "level": 2
+    },
+    {
+      "date": "2026-12-16",
+      "count": 508,
+      "level": 4
+    },
+    {
+      "date": "2026-12-17",
+      "count": 200,
+      "level": 3
+    },
+    {
+      "date": "2026-12-18",
+      "count": 123,
+      "level": 2
+    },
+    {
+      "date": "2026-12-19",
+      "count": 105,
+      "level": 2
+    },
+    {
+      "date": "2026-12-20",
+      "count": 336,
+      "level": 4
+    },
+    {
+      "date": "2026-12-21",
+      "count": 349,
+      "level": 4
+    },
+    {
+      "date": "2026-12-22",
+      "count": 329,
+      "level": 4
+    },
+    {
+      "date": "2026-12-23",
+      "count": 99,
+      "level": 2
+    },
+    {
+      "date": "2026-12-24",
+      "count": 211,
+      "level": 3
+    },
+    {
+      "date": "2026-12-25",
+      "count": 154,
+      "level": 2
+    },
+    {
+      "date": "2026-12-26",
+      "count": 19,
+      "level": 1
     }
   ],
   "commits": [
     {
-      "sha": "abc2f82009da62f92eb41bc5d09abfea4bdc388a",
-      "message": "Merge pull request #2 from hernan-lc/main",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/abc2f82009da62f92eb41bc5d09abfea4bdc388a",
-      "date": "2026-10-19T11:19:51.000-07:00"
+      "sha": "643b99947778f039adcc454ecccafd542c35153d",
+      "message": "Merge pull request #21 from RemakeLive/feat/simplify-demo-entry",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/643b99947778f039adcc454ecccafd542c35153d",
+      "date": "2026-12-25T23:17:34.000-05:00"
     },
     {
-      "sha": "96ebaf5c1df0da77c8a5d39a92664fae2aeb1869",
-      "message": "chore: keep the generated release notes out of the repository",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/96ebaf5c1df0da77c8a5d39a92664fae2aeb1869",
-      "date": "2026-10-19T12:46:25.000-05:00"
+      "sha": "ddda25c6ad0eb3d363b26bdecb0a03bb0e877e79",
+      "message": "Merge pull request #547 from RemakeLive/feat/simplify-demo-entry",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/ddda25c6ad0eb3d363b26bdecb0a03bb0e877e79",
+      "date": "2026-12-25T23:17:31.000-05:00"
     },
     {
-      "sha": "e7e0b41b952dd26b0c84670f9657ed0171d4c82b",
-      "message": "ci(release): title the published release with the canonical v<version>",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/e7e0b41b952dd26b0c84670f9657ed0171d4c82b",
-      "date": "2026-10-19T12:46:11.000-05:00"
+      "sha": "974cc393a39e9b88033ae1e3c72b830984f61401",
+      "message": "Pin demo guest preference persistence across navigation",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/974cc393a39e9b88033ae1e3c72b830984f61401",
+      "date": "2026-12-25T23:11:20.000-05:00"
     },
     {
-      "sha": "fd96d7c7a1166d9ab7caf44e779915d57c084afb",
-      "message": "ci(release): release any tag that names modVersion, not just v<version>",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/fd96d7c7a1166d9ab7caf44e779915d57c084afb",
-      "date": "2026-10-19T12:38:59.000-05:00"
+      "sha": "86bb2b5e6954a492306cbcc0ec80e44fabbcd6e7",
+      "message": "Honor remembered guest mode when reloading a demo workspace route",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/86bb2b5e6954a492306cbcc0ec80e44fabbcd6e7",
+      "date": "2026-12-25T23:11:16.000-05:00"
     },
     {
-      "sha": "632db83dbfbea2454383a83ec5c27b2af6916d0e",
-      "message": "Add release.published trigger to build and attach artifacts on web UI releases",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/632db83dbfbea2454383a83ec5c27b2af6916d0e",
-      "date": "2026-10-19T12:17:48.000-05:00"
+      "sha": "8e4506da8a43910e70b8c5c98a63c8896daf25c6",
+      "message": "Pin the app with demo-specific provider help",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/8e4506da8a43910e70b8c5c98a63c8896daf25c6",
+      "date": "2026-12-25T23:07:44.000-05:00"
     },
     {
-      "sha": "7058b63a27e024c43578a742304041dec3a4a35b",
-      "message": "fix all cargo clippy issues",
-      "repo": "nglmercer/TikTools-app",
-      "url": "https://github.com/nglmercer/TikTools-app/commit/7058b63a27e024c43578a742304041dec3a4a35b",
-      "date": "2026-10-19T11:53:23.000-05:00"
+      "sha": "9ceace08977bbee6d8ac519c4a8a81350524d643",
+      "message": "Keep provider help in the demo and verify connection geometry across server states",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/9ceace08977bbee6d8ac519c4a8a81350524d643",
+      "date": "2026-12-25T23:07:27.000-05:00"
     },
     {
-      "sha": "7eda423eb8fb21cbf3b7b4006b261e3d401e9d15",
-      "message": "Refactor web studio and secure voice cloning workflows",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/7eda423eb8fb21cbf3b7b4006b261e3d401e9d15",
-      "date": "2026-10-19T11:14:38.000-05:00"
+      "sha": "bfc13cf463fb5f5aea8d89b9177a8182795d3221",
+      "message": "Document LIVE providers and automatic demo alerts in all six languages",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/bfc13cf463fb5f5aea8d89b9177a8182795d3221",
+      "date": "2026-12-25T23:04:00.000-05:00"
     },
     {
-      "sha": "e3910df0a9ae47ba265ffa32ae8a1aad18779728",
-      "message": "Check super receivers before property key expressions",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/e3910df0a9ae47ba265ffa32ae8a1aad18779728",
-      "date": "2026-10-19T06:02:36.000-05:00"
+      "sha": "0c4d97c9cf95d8915ee132dbe0d5a5d6e945d936",
+      "message": "Simplify single-provider connections, offer demo sign-in and activate overlay alerts on install",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/0c4d97c9cf95d8915ee132dbe0d5a5d6e945d936",
+      "date": "2026-12-25T23:03:20.000-05:00"
     },
     {
-      "sha": "15e6436a255eaf6bbd3677d1e013c5a9009b419d",
-      "message": "Enumerate public hash-named properties independently of private class storage",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/15e6436a255eaf6bbd3677d1e013c5a9009b419d",
-      "date": "2026-10-19T05:59:29.000-05:00"
+      "sha": "d23359eb50110c72062f719073a2e95de9e9b62b",
+      "message": "Merge pull request #20 from RemakeLive/feat/landing-overlay-demo",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/d23359eb50110c72062f719073a2e95de9e9b62b",
+      "date": "2026-12-25T22:42:33.000-05:00"
     },
     {
-      "sha": "6f846a9ea2f0994aba9d60d24b408bf819a8fcf1",
-      "message": "Preserve optional-chain references across members calls and deletion",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/6f846a9ea2f0994aba9d60d24b408bf819a8fcf1",
-      "date": "2026-10-19T05:51:40.000-05:00"
+      "sha": "e42484b44e98d21ead1657e56b3897a13c466c0c",
+      "message": "Merge pull request #544 from RemakeLive/design/feed-refinement",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/e42484b44e98d21ead1657e56b3897a13c466c0c",
+      "date": "2026-12-25T22:42:30.000-05:00"
     },
     {
-      "sha": "3e801a7b2b2a676d1391b182266c27a16f296a6f",
-      "message": "Archive completed full Test262 run and retain all measured timeout losses",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/3e801a7b2b2a676d1391b182266c27a16f296a6f",
-      "date": "2026-10-19T05:44:50.000-05:00"
+      "sha": "c3ad79499dc9a975461f11ea253208443fa65e68",
+      "message": "Check focus and visibility after closing standalone controls",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/c3ad79499dc9a975461f11ea253208443fa65e68",
+      "date": "2026-12-25T22:36:40.000-05:00"
     },
     {
-      "sha": "4d0473b2bfff01dd245001ee81235b058591e516",
-      "message": "Add parameterized Minecraft functions and automation engine",
-      "repo": "nglmercer/commandclient",
-      "url": "https://github.com/nglmercer/commandclient/commit/4d0473b2bfff01dd245001ee81235b058591e516",
-      "date": "2026-10-19T05:40:09.000-05:00"
+      "sha": "b994af344860370c664bbafff8443a394977657c",
+      "message": "Pin standalone-only toolbar retention in the demo",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/b994af344860370c664bbafff8443a394977657c",
+      "date": "2026-12-25T22:36:19.000-05:00"
     },
     {
-      "sha": "682333c70ccdbdcf25bff7080cc1d7a6d7de17b1",
-      "message": "Update CMakeLists.txt",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/682333c70ccdbdcf25bff7080cc1d7a6d7de17b1",
-      "date": "2026-10-18T22:45:18.000-05:00"
+      "sha": "2e550c7baeaf26af93fc7dbd10f3fa7fc89ce216",
+      "message": "Retain the phone controls target only in the standalone demo",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/2e550c7baeaf26af93fc7dbd10f3fa7fc89ce216",
+      "date": "2026-12-25T22:36:11.000-05:00"
     },
     {
-      "sha": "24d03f0d4337785987cc4d43dd63e51e460d477c",
-      "message": "Update install-vulkan.ps1",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/24d03f0d4337785987cc4d43dd63e51e460d477c",
-      "date": "2026-10-18T22:28:32.000-05:00"
+      "sha": "2348b4b787be4d3721ca4aac8bcda8d88f4ee3d7",
+      "message": "Exercise the mobile controls and inspector against the updated app demo",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/2348b4b787be4d3721ca4aac8bcda8d88f4ee3d7",
+      "date": "2026-12-25T22:33:42.000-05:00"
     },
     {
-      "sha": "1c153fa159a06fb75829ebc802febf84738322e0",
-      "message": "feat(qwen): enable Vulkan by default in Windows and Linux releases",
-      "repo": "nglmercer/SonicBoom",
-      "url": "https://github.com/nglmercer/SonicBoom/commit/1c153fa159a06fb75829ebc802febf84738322e0",
-      "date": "2026-10-18T22:02:05.000-05:00"
+      "sha": "20dbb75a456ea198b7533f3b869b056baf79778f",
+      "message": "Exercise manual showcase navigation at native phone width",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/20dbb75a456ea198b7533f3b869b056baf79778f",
+      "date": "2026-12-25T22:33:29.000-05:00"
     },
     {
-      "sha": "5955a6ea528e1d5de61d7f34d2c7acd043b85345",
-      "message": "Resolve var destructuring references before source getters and defaults",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/5955a6ea528e1d5de61d7f34d2c7acd043b85345",
-      "date": "2026-10-18T20:53:10.000-05:00"
+      "sha": "192a046872fd6b2435bbf31f2a6bb7ac6d12e01e",
+      "message": "Keep the demo toolbar teleport target mounted across viewport changes",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/192a046872fd6b2435bbf31f2a6bb7ac6d12e01e",
+      "date": "2026-12-25T22:33:03.000-05:00"
     },
     {
-      "sha": "87e36436abdc97ae0863f526d5accc7599060e03",
-      "message": "Convert host JSON inputs iteratively to enforce depth limits without stack overflow",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/87e36436abdc97ae0863f526d5accc7599060e03",
-      "date": "2026-10-18T20:48:43.000-05:00"
+      "sha": "b230b6d0a32e1485a0c463fe69b3a262055ca0ea",
+      "message": "Keep the mobile showcase and alert editor interactive",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/b230b6d0a32e1485a0c463fe69b3a262055ca0ea",
+      "date": "2026-12-26T03:31:53.000Z"
     },
     {
-      "sha": "c5db6e1f930a69c290b73dbdfe9be859ca51972b",
-      "message": "Forward native object descriptors and symbol property operations",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/c5db6e1f930a69c290b73dbdfe9be859ca51972b",
-      "date": "2026-10-18T20:46:47.000-05:00"
+      "sha": "cb3117be46f83699b5a3f3192fc8189788eaa40a",
+      "message": "Fit all five demo keys on phones and tablets across six locales",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/cb3117be46f83699b5a3f3192fc8189788eaa40a",
+      "date": "2026-12-25T22:27:16.000-05:00"
     },
     {
-      "sha": "126f518fbffb8755635722a26c2194397ead8157",
-      "message": "Preserve immutable bridge mirrors and decode callback results before snapshots",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/126f518fbffb8755635722a26c2194397ead8157",
-      "date": "2026-10-18T20:43:01.000-05:00"
+      "sha": "5bb6b94303079a1e81b54a8b617270d52b2af5af",
+      "message": "Add a Try alerts step to the landing demo and sync the feed walkthrough",
+      "repo": "RemakeLive/TikTools-site",
+      "url": "https://github.com/RemakeLive/TikTools-site/commit/5bb6b94303079a1e81b54a8b617270d52b2af5af",
+      "date": "2026-12-25T22:25:09.000-05:00"
     },
     {
-      "sha": "0ce54c4f3431e1acafa859f2477ffd57f1ae1094",
-      "message": "Preserve pending host work on promise species chains",
-      "repo": "nglmercer/napi-vm",
-      "url": "https://github.com/nglmercer/napi-vm/commit/0ce54c4f3431e1acafa859f2477ffd57f1ae1094",
-      "date": "2026-10-18T20:39:33.000-05:00"
+      "sha": "b70b42ee58a645afcb667a904779963aba8e79b1",
+      "message": "Use released Remake UI, default to role badges and add the landing overlay walkthrough",
+      "repo": "RemakeLive/TikTools-app",
+      "url": "https://github.com/RemakeLive/TikTools-app/commit/b70b42ee58a645afcb667a904779963aba8e79b1",
+      "date": "2026-12-25T22:23:42.000-05:00"
     }
   ],
   "stats": {
-    "publicRepos": 250,
-    "ownedRepos": 189,
-    "forkedRepos": 61,
-    "stars": 157,
-    "contributions": 7315,
-    "activeDays": 333
+    "publicRepos": 310,
+    "ownedRepos": 210,
+    "forkedRepos": 100,
+    "stars": 182,
+    "contributions": 15847,
+    "activeDays": 341
   },
   "languages": {
-    "TypeScript": 82,
-    "Rust": 60,
+    "TypeScript": 87,
+    "Rust": 70,
     "JavaScript": 19,
-    "Java": 5,
+    "Java": 7,
+    "Python": 5,
+    "HTML": 5,
+    "Shell": 4,
     "Astro": 4,
-    "HTML": 4,
-    "Shell": 3,
     "Vue": 3,
-    "Python": 3,
-    "C#": 1,
-    "C++": 1,
+    "C#": 2,
     "Slint": 1,
     "Go": 1,
     "C": 1
@@ -11515,1393 +12486,1828 @@
     },
     {
       "date": "2025-12-27",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2025-12-28",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2025-12-29",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2025-12-30",
-      "level": 3,
-      "count": 26
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2025-12-31",
-      "level": 4,
-      "count": 45
+      "count": 43,
+      "level": 1
     },
     {
       "date": "2026-01-01",
-      "level": 2,
-      "count": 27
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-01-02",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-01-03",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-01-04",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-01-05",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-01-06",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-01-07",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-01-08",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-01-09",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-10",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-01-11",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-01-12",
-      "level": 2,
-      "count": 22
+      "count": 22,
+      "level": 1
     },
     {
       "date": "2026-01-13",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-14",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-01-15",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-01-16",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-17",
-      "level": 2,
-      "count": 31
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-01-18",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-01-19",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-01-20",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-01-21",
-      "level": 2,
-      "count": 29
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-01-22",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-01-23",
-      "level": 2,
-      "count": 27
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-01-24",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-01-25",
-      "level": 2,
-      "count": 30
+      "count": 30,
+      "level": 1
     },
     {
       "date": "2026-01-26",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-01-27",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-01-28",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-01-29",
-      "level": 2,
-      "count": 28
+      "count": 28,
+      "level": 1
     },
     {
       "date": "2026-01-30",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-01-31",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-02-01",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-02-02",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-02-03",
-      "level": 1,
-      "count": 15
+      "count": 15,
+      "level": 1
     },
     {
       "date": "2026-02-04",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-02-05",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-02-06",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-02-07",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-02-08",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-02-09",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-02-10",
-      "level": 3,
-      "count": 47
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-02-11",
-      "level": 1,
-      "count": 8
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-02-12",
-      "level": 3,
-      "count": 49
+      "count": 49,
+      "level": 1
     },
     {
       "date": "2026-02-13",
-      "level": 2,
-      "count": 38
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-02-14",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-02-15",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-02-16",
-      "level": 1,
-      "count": 3
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-02-17",
-      "level": 2,
-      "count": 22
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-02-18",
-      "level": 4,
-      "count": 68
+      "count": 66,
+      "level": 1
     },
     {
       "date": "2026-02-19",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-02-20",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-02-21",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-02-22",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-02-23",
-      "level": 1,
-      "count": 21
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-02-24",
-      "level": 2,
-      "count": 43
+      "count": 42,
+      "level": 1
     },
     {
       "date": "2026-02-25",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-02-26",
-      "level": 1,
-      "count": 12
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-02-27",
-      "level": 3,
-      "count": 48
+      "count": 47,
+      "level": 1
     },
     {
       "date": "2026-02-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-03-01",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-03-02",
-      "level": 2,
-      "count": 40
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-03-03",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-03-04",
-      "level": 1,
-      "count": 18
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-03-05",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-03-06",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-03-07",
-      "level": 3,
-      "count": 47
+      "count": 47,
+      "level": 1
     },
     {
       "date": "2026-03-08",
-      "level": 2,
-      "count": 25
+      "count": 25,
+      "level": 1
     },
     {
       "date": "2026-03-09",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-03-10",
-      "level": 1,
-      "count": 21
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-03-11",
-      "level": 1,
-      "count": 19
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-03-12",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-03-13",
-      "level": 1,
-      "count": 5
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-03-14",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-03-15",
-      "level": 1,
-      "count": 17
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-03-16",
-      "level": 1,
-      "count": 17
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-03-17",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-03-18",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-03-19",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-03-20",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-03-21",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-03-22",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-03-23",
-      "level": 1,
-      "count": 20
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-03-24",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-03-25",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-03-26",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-03-27",
-      "level": 1,
-      "count": 18
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-03-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-03-29",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-03-30",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-03-31",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-04-01",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-04-02",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-04-03",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-04-04",
-      "level": 1,
-      "count": 17
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-04-05",
-      "level": 2,
-      "count": 28
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-06",
-      "level": 3,
-      "count": 54
+      "count": 53,
+      "level": 1
     },
     {
       "date": "2026-04-07",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-08",
-      "level": 3,
-      "count": 47
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-04-09",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-04-10",
-      "level": 1,
-      "count": 18
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-04-11",
-      "level": 3,
-      "count": 50
+      "count": 50,
+      "level": 1
     },
     {
       "date": "2026-04-12",
-      "level": 2,
-      "count": 28
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-13",
-      "level": 2,
-      "count": 31
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-04-14",
-      "level": 2,
-      "count": 33
+      "count": 33,
+      "level": 1
     },
     {
       "date": "2026-04-15",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-04-16",
-      "level": 2,
-      "count": 38
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-04-17",
-      "level": 1,
-      "count": 17
+      "count": 17,
+      "level": 1
     },
     {
       "date": "2026-04-18",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-04-19",
-      "level": 2,
-      "count": 32
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-04-20",
-      "level": 4,
-      "count": 86
+      "count": 84,
+      "level": 1
     },
     {
       "date": "2026-04-21",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-04-22",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-04-23",
-      "level": 2,
-      "count": 36
+      "count": 35,
+      "level": 1
     },
     {
       "date": "2026-04-24",
-      "level": 1,
-      "count": 19
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-04-25",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-04-26",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-04-27",
-      "level": 3,
-      "count": 48
+      "count": 47,
+      "level": 1
     },
     {
       "date": "2026-04-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-04-29",
-      "level": 1,
-      "count": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-04-30",
-      "level": 4,
-      "count": 69
+      "count": 69,
+      "level": 1
     },
     {
       "date": "2026-05-01",
-      "level": 1,
-      "count": 1
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-02",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-03",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-04",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-05",
-      "level": 1,
-      "count": 17
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-05-06",
-      "level": 3,
-      "count": 44
+      "count": 44,
+      "level": 1
     },
     {
       "date": "2026-05-07",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-05-08",
-      "level": 2,
-      "count": 29
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-05-09",
-      "level": 1,
-      "count": 4
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-05-10",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-05-11",
-      "level": 2,
-      "count": 37
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-05-12",
-      "level": 3,
-      "count": 60
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-05-13",
-      "level": 1,
-      "count": 9
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-05-14",
-      "level": 1,
-      "count": 8
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-05-15",
-      "level": 3,
-      "count": 51
+      "count": 51,
+      "level": 1
     },
     {
       "date": "2026-05-16",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-05-17",
-      "level": 1,
-      "count": 7
+      "count": 7,
+      "level": 1
     },
     {
       "date": "2026-05-18",
-      "level": 1,
-      "count": 5
+      "count": 4,
+      "level": 1
     },
     {
       "date": "2026-05-19",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-05-20",
-      "level": 1,
-      "count": 2
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-05-21",
-      "level": 1,
-      "count": 16
+      "count": 15,
+      "level": 1
     },
     {
       "date": "2026-05-22",
-      "level": 2,
-      "count": 39
+      "count": 37,
+      "level": 1
     },
     {
       "date": "2026-05-23",
-      "level": 2,
-      "count": 33
+      "count": 32,
+      "level": 1
     },
     {
       "date": "2026-05-24",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-05-25",
-      "level": 2,
-      "count": 26
+      "count": 26,
+      "level": 1
     },
     {
       "date": "2026-05-26",
-      "level": 2,
-      "count": 30
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-05-27",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-05-28",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-29",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-05-30",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-05-31",
-      "level": 2,
-      "count": 23
+      "count": 22,
+      "level": 1
     },
     {
       "date": "2026-06-01",
-      "level": 1,
-      "count": 18
+      "count": 18,
+      "level": 1
     },
     {
       "date": "2026-06-02",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-06-03",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-06-04",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-06-05",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-06-06",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-06-07",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-06-08",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-06-09",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-06-10",
-      "level": 2,
-      "count": 37
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-06-11",
-      "level": 2,
-      "count": 35
+      "count": 35,
+      "level": 1
     },
     {
       "date": "2026-06-12",
-      "level": 2,
-      "count": 43
+      "count": 43,
+      "level": 1
     },
     {
       "date": "2026-06-13",
-      "level": 1,
-      "count": 4
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-06-14",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-06-15",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-06-16",
-      "level": 2,
-      "count": 38
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-06-17",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-06-18",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-06-19",
-      "level": 1,
-      "count": 20
+      "count": 19,
+      "level": 1
     },
     {
       "date": "2026-06-20",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-06-21",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-06-22",
-      "level": 2,
-      "count": 43
+      "count": 42,
+      "level": 1
     },
     {
       "date": "2026-06-23",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-06-24",
-      "level": 4,
-      "count": 65
+      "count": 65,
+      "level": 1
     },
     {
       "date": "2026-06-25",
-      "level": 1,
-      "count": 8
+      "count": 8,
+      "level": 1
     },
     {
       "date": "2026-06-26",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-06-27",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-06-28",
-      "level": 2,
-      "count": 25
+      "count": 25,
+      "level": 1
     },
     {
       "date": "2026-06-29",
-      "level": 3,
-      "count": 45
+      "count": 45,
+      "level": 1
     },
     {
       "date": "2026-06-30",
-      "level": 2,
-      "count": 24
+      "count": 24,
+      "level": 1
     },
     {
       "date": "2026-07-01",
-      "level": 2,
-      "count": 34
+      "count": 34,
+      "level": 1
     },
     {
       "date": "2026-07-02",
-      "level": 2,
-      "count": 29
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-07-03",
-      "level": 2,
-      "count": 27
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-07-04",
-      "level": 3,
-      "count": 54
+      "count": 54,
+      "level": 1
     },
     {
       "date": "2026-07-05",
-      "level": 3,
-      "count": 52
+      "count": 52,
+      "level": 1
     },
     {
       "date": "2026-07-06",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-07-07",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-08",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-07-09",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-07-10",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-11",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-07-12",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-07-13",
-      "level": 1,
-      "count": 16
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-07-14",
-      "level": 1,
-      "count": 13
+      "count": 13,
+      "level": 1
     },
     {
       "date": "2026-07-15",
-      "level": 3,
-      "count": 64
+      "count": 64,
+      "level": 1
     },
     {
       "date": "2026-07-16",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-07-17",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-18",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-07-19",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-07-20",
-      "level": 2,
-      "count": 30
+      "count": 30,
+      "level": 1
     },
     {
       "date": "2026-07-21",
-      "level": 3,
-      "count": 44
+      "count": 44,
+      "level": 1
     },
     {
       "date": "2026-07-22",
-      "level": 2,
-      "count": 22
+      "count": 22,
+      "level": 1
     },
     {
       "date": "2026-07-23",
-      "level": 1,
-      "count": 3
+      "count": 3,
+      "level": 1
     },
     {
       "date": "2026-07-24",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-07-25",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-07-26",
-      "level": 1,
-      "count": 2
+      "count": 2,
+      "level": 1
     },
     {
       "date": "2026-07-27",
-      "level": 1,
-      "count": 1
+      "count": 1,
+      "level": 1
     },
     {
       "date": "2026-07-28",
-      "level": 2,
-      "count": 35
+      "count": 35,
+      "level": 1
     },
     {
       "date": "2026-07-29",
-      "level": 3,
-      "count": 59
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-07-30",
-      "level": 3,
-      "count": 62
+      "count": 62,
+      "level": 1
     },
     {
       "date": "2026-07-31",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-08-01",
-      "level": 4,
-      "count": 80
+      "count": 80,
+      "level": 1
     },
     {
       "date": "2026-08-02",
-      "level": 3,
-      "count": 63
+      "count": 73,
+      "level": 1
     },
     {
       "date": "2026-08-03",
-      "level": 1,
-      "count": 9
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-08-04",
-      "level": 2,
-      "count": 25
+      "count": 27,
+      "level": 1
     },
     {
       "date": "2026-08-05",
-      "level": 2,
-      "count": 31
+      "count": 31,
+      "level": 1
     },
     {
       "date": "2026-08-06",
-      "level": 2,
-      "count": 25
+      "count": 25,
+      "level": 1
     },
     {
       "date": "2026-08-07",
-      "level": 2,
-      "count": 23
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-08-08",
-      "level": 2,
-      "count": 28
+      "count": 28,
+      "level": 1
     },
     {
       "date": "2026-08-09",
-      "level": 1,
-      "count": 5
+      "count": 5,
+      "level": 1
     },
     {
       "date": "2026-08-10",
-      "level": 3,
-      "count": 60
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-08-11",
-      "level": 3,
-      "count": 48
+      "count": 48,
+      "level": 1
     },
     {
       "date": "2026-08-12",
-      "level": 1,
-      "count": 21
+      "count": 21,
+      "level": 1
     },
     {
       "date": "2026-08-13",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-08-14",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-08-15",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-08-16",
-      "level": 0,
-      "count": 0
+      "count": 0,
+      "level": 0
     },
     {
       "date": "2026-08-17",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-08-18",
-      "level": 2,
-      "count": 41
+      "count": 41,
+      "level": 1
     },
     {
       "date": "2026-08-19",
-      "level": 2,
-      "count": 41
+      "count": 41,
+      "level": 1
     },
     {
       "date": "2026-08-20",
-      "level": 2,
-      "count": 43
+      "count": 43,
+      "level": 1
     },
     {
       "date": "2026-08-21",
-      "level": 4,
-      "count": 80
+      "count": 80,
+      "level": 1
     },
     {
       "date": "2026-08-22",
-      "level": 4,
-      "count": 106
+      "count": 125,
+      "level": 2
     },
     {
       "date": "2026-08-23",
-      "level": 3,
-      "count": 61
+      "count": 64,
+      "level": 1
     },
     {
       "date": "2026-08-24",
-      "level": 4,
-      "count": 78
+      "count": 81,
+      "level": 1
     },
     {
       "date": "2026-08-25",
-      "level": 4,
-      "count": 80
+      "count": 91,
+      "level": 2
     },
     {
       "date": "2026-08-26",
-      "level": 4,
-      "count": 100
+      "count": 100,
+      "level": 2
     },
     {
       "date": "2026-08-27",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-08-28",
-      "level": 1,
-      "count": 14
+      "count": 14,
+      "level": 1
     },
     {
       "date": "2026-08-29",
-      "level": 2,
-      "count": 30
+      "count": 30,
+      "level": 1
     },
     {
       "date": "2026-08-30",
-      "level": 1,
-      "count": 20
+      "count": 20,
+      "level": 1
     },
     {
       "date": "2026-08-31",
-      "level": 3,
-      "count": 46
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-09-01",
-      "level": 2,
-      "count": 38
+      "count": 38,
+      "level": 1
     },
     {
       "date": "2026-09-02",
-      "level": 2,
-      "count": 31
+      "count": 39,
+      "level": 1
     },
     {
       "date": "2026-09-03",
-      "level": 1,
-      "count": 5
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-09-04",
-      "level": 2,
-      "count": 25
+      "count": 46,
+      "level": 1
     },
     {
       "date": "2026-09-05",
-      "level": 3,
-      "count": 53
+      "count": 86,
+      "level": 1
     },
     {
       "date": "2026-09-06",
-      "level": 3,
-      "count": 48
+      "count": 50,
+      "level": 1
     },
     {
       "date": "2026-09-07",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-09-08",
-      "level": 1,
-      "count": 10
+      "count": 16,
+      "level": 1
     },
     {
       "date": "2026-09-09",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-09-10",
-      "level": 1,
-      "count": 11
+      "count": 11,
+      "level": 1
     },
     {
       "date": "2026-09-11",
-      "level": 1,
-      "count": 9
+      "count": 9,
+      "level": 1
     },
     {
       "date": "2026-09-12",
-      "level": 1,
-      "count": 12
+      "count": 12,
+      "level": 1
     },
     {
       "date": "2026-09-13",
-      "level": 3,
-      "count": 63
+      "count": 63,
+      "level": 1
     },
     {
       "date": "2026-09-14",
-      "level": 1,
-      "count": 10
+      "count": 10,
+      "level": 1
     },
     {
       "date": "2026-09-15",
-      "level": 1,
-      "count": 6
+      "count": 6,
+      "level": 1
     },
     {
       "date": "2026-09-16",
-      "level": 2,
-      "count": 32
+      "count": 59,
+      "level": 1
     },
     {
       "date": "2026-09-17",
-      "level": 2,
-      "count": 34
+      "count": 73,
+      "level": 1
     },
     {
       "date": "2026-09-18",
-      "level": 1,
-      "count": 17
+      "count": 23,
+      "level": 1
     },
     {
       "date": "2026-09-19",
-      "level": 2,
-      "count": 36
+      "count": 36,
+      "level": 1
     },
     {
       "date": "2026-09-20",
-      "level": 3,
-      "count": 44
+      "count": 85,
+      "level": 1
     },
     {
       "date": "2026-09-21",
-      "level": 3,
-      "count": 63
+      "count": 99,
+      "level": 2
     },
     {
       "date": "2026-09-22",
-      "level": 3,
-      "count": 63
+      "count": 66,
+      "level": 1
     },
     {
       "date": "2026-09-23",
-      "level": 4,
-      "count": 123
+      "count": 127,
+      "level": 2
     },
     {
       "date": "2026-09-24",
-      "level": 4,
-      "count": 84
+      "count": 87,
+      "level": 1
     },
     {
       "date": "2026-09-25",
-      "level": 3,
-      "count": 49
+      "count": 55,
+      "level": 1
     },
     {
       "date": "2026-09-26",
-      "level": 2,
-      "count": 24
+      "count": 37,
+      "level": 1
     },
     {
       "date": "2026-09-27",
-      "level": 1,
-      "count": 20
+      "count": 55,
+      "level": 1
     },
     {
       "date": "2026-09-28",
-      "level": 1,
-      "count": 10
+      "count": 29,
+      "level": 1
     },
     {
       "date": "2026-09-29",
-      "level": 3,
-      "count": 48
+      "count": 61,
+      "level": 1
     },
     {
       "date": "2026-09-30",
-      "level": 1,
-      "count": 1
+      "count": 130,
+      "level": 2
+    },
+    {
+      "date": "2026-10-01",
+      "count": 40,
+      "level": 1
+    },
+    {
+      "date": "2026-10-02",
+      "count": 24,
+      "level": 1
+    },
+    {
+      "date": "2026-10-03",
+      "count": 144,
+      "level": 2
+    },
+    {
+      "date": "2026-10-04",
+      "count": 19,
+      "level": 1
+    },
+    {
+      "date": "2026-10-05",
+      "count": 47,
+      "level": 1
+    },
+    {
+      "date": "2026-10-06",
+      "count": 10,
+      "level": 1
+    },
+    {
+      "date": "2026-10-07",
+      "count": 2,
+      "level": 1
+    },
+    {
+      "date": "2026-10-08",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-10-09",
+      "count": 0,
+      "level": 0
+    },
+    {
+      "date": "2026-10-10",
+      "count": 8,
+      "level": 1
+    },
+    {
+      "date": "2026-10-11",
+      "count": 13,
+      "level": 1
+    },
+    {
+      "date": "2026-10-12",
+      "count": 21,
+      "level": 1
+    },
+    {
+      "date": "2026-10-13",
+      "count": 117,
+      "level": 2
+    },
+    {
+      "date": "2026-10-14",
+      "count": 29,
+      "level": 1
+    },
+    {
+      "date": "2026-10-15",
+      "count": 20,
+      "level": 1
+    },
+    {
+      "date": "2026-10-16",
+      "count": 31,
+      "level": 1
+    },
+    {
+      "date": "2026-10-17",
+      "count": 54,
+      "level": 1
+    },
+    {
+      "date": "2026-10-18",
+      "count": 34,
+      "level": 1
+    },
+    {
+      "date": "2026-10-19",
+      "count": 35,
+      "level": 1
+    },
+    {
+      "date": "2026-10-20",
+      "count": 115,
+      "level": 2
+    },
+    {
+      "date": "2026-10-21",
+      "count": 18,
+      "level": 1
+    },
+    {
+      "date": "2026-10-22",
+      "count": 5,
+      "level": 1
+    },
+    {
+      "date": "2026-10-23",
+      "count": 43,
+      "level": 1
+    },
+    {
+      "date": "2026-10-24",
+      "count": 23,
+      "level": 1
+    },
+    {
+      "date": "2026-10-25",
+      "count": 32,
+      "level": 1
+    },
+    {
+      "date": "2026-10-26",
+      "count": 43,
+      "level": 1
+    },
+    {
+      "date": "2026-10-27",
+      "count": 72,
+      "level": 1
+    },
+    {
+      "date": "2026-10-28",
+      "count": 166,
+      "level": 2
+    },
+    {
+      "date": "2026-10-29",
+      "count": 44,
+      "level": 1
+    },
+    {
+      "date": "2026-10-30",
+      "count": 18,
+      "level": 1
+    },
+    {
+      "date": "2026-10-31",
+      "count": 24,
+      "level": 1
+    },
+    {
+      "date": "2026-11-01",
+      "count": 70,
+      "level": 1
+    },
+    {
+      "date": "2026-11-02",
+      "count": 34,
+      "level": 1
+    },
+    {
+      "date": "2026-11-03",
+      "count": 107,
+      "level": 2
+    },
+    {
+      "date": "2026-11-04",
+      "count": 35,
+      "level": 1
+    },
+    {
+      "date": "2026-11-05",
+      "count": 72,
+      "level": 1
+    },
+    {
+      "date": "2026-11-06",
+      "count": 69,
+      "level": 1
+    },
+    {
+      "date": "2026-11-07",
+      "count": 14,
+      "level": 1
+    },
+    {
+      "date": "2026-11-08",
+      "count": 45,
+      "level": 1
+    },
+    {
+      "date": "2026-11-09",
+      "count": 251,
+      "level": 3
+    },
+    {
+      "date": "2026-11-10",
+      "count": 57,
+      "level": 1
+    },
+    {
+      "date": "2026-11-11",
+      "count": 59,
+      "level": 1
+    },
+    {
+      "date": "2026-11-12",
+      "count": 142,
+      "level": 2
+    },
+    {
+      "date": "2026-11-13",
+      "count": 205,
+      "level": 3
+    },
+    {
+      "date": "2026-11-14",
+      "count": 72,
+      "level": 1
+    },
+    {
+      "date": "2026-11-15",
+      "count": 34,
+      "level": 1
+    },
+    {
+      "date": "2026-11-16",
+      "count": 10,
+      "level": 1
+    },
+    {
+      "date": "2026-11-17",
+      "count": 31,
+      "level": 1
+    },
+    {
+      "date": "2026-11-18",
+      "count": 54,
+      "level": 1
+    },
+    {
+      "date": "2026-11-19",
+      "count": 47,
+      "level": 1
+    },
+    {
+      "date": "2026-11-20",
+      "count": 42,
+      "level": 1
+    },
+    {
+      "date": "2026-11-21",
+      "count": 20,
+      "level": 1
+    },
+    {
+      "date": "2026-11-22",
+      "count": 27,
+      "level": 1
+    },
+    {
+      "date": "2026-11-23",
+      "count": 47,
+      "level": 1
+    },
+    {
+      "date": "2026-11-24",
+      "count": 87,
+      "level": 1
+    },
+    {
+      "date": "2026-11-25",
+      "count": 200,
+      "level": 3
+    },
+    {
+      "date": "2026-11-26",
+      "count": 176,
+      "level": 3
+    },
+    {
+      "date": "2026-11-27",
+      "count": 306,
+      "level": 4
+    },
+    {
+      "date": "2026-11-28",
+      "count": 186,
+      "level": 3
+    },
+    {
+      "date": "2026-11-29",
+      "count": 67,
+      "level": 1
+    },
+    {
+      "date": "2026-11-30",
+      "count": 60,
+      "level": 1
+    },
+    {
+      "date": "2026-12-01",
+      "count": 100,
+      "level": 2
+    },
+    {
+      "date": "2026-12-02",
+      "count": 186,
+      "level": 3
+    },
+    {
+      "date": "2026-12-03",
+      "count": 218,
+      "level": 3
+    },
+    {
+      "date": "2026-12-04",
+      "count": 165,
+      "level": 2
+    },
+    {
+      "date": "2026-12-05",
+      "count": 223,
+      "level": 3
+    },
+    {
+      "date": "2026-12-06",
+      "count": 132,
+      "level": 2
+    },
+    {
+      "date": "2026-12-07",
+      "count": 129,
+      "level": 2
+    },
+    {
+      "date": "2026-12-08",
+      "count": 257,
+      "level": 3
+    },
+    {
+      "date": "2026-12-09",
+      "count": 169,
+      "level": 2
+    },
+    {
+      "date": "2026-12-10",
+      "count": 163,
+      "level": 2
+    },
+    {
+      "date": "2026-12-11",
+      "count": 336,
+      "level": 4
+    },
+    {
+      "date": "2026-12-12",
+      "count": 104,
+      "level": 2
+    },
+    {
+      "date": "2026-12-13",
+      "count": 147,
+      "level": 2
+    },
+    {
+      "date": "2026-12-14",
+      "count": 183,
+      "level": 3
+    },
+    {
+      "date": "2026-12-15",
+      "count": 135,
+      "level": 2
+    },
+    {
+      "date": "2026-12-16",
+      "count": 508,
+      "level": 4
+    },
+    {
+      "date": "2026-12-17",
+      "count": 200,
+      "level": 3
+    },
+    {
+      "date": "2026-12-18",
+      "count": 123,
+      "level": 2
+    },
+    {
+      "date": "2026-12-19",
+      "count": 105,
+      "level": 2
+    },
+    {
+      "date": "2026-12-20",
+      "count": 336,
+      "level": 4
+    },
+    {
+      "date": "2026-12-21",
+      "count": 349,
+      "level": 4
+    },
+    {
+      "date": "2026-12-22",
+      "count": 329,
+      "level": 4
+    },
+    {
+      "date": "2026-12-23",
+      "count": 99,
+      "level": 2
+    },
+    {
+      "date": "2026-12-24",
+      "count": 211,
+      "level": 3
+    },
+    {
+      "date": "2026-12-25",
+      "count": 154,
+      "level": 2
+    },
+    {
+      "date": "2026-12-26",
+      "count": 19,
+      "level": 1
     }
   ]
 }

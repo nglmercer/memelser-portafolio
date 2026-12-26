@@ -1,15 +1,15 @@
 <template>
   <header class="header">
-    <a href="#inicio" class="brand" aria-label="memelser, inicio" @click.prevent="go('home')">
+    <a href="#inicio" class="brand" :aria-label="$t('homeLabel')" @click.prevent="go('home')">
       <span class="brand-icon">m.</span> memelser<span class="brand-slash">/</span>
     </a>
-    <nav aria-label="Navegación principal">
+    <nav :aria-label="$t('navLabel')">
       <div
         ref="tabsRef"
         class="content-tabs"
         :class="{ 'has-pill': pillReady }"
         role="tablist"
-        aria-label="Secciones"
+        :aria-label="$t('sections')"
         @keydown="onKeydown"
       >
         <span class="tab-pill" aria-hidden="true"></span>
@@ -199,6 +199,7 @@ function onKeydown(event: KeyboardEvent): void {
   if (next !== undefined) {
     event.preventDefault();
     go(order[next]);
+    document.getElementById('tab-' + order[next])?.focus();
   }
 }
 

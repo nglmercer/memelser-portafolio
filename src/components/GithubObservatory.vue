@@ -1,6 +1,6 @@
 <template>
   <div class="visual-loading" v-if="store.loading.value || store.error.value">
-    <p id="github-data-status" role="status">{{ $t('loadingGithub') }}</p>
+    <p id="github-data-status" role="status">{{ $t(store.error.value ? 'githubError' : 'loadingGithub') }}</p>
     <button v-if="store.error.value" id="github-retry" type="button" @click="store.load()">
       {{ $t('retry') }}
     </button>
@@ -35,7 +35,7 @@
         <LanguageDonut :store="store" />
       </div>
       <p id="snapshot-date" class="snapshot-date">
-        {{ $t('githubSnapshot', { date: formatDate(store.data.value.snapshot) }) }}
+        {{ $t('githubSnapshot', { date: formatDate(store.data.value.days.at(-1)!.date) }) }}
       </p>
     </section>
     <CommitFeed :store="store" />

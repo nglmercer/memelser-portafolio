@@ -16,6 +16,7 @@ export interface ApiRepo {
   updated_at: string;
   homepage: string | null;
   archived: boolean;
+  private?: boolean;
 }
 
 export interface ApiCommitItem {
@@ -53,10 +54,10 @@ export async function fetchAllRepos(user: string, token?: string): Promise<ApiRe
       `${API}/users/${encodeURIComponent(user)}/repos?per_page=100&page=${page}&type=all&sort=updated`,
       token,
     );
-    repos.push(...batch);
+    repos.push(...batch.filter((repo) => !repo.private));
     if (batch.length < 100) break;
   }
-  return repos;
+  return [...new Map(repos.map((repo) => [repo.id, repo])).values()];
 }
 
 /** Most recent commits authored by the user across all their repos. */
@@ -66,7 +67,7 @@ export async function fetchRecentCommits(
   limit: number,
 ): Promise<ApiCommitItem[]> {
   const data = await getJson<{ items: ApiCommitItem[] }>(
-    `${API}/search/commits?q=${encodeURIComponent(`author:${user}`)}&sort=author-date&order=desc&per_page=${limit}`,
+    `${API}/search/commits?q=${encodeURIComponent(`author:${user} is:public`)}&sort=author-date&order=desc&per_page=${limit}`,
     token,
   );
   return data.items ?? [];
@@ -93,8 +94,8 @@ export function mapRepo(api: ApiRepo, previous: Map<number, GithubRepo>): Github
     isFork: api.fork,
     topics: api.topics ?? [],
     updated: api.updated_at,
-    demo: old?.demo ?? homepage,
-    homepage: old?.homepage ?? homepage,
+    demo: old?.demo && old.demo !== old.homepage ? old.demo : homepage,
+    homepage,
     archived: api.archived,
   };
 }
@@ -148,7 +149,7 @@ export function buildSnapshot(input: SnapshotInput): GithubData {
   const commits = input.apiCommits.map(mapCommit);
   return {
     snapshot: input.snapshotDate,
-    profile: input.profileUrl as unknown as GithubData['profile'],
+    profile: { login: input.user, url: input.profileUrl },
     repos,
     days: input.previous.days,
     commits,
@@ -156,6 +157,29 @@ export function buildSnapshot(input: SnapshotInput): GithubData {
     languages: computeLanguages(repos),
     history: input.previous.history,
   };
+}
+
+// The public calendar supplies daily counts that the REST repository API omits.
+// Replace the rolling year only when every day has a matching accessible label.
+export function updateCalendar(snapshot: GithubData, html: string): GithubData {
+  const counts = new Map<string, number>();
+  for (const [, id, value] of html.matchAll(/<tool-tip[^>]* for="([^"]+)"[^>]*>(No|[\d,]+) contributions? on /g)) {
+    counts.set(id, value === 'No' ? 0 : Number(value.replaceAll(',', '')));
+  }
+  const calendar = new Map<string, ActivityDay>();
+  for (const [, date, id, level] of html.matchAll(/data-date="([\d-]+)"[^>]* id="([^"]+)"[^>]* data-level="([0-4])"/g)) {
+    const count = counts.get(id);
+    if (count !== undefined && Number.isInteger(count)) calendar.set(date, { date, count, level: Number(level) });
+  }
+  const days: ActivityDay[] = [];
+  for (let i = 364; i >= 0; i--) {
+    const date = new Date(Date.parse(snapshot.snapshot) - i * 86400000).toISOString().slice(0, 10);
+    const day = calendar.get(date);
+    if (!day) throw new Error('Incomplete public calendar: ' + date);
+    days.push(day);
+  }
+  const history = [...snapshot.history.filter((day) => day.date < days[0].date), ...days];
+  return { ...snapshot, days, history, stats: computeStats(snapshot.repos, days) };
 }
 
 export async function fetchSnapshot(
@@ -169,7 +193,7 @@ export async function fetchSnapshot(
     fetchRecentCommits(user, token, commitLimit),
     fetchProfileUrl(user, token),
   ]);
-  return buildSnapshot({
+  const snapshot = buildSnapshot({
     user,
     apiRepos,
     apiCommits,
@@ -177,4 +201,13 @@ export async function fetchSnapshot(
     previous,
     snapshotDate: new Date().toISOString().slice(0, 10),
   });
+  try {
+    const url = `https://github.com/users/${encodeURIComponent(user)}/contributions`;
+    const response = await fetch(url, { headers: { 'Accept-Language': 'en', 'User-Agent': HEADERS['User-Agent'] } });
+    if (!response.ok) throw new Error('Calendar HTTP ' + response.status);
+    return updateCalendar(snapshot, await response.text());
+  } catch (error) {
+    console.warn('Keeping previous contribution history.', error);
+    return snapshot;
+  }
 }

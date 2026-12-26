@@ -48,6 +48,8 @@ import { themes, useTheme } from '../composables/useTheme';
 import { postSlugs, views, type PostSlug, type View } from '../core/routing';
 import { localized, postMeta } from '../data/posts';
 
+import type { GithubRepo } from '../types';
+const props = defineProps<{ repos?: GithubRepo[] }>();
 const emit = defineEmits<{ (e: 'navigate', view: View, post?: PostSlug): void }>();
 
 interface Item {
@@ -124,6 +126,17 @@ const items = computed<Item[]>(() => {
       hint: code.toUpperCase(),
       run: () => setLanguage(code),
     });
+  }
+  if (query.value.trim()) {
+    for (const repo of props.repos ?? []) {
+      list.push({
+        id: 'repo-' + repo.id,
+        group: String(t('projects')),
+        label: repo.fullName,
+        hint: 'GitHub',
+        run: () => window.open(repo.url, '_blank', 'noopener'),
+      });
+    }
   }
   return list;
 });

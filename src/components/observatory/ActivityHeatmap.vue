@@ -102,6 +102,8 @@ function onHeatKey(event: KeyboardEvent, i: number): void {
   if (delta !== undefined) {
     event.preventDefault();
     dayIndex.value = Math.max(0, Math.min(props.store.rangeDays.value.length - 1, i + delta));
+    const grid = (event.currentTarget as HTMLElement).parentElement;
+    (grid?.children[dayIndex.value] as HTMLButtonElement | undefined)?.focus();
   }
 }
 </script>

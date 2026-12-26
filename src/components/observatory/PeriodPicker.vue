@@ -64,7 +64,7 @@ const rangeStart = ref('');
 const rangeEnd = ref('');
 
 watch(
-  () => props.store.rangeDays.value.length,
+  () => props.store.rangeDays.value,
   () => {
     if (props.store.rangeDays.value.length) {
       rangeStart.value = props.store.rangeDays.value[0].date;
@@ -86,7 +86,7 @@ const periodLabel = computed(() => {
 });
 
 const historyMin = computed(() => props.store.data.value?.history[0].date ?? '');
-const historyMax = computed(() => props.store.data.value?.snapshot ?? '');
+const historyMax = computed(() => props.store.data.value?.history.at(-1)?.date ?? '');
 
 function submitRange(): void {
   props.store.applyCustomRange(rangeStart.value, rangeEnd.value);

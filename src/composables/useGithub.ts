@@ -5,9 +5,17 @@ import type { GithubData, GithubRepo } from '../types';
 export type Period = string; // 'recent' | year | 'custom'
 
 async function fetchGithub(): Promise<GithubData> {
-  const response = await fetch('/api/github');
-  if (!response.ok) throw new Error('githubError');
-  return (await response.json()) as GithubData;
+  for (const path of ['/api/github', '/github-data.json']) {
+    try {
+      const response = await fetch(path);
+      if (!response.ok) continue;
+      const snapshot = (await response.json()) as GithubData;
+      if (snapshot.repos?.length && snapshot.history?.length && snapshot.days?.length) return snapshot;
+    } catch {
+      // Static hosts may serve index.html for API routes.
+    }
+  }
+  throw new Error('githubError');
 }
 
 export function useGithub() {
@@ -20,19 +28,14 @@ export function useGithub() {
 
   // Project explorer state
   const search = ref('');
-  const index = ref(0);
-  const previewMode = ref<'demo' | 'repo'>('demo');
-
   const filtered = computed<GithubRepo[]>(() => {
     if (!data.value) return [];
     const query = search.value.trim().toLowerCase();
     if (!query) return data.value.repos;
     return data.value.repos.filter((r) =>
-      [r.name, r.description ?? '', r.language ?? '', ...r.topics].join(' ').toLowerCase().includes(query),
+      [r.fullName, r.description ?? '', r.language ?? '', ...r.topics].join(' ').toLowerCase().includes(query),
     );
   });
-
-  const selection = computed<GithubRepo | null>(() => filtered.value[index.value] ?? null);
 
   const totals = computed(() =>
     rangeDays.value.length ? activityTotals(rangeDays.value) : { contributions: 0, activeDays: 0 },
@@ -63,8 +66,8 @@ export function useGithub() {
     const end =
       value === 'recent'
         ? data.value.days.at(-1)!.date
-        : value === data.value.snapshot.slice(0, 4)
-          ? data.value.snapshot
+        : value === data.value.history.at(-1)!.date.slice(0, 4)
+          ? data.value.history.at(-1)!.date
           : `${value}-12-31`;
     if (refreshRange(start, end)) activePeriod.value = value;
   }
@@ -75,29 +78,6 @@ export function useGithub() {
     return ok;
   }
 
-  function keepSelection(fn: () => void): void {
-    const id = selection.value?.id ?? null;
-    fn();
-    if (id !== null) {
-      const next = filtered.value.findIndex((r) => r.id === id);
-      index.value = Math.max(0, next);
-    } else {
-      index.value = 0;
-    }
-  }
-
-  function step(delta: number): void {
-    if (!filtered.value.length) return;
-    index.value = (index.value + delta + filtered.value.length) % filtered.value.length;
-  }
-
-  function frameUrl(language: string): string {
-    const repo = selection.value;
-    if (!repo) return 'about:blank';
-    const live = previewMode.value === 'demo' && repo.demo;
-    return live ? repo.demo! : `/project-frame.html?id=${repo.id}&lang=${language}`;
-  }
-
   async function load(): Promise<void> {
     loading.value = true;
     error.value = false;
@@ -105,7 +85,6 @@ export function useGithub() {
       data.value = await fetchGithub();
       rangeDays.value = data.value.days;
       activePeriod.value = 'recent';
-      index.value = 0;
     } catch {
       error.value = true;
     } finally {
@@ -121,18 +100,12 @@ export function useGithub() {
     activePeriod,
     rangeError,
     search,
-    index,
-    previewMode,
     filtered,
-    selection,
     totals,
     years,
     refreshRange,
     selectPeriod,
     applyCustomRange,
-    keepSelection,
-    step,
-    frameUrl,
     load,
   };
 }

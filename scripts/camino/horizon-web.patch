@@ -1,0 +1,54 @@
+diff --git a/crates/horizon-client/src/game/control.rs b/crates/horizon-client/src/game/control.rs
+index 31d43a1..5cab577 100644
+--- a/crates/horizon-client/src/game/control.rs
++++ b/crates/horizon-client/src/game/control.rs
+@@ -226,6 +226,17 @@ impl Game<'_> {
+         // The browser has no control socket (horizon-ctl): its commands stay out of the page.
+         #[cfg(not(target_arch = "wasm32"))]
+         self.answer_socket(event_loop);
++        #[cfg(target_arch = "wasm32")]
++        if let Some([x, y, z, yaw]) = horizon_os::web::take_camino_jump()
++            && self.integrated.is_some()
++            && self.player.is_some()
++        {
++            if self.screen == Screen::Paused {
++                self.pause_focus = None;
++                self.screen = Screen::Playing;
++            }
++            self.send_command(&format!("teleport @s {x} {y} {z} {yaw} 8"));
++        }
+         // Instead the page keeps a few of `status`'s figures for scripts that measure it.
+         #[cfg(target_arch = "wasm32")]
+         if self.frames.is_multiple_of(15) {
+diff --git a/crates/horizon-os/src/web.rs b/crates/horizon-os/src/web.rs
+index 799e6e4..d4362de 100644
+--- a/crates/horizon-os/src/web.rs
++++ b/crates/horizon-os/src/web.rs
+@@ -441,6 +441,27 @@ pub fn take_picked_named(kind: &str) -> Option<(String, Vec<u8>)> {
+ 
+ thread_local! {
+     static STATUS: std::cell::RefCell<String> = const { std::cell::RefCell::new(String::new()) };
++    static CAMINO_JUMP: std::cell::Cell<Option<[f64; 4]>> = const { std::cell::Cell::new(None) };
++}
++
++/// Queue a position selected on the Camino timeline for the game thread.
++#[wasm_bindgen]
++pub fn horizon_camino_jump(x: f64, y: f64, z: f64, yaw: f64) -> bool {
++    let target = [x, y, z, yaw];
++    if !target.into_iter().all(f64::is_finite)
++        || !(-512.0..=512.0).contains(&x)
++        || !(-512.0..=512.0).contains(&z)
++        || !(64.0..=256.0).contains(&y)
++        || !(-180.0..=180.0).contains(&yaw)
++    {
++        return false;
++    }
++    CAMINO_JUMP.with(|jump| jump.set(Some(target)));
++    true
++}
++
++pub fn take_camino_jump() -> Option<[f64; 4]> {
++    CAMINO_JUMP.with(std::cell::Cell::take)
+ }
+ 
+ /// What the game last said about itself (JSON: frames, chunks, loading

@@ -1,0 +1,97 @@
+const keys = [
+  'projectCooling', 'projectWind', 'projectTerm', 'intro', 'projectNoise', 'projectCaptions', 'projectDocs', 'noiseReduction', 'rawAudio', 'filteredAudio',
+  'playSample', 'stopSample', 'audioFailed', 'seeAll', 'example', 'moreResults',
+];
+const copy = {
+  es: [
+    'Explora el montaje de un disipador para la BC-250 y compara estimaciones térmicas bajo distintas cargas.', 'Compila clases de utilidad como flex y gap-4 en reglas CSS desde la terminal.', 'Mi versión de Termux para trabajar con una terminal de Linux en Android.',
+    'Desde Perú, desarrollo herramientas en Rust para limpiar audio, subtitular conversaciones y automatizar directos.',
+    'Compara cómo suena la misma voz antes y después de reducir el ruido de fondo con distintos modelos.',
+    'Transcribe el audio del micrófono o de una aplicación y muestra la traducción entre español e inglés sobre el escritorio de Linux.',
+    'Convierte archivos Markdown en documentación con búsqueda local y ejemplos interactivos de Vue.',
+    'Reducción de ruido', 'Original', 'Filtrado', 'Escuchar ejemplo', 'Detener audio',
+    'No se pudo reproducir la muestra. Prueba la demo de nnnoiseless.', 'Ver todos', 'Ejemplo', 'Ver más resultados',
+  ],
+  en: [
+    'Explore a BC-250 cooler assembly and compare thermal estimates under different loads.', 'Compile utility classes such as flex and gap-4 into CSS rules from the terminal.', 'My version of Termux for working with a Linux terminal on Android.',
+    'I’m a developer based in Peru. I build Rust tools to clean up audio, caption conversations and automate live streams.',
+    'Hear the same voice before and after different models remove background noise.',
+    'Transcribe microphone or app audio and overlay English and Spanish translations on the Linux desktop.',
+    'Turn Markdown files into searchable documentation with interactive Vue examples.',
+    'Noise reduction', 'Original', 'Filtered', 'Play sample', 'Stop audio',
+    'Cannot play the sample. Try the nnnoiseless demo.', 'View all', 'Example', 'Show more results',
+  ],
+  pt: [
+    'Explore a montagem de um dissipador BC-250 e compare estimativas de temperatura.', 'Compila classes utilitárias em regras CSS pelo terminal.', 'Minha versão do Termux para usar um terminal Linux no Android.',
+    'No Peru, desenvolvo ferramentas em Rust para limpar áudio, legendar conversas e automatizar transmissões.',
+    'Compare a mesma voz antes e depois de reduzir o ruído de fundo com diferentes modelos.',
+    'Transcreve o áudio do microfone ou de um aplicativo e exibe traduções entre espanhol e inglês no Linux.',
+    'Converte Markdown em documentação com busca local e exemplos interativos de Vue.',
+    'Redução de ruído', 'Original', 'Filtrado', 'Ouvir exemplo', 'Parar áudio',
+    'Erro ao reproduzir. Experimente a demo do nnnoiseless.', 'Ver todos', 'Exemplo', 'Mais resultados',
+  ],
+  fr: [
+    'Explorez un dissipateur BC-250 et comparez les estimations thermiques.', 'Compile des classes utilitaires en règles CSS depuis le terminal.', 'Ma version de Termux pour utiliser un terminal Linux sur Android.',
+    'Depuis le Pérou, je développe des outils en Rust pour nettoyer le son, sous-titrer les conversations et automatiser les directs.',
+    'Comparez la même voix avant et après la réduction du bruit de fond par différents modèles.',
+    'Transcrit le son du micro ou des applications et affiche la traduction entre espagnol et anglais sur le bureau Linux.',
+    'Transforme Markdown en documentation avec recherche locale et exemples Vue interactifs.',
+    'Réduction du bruit', 'Original', 'Filtré', 'Écouter', 'Arrêter',
+    'Lecture impossible. Essayez la démo nnnoiseless.', 'Tout voir', 'Exemple', 'Plus de résultats',
+  ],
+  de: [
+    'Erkunde den BC-250-Kühler und vergleiche Temperaturschätzungen.', 'Kompiliert Hilfsklassen im Terminal zu CSS-Regeln.', 'Meine Termux-Version für ein Linux-Terminal unter Android.',
+    'In Peru entwickle ich Rust-Werkzeuge für Rauschunterdrückung, Live-Untertitel und automatisierte Streams.',
+    'Vergleiche dieselbe Stimme vor und nach der Rauschunterdrückung mit verschiedenen Modellen.',
+    'Transkribiert Mikrofon- oder App-Ton und zeigt Übersetzungen zwischen Spanisch und Englisch auf dem Linux-Desktop.',
+    'Erstellt aus Markdown eine durchsuchbare Dokumentation mit interaktiven Vue-Beispielen.',
+    'Rauschfilter', 'Original', 'Gefiltert', 'Beispiel hören', 'Stopp',
+    'Wiedergabe fehlgeschlagen. Probiere die nnnoiseless-Demo.', 'Alle ansehen', 'Beispiel', 'Mehr Ergebnisse',
+  ],
+  zh: [
+    '查看 BC-250 散热器的装配并比较温度估算。', '在终端将工具类编译为 CSS 规则。', '我定制的 Termux，可在 Android 上使用 Linux 终端。',
+    '我在秘鲁用 Rust 开发音频降噪、实时字幕和直播自动化工具。', '对比不同模型处理同一段人声前后的降噪效果。',
+    '转录麦克风或应用音频，在 Linux 桌面上显示英西双语翻译。', '将 Markdown 转换为带本地搜索和 Vue 交互示例的文档。',
+    '降噪', '原声', '降噪后', '播放示例', '停止', '无法播放，请试用 nnnoiseless 演示。', '查看全部', '示例', '更多结果',
+  ],
+  ja: [
+    'BC-250 のクーラーの構造と推定温度を比較できます。', 'ターミナルでユーティリティクラスを CSS ルールに変換します。', 'Android で Linux 端末を使うためにカスタマイズした Termux です。',
+    'ペルーを拠点に、音声のノイズ除去や会話の字幕作成、配信の自動化に役立つツールを Rust で開発しています。',
+    '同じ音声で、各モデルによるノイズ除去の前後を聴き比べられます。',
+    'マイクやアプリの音声を文字起こしし、スペイン語と英語の翻訳を Linux デスクトップに表示します。',
+    'Markdown からローカル検索と Vue の操作例を備えたドキュメントを生成します。',
+    'ノイズ除去', '原音', '処理後', '試聴', '停止', '再生できません。nnnoiseless のデモをお試しください。', 'すべて表示', '使用例', 'さらに表示',
+  ],
+  ko: [
+    'BC-250 쿨러 조립 구조를 살펴보고 예상 온도를 비교합니다.', '터미널에서 유틸리티 클래스를 CSS 규칙으로 컴파일합니다.', 'Android에서 Linux 터미널을 사용하도록 맞춤 설정한 Termux입니다.',
+    '페루에서 Rust로 오디오 잡음 제거, 대화 자막 생성, 라이브 방송 자동화 도구를 만듭니다.',
+    '같은 목소리로 여러 모델의 배경 소음 제거 전후를 비교해 보세요.',
+    '마이크나 앱 오디오를 받아쓰고 Linux 데스크톱에 스페인어와 영어 번역을 표시합니다.',
+    'Markdown을 로컬 검색과 대화형 Vue 예제가 있는 문서로 변환합니다.',
+    '잡음 제거', '원본', '필터 적용', '샘플 재생', '정지', '재생할 수 없습니다. nnnoiseless 데모를 이용해 보세요.', '모두 보기', '예시', '더 보기',
+  ],
+  ar: [
+    'استكشف تركيب مبرّد BC-250 وقارن تقديرات الحرارة.', 'يحوّل الفئات المساعدة إلى قواعد CSS من الطرفية.', 'نسختي من Termux لاستخدام طرفية لينكس على أندرويد.',
+    'أطوّر من بيرو أدوات بلغة Rust لتنقية الصوت وكتابة المحادثات وأتمتة البث المباشر.',
+    'قارن الصوت نفسه قبل إزالة الضوضاء وبعدها باستخدام نماذج مختلفة.',
+    'ينسخ صوت الميكروفون أو التطبيق ويعرض الترجمة بين الإسبانية والإنجليزية على سطح مكتب لينكس.',
+    'يحوّل ملفات Markdown إلى وثائق مع بحث محلي وأمثلة Vue تفاعلية.',
+    'تنقية الصوت', 'الأصلي', 'المنقّى', 'تشغيل العينة', 'إيقاف', 'تعذّر التشغيل. جرّب عرض nnnoiseless.', 'عرض الكل', 'مثال', 'نتائج أكثر',
+  ],
+  hi: [
+    'BC-250 कूलर की बनावट देखें और तापमान के अनुमानों की तुलना करें।', 'टर्मिनल में यूटिलिटी क्लास को CSS नियमों में बदलता है।', 'Android पर Linux टर्मिनल चलाने के लिए मेरा Termux संस्करण।',
+    'मैं पेरू में Rust से ऑडियो साफ़ करने, बातचीत के उपशीर्षक बनाने और लाइव स्ट्रीम को स्वचालित करने के टूल बनाता हूँ।',
+    'अलग-अलग मॉडल से शोर हटाने के पहले और बाद में एक ही आवाज़ की तुलना करें।',
+    'माइक्रोफ़ोन या ऐप के ऑडियो को लिखता है और Linux डेस्कटॉप पर स्पैनिश और अंग्रेज़ी के बीच अनुवाद दिखाता है।',
+    'Markdown से स्थानीय खोज और इंटरैक्टिव Vue उदाहरणों वाले दस्तावेज़ बनाता है।',
+    'शोर हटाना', 'मूल', 'फ़िल्टर', 'नमूना सुनें', 'रोकें', 'नमूना नहीं चला। nnnoiseless डेमो आज़माएँ।', 'सभी देखें', 'उदाहरण', 'और परिणाम',
+  ],
+};
+
+export const workTranslations = Object.fromEntries(
+  Object.entries(copy).map(([locale, values]) => [
+    locale,
+    { ...Object.fromEntries(keys.map((key, index) => [key, values[index]])),
+      metaTitle: 'memelser · Rust, TypeScript & streaming', metaDescription: values[0] },
+  ]),
+);

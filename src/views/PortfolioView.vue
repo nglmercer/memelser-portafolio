@@ -3,22 +3,24 @@
   <SiteHeader :view="view" @navigate="navigate" @language="setLanguage" />
   <main>
     <div id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0" :hidden="view !== 'home'">
-      <HeroSection :store="github" @projects="navigate('projects')" />
+      <HeroSection :active="view === 'home'" @projects="navigate('projects')" />
+      <ProjectGallery :store="github" compact @all="navigate('projects')" />
       <GithubObservatory :store="github" />
     </div>
     <div id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" tabindex="0" :hidden="view !== 'projects'">
+      <ProjectGallery v-if="view === 'projects'" :store="github" />
       <ProjectExplorer :store="github" />
-      <ProjectsSection :store="github" />
+      <ProjectsSection />
     </div>
     <div id="panel-blog" role="tabpanel" aria-labelledby="tab-blog" tabindex="0" :hidden="view !== 'blog'">
       <BlogSection :post="post" @open="(slug) => navigate('blog', slug)" @back="() => navigate('blog')" />
     </div>
     <div id="panel-about" role="tabpanel" aria-labelledby="tab-about" tabindex="0" :hidden="view !== 'about'">
-      <AboutSection />
+      <AboutSection v-if="view === 'about'" />
     </div>
   </main>
   <SiteFooter @home="navigate('home')" />
-  <CommandPalette @navigate="(next, slug) => navigate(next, slug ?? null)" />
+  <CommandPalette :repos="github.data.value?.repos" @navigate="(next, slug) => navigate(next, slug ?? null)" />
   <div class="sr-only" id="theme-status" role="status" aria-live="polite"></div>
   <div class="sr-only" id="language-status" role="status" aria-live="polite"></div>
 </template>
@@ -32,6 +34,7 @@ import AboutSection from '../components/AboutSection.vue';
 import BlogSection from '../components/BlogSection.vue';
 import GithubObservatory from '../components/GithubObservatory.vue';
 import HeroSection from '../components/HeroSection.vue';
+import ProjectGallery from '../components/ProjectGallery.vue';
 import ProjectExplorer from '../components/ProjectExplorer.vue';
 import ProjectsSection from '../components/ProjectsSection.vue';
 import SiteFooter from '../components/SiteFooter.vue';

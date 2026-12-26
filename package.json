@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "build:camino": "node scripts/stage-camino-preview.mjs --public",
+    "camino:resources": "python3 scripts/camino/pack-resources.py",
     "preview": "vite preview",
     "deploy": "void deploy --platform cloudflare",
     "typecheck": "vize check",

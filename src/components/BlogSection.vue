@@ -67,7 +67,7 @@
           <div v-else class="article-skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
           <div class="article-source">
             <span>{{ $t('relatedProject') }}</span>
-            <a :href="`https://github.com/nglmercer/${current.repo}`" target="_blank" rel="noopener noreferrer">
+            <a :href="repoUrl(current.repo)" target="_blank" rel="noopener noreferrer">
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path
                   d="M9 19c-5 1-5-3-7-3M15 22v-4c0-1-.3-2-1-2 4-.5 6-2 6-6 0-1-.4-2-1-3 .2-1 .2-2-.2-3-2 0-3 1-3 1a12 12 0 0 0-7 0S7 4 5 4c-.4 1-.4 2-.2 3-.6 1-1 2-1 3 0 4 2 5.5 6 6-.7.5-1 1-1 2v4"
@@ -100,6 +100,7 @@ import { useI18n } from 'vue-i18n';
 import { hasPost, type PostSlug } from '../core/routing';
 import { renderMarkdown, type Heading } from '../core/markdown';
 import { localized, postList, postMeta } from '../data/posts';
+import { repoUrl } from '../data/portfolio';
 import { loadPostSource } from '../data/postSources';
 import { vReveal } from '../directives/reveal';
 

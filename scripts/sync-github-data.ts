@@ -4,7 +4,7 @@ import { fetchSnapshot } from './lib/github';
 
 // Usage: GITHUB_TOKEN=ghp_... npm run github:sync
 // Refreshes repos, stars, languages and recent commits in public/github-data.json.
-// Curated demo links and the contribution history carry over untouched.
+// Preserves curated links and older history, refreshing the latest 365 days.
 const user = process.env.GITHUB_USER || 'nglmercer';
 const token = process.env.GITHUB_TOKEN;
 if (!token) {

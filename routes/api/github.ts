@@ -9,7 +9,7 @@ export const GET = defineHandler(async (c) => {
   c.header('Cache-Control', 'public, max-age=300');
   try {
     const cached = await kv.get<GithubData>('github:snapshot');
-    if (cached?.repos?.length) return c.json(cached);
+    if (cached?.repos?.length && cached.snapshot >= snapshot.snapshot && (cached.days?.at(-1)?.date ?? '') >= snapshot.days.at(-1)!.date) return c.json(cached);
   } catch {
     /* KV unavailable — serve the bundled snapshot below. */
   }

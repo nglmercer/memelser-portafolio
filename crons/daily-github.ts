@@ -12,7 +12,8 @@ export const cron = '0 6 * * *'; // Daily at 06:00 UTC.
 export default defineScheduled(async (_controller, bindings) => {
   const secrets = bindings as unknown as Record<string, string | undefined>;
   const user = secrets.GITHUB_USER ?? 'nglmercer';
-  const previous = ((await kv.get<GithubData>('github:snapshot')) ?? fallback) as GithubData;
+  const cached = await kv.get<GithubData>('github:snapshot');
+  const previous = cached && cached.snapshot >= fallback.snapshot ? cached : fallback;
   const snapshot = await fetchSnapshot(user, secrets.GITHUB_TOKEN, previous);
   await kv.put('github:snapshot', snapshot, { ttl: 60 * 60 * 24 * 7 });
 });

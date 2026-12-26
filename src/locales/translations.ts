@@ -1,3 +1,4 @@
+import { workTranslations } from './work-translations';
 import { filterTranslations } from './filter-translations';
 import { cvTranslations } from './cv-translations';
 import { visualTranslations } from './visual-translations';
@@ -98,6 +99,7 @@ export const translations: Record<string, Record<string, string>> = Object.fromE
         ...filterTranslations[locale],
         ...cvTranslations[locale],
         ...portfolioTranslations[locale],
+        ...workTranslations[locale],
       },
     ];
   }),

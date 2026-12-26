@@ -45,7 +45,7 @@
         <h2>{{ $t('featuredHeading') }}</h2>
         <ul class="cv-projects">
           <li v-for="project in projects" :key="project.repo">
-            <strong>{{ project.repo }}</strong>
+            <strong><a :href="repoUrl(project.repo)">{{ project.name ?? project.repo }}</a></strong>
             <span> — {{ $t(project.description) }}</span>
             <span class="cv-tags">{{ project.tags.map(tagLabel).join(' · ') }}</span>
           </li>
@@ -67,7 +67,7 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { showcaseContributions, showcaseProjects } from '../data/portfolio';
+import { repoUrl, showcaseContributions, showcaseProjects } from '../data/portfolio';
 import { useGithub } from '../composables/useGithub';
 import '../cv.css';
 

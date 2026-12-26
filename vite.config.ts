@@ -1,9 +1,15 @@
+import { existsSync } from 'node:fs';
 import { vize } from '@vizejs/vite-plugin';
 import { defineConfig } from 'vite';
 import { voidPlugin } from 'void';
 
 export default defineConfig({
   plugins: [vize(), voidPlugin()],
+  define: {
+    'import.meta.env.VITE_CAMINO_PUBLIC_URL': JSON.stringify(
+      existsSync(new URL('./public/camino/index.html', import.meta.url)) ? '/camino/' : '',
+    ),
+  },
   vue: {
     formatter: {
       singleQuote: true,

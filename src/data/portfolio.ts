@@ -1,5 +1,12 @@
 export interface ShowcaseProject {
   repo: string;
+  owner?: string;
+  name?: string;
+  demo?: string;
+  image?: string;
+  video?: string;
+  illustration?: 'gift' | 'deck' | 'noise' | 'player';
+  example?: string[];
   /** Translation key for the category label. */
   category: string;
   /** Last known star count; replaced by the live GitHub snapshot when available. */
@@ -42,19 +49,84 @@ export const gridIcon =
 export const playIcon = '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>';
 export const windowIcon = '<rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5M7 21h10"/>';
 
-/** Curated order: the six featured projects first, then the second row. */
+/** Projects are matched by owner as names can be shared by forks. */
 export const showcaseProjects: ShowcaseProject[] = [
   {
     repo: 'TikTools-app',
+    owner: 'RemakeLive',
+    name: 'TikTools',
+    demo: 'https://remakelive.github.io/TikTools-app/demo/',
+    illustration: 'gift',
+    image: 'tik.jpg',
     category: 'streamCategory',
-    stars: 28,
+    stars: 29,
     icon: videoIcon,
     description: 'projectTik',
     tags: ['Rust', 'Vue', 'JSON-RPC'],
     featured: true,
   },
   {
+    repo: 'subtitle-overlay',
+    name: 'Subtitle Overlay',
+    image: 'captions.png',
+    category: 'livePractice',
+    stars: 2,
+    icon: windowIcon,
+    description: 'projectCaptions',
+    tags: ['Rust', 'ONNX', 'Linux'],
+    featured: true,
+  },
+  {
+    repo: 'WebDeck',
+    illustration: 'deck',
+    image: 'deck.png',
+    category: 'desktopPractice',
+    stars: 3,
+    icon: gridIcon,
+    description: 'projectWebDeck',
+    tags: ['Rust', 'Svelte'],
+    featured: true,
+  },
+  {
+    repo: 'nnnoiseless',
+    owner: 'RemakeLive',
+    demo: 'https://remakelive.github.io/nnnoiseless/',
+    illustration: 'noise',
+    category: 'audioCategory',
+    stars: 5,
+    icon: audioIcon,
+    description: 'projectNoise',
+    tags: ['Rust', 'FastEnhancer', 'WASM'],
+    featured: true,
+  },
+  {
+    repo: 'cooling-lab',
+    name: 'BC-250 Cooling Lab',
+    demo: 'https://nglmercer.github.io/cooling-lab/',
+    image: 'cooling.png',
+    category: 'webPractice',
+    stars: 0,
+    icon: chipIcon,
+    description: 'projectCooling',
+    tags: ['Vue', 'Three.js', 'CadQuery'],
+    featured: false,
+  },
+  {
+    repo: 'vizepress',
+    owner: 'RemakeLive',
+    name: 'VizePress',
+    demo: 'https://remakelive.github.io/vizepress/',
+    image: 'docs.jpg',
+    category: 'toolchainCategory',
+    stars: 0,
+    icon: codeIcon,
+    description: 'projectDocs',
+    tags: ['TypeScript', 'Vue', 'Vite'],
+    featured: false,
+  },
+  {
     repo: 'napi-vm',
+    example: ['const vm = new Vm()', 'vm.run("40 + 2")', '42'],
     category: 'runtimeCategory',
     stars: 0,
     icon: chipIcon,
@@ -64,8 +136,9 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     repo: 'SonicBoom',
+    image: 'speech.png',
     category: 'audioCategory',
-    stars: 3,
+    stars: 4,
     icon: audioIcon,
     description: 'projectSonic',
     tags: ['Rust', 'ONNX', 'TTS'],
@@ -73,26 +146,19 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     repo: 'ferrite-fw',
+    example: ['index.ts + app.vue', 'Ferrite · SSR', 'HTML'],
     category: 'toolchainCategory',
     stars: 0,
     icon: boltIcon,
     description: 'projectFerrite',
     tags: ['Rust', 'SSR', 'Vite'],
-    featured: true,
-  },
-  {
-    repo: 'WebDeck',
-    category: 'desktopPractice',
-    stars: 3,
-    icon: gridIcon,
-    description: 'projectWebDeck',
-    tags: ['Rust', 'Svelte'],
-    featured: true,
+    featured: false,
   },
   {
     repo: 'freellmapiV2',
+    image: 'api.png',
     category: 'aiCategory',
-    stars: 18,
+    stars: 28,
     icon: codeIcon,
     description: 'projectAI',
     tags: ['Rust', 'React', 'API'],
@@ -100,6 +166,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     repo: 'qpwgraph-rs',
+    video: 'routing.webm',
     category: 'audioCategory',
     stars: 3,
     icon: audioIcon,
@@ -109,6 +176,8 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     repo: 'ssassplayer',
+    illustration: 'player',
+    demo: 'https://nglmercer.github.io/ssassplayer/',
     category: 'webPractice',
     stars: 3,
     icon: playIcon,
@@ -117,7 +186,32 @@ export const showcaseProjects: ShowcaseProject[] = [
     featured: false,
   },
   {
+    repo: 'windrust',
+    owner: 'RemakeLive',
+    name: 'WindRust',
+    demo: 'https://remakelive.github.io/windrust/PLAYGROUND.html',
+    example: ['class="flex"', 'WindRust', '.flex { display: flex }'],
+    category: 'toolchainCategory',
+    stars: 0,
+    icon: codeIcon,
+    description: 'projectWind',
+    tags: ['Rust', 'CSS', 'CLI'],
+    featured: false,
+  },
+  {
+    repo: 'termux-personal',
+    name: 'Termux Personal',
+    example: ['Android', '$ echo "Hola, Perú"', 'Hola, Perú'],
+    category: 'toolchainCategory',
+    stars: 4,
+    icon: windowIcon,
+    description: 'projectTerm',
+    tags: ['Android', 'Java', 'Termux'],
+    featured: false,
+  },
+  {
     repo: 'wshook-extension',
+    example: ['Twitch · TikTok · Kick', 'WebSocket', 'POST /webhook'],
     category: 'realtimeCategory',
     stars: 4,
     icon: hookIcon,
@@ -127,6 +221,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     repo: 'webview-napi',
+    example: ['Node.js / Bun / Deno', 'Rust · Tao + Wry', 'WebView'],
     category: 'desktopPractice',
     stars: 3,
     icon: windowIcon,
@@ -136,6 +231,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     repo: 'trigger_system',
+    example: ['event: like', 'count ≥ 100', 'action: 🎉'],
     category: 'realtimeCategory',
     stars: 2,
     icon: hookIcon,
@@ -145,6 +241,7 @@ export const showcaseProjects: ShowcaseProject[] = [
   },
   {
     repo: 'kick-wss',
+    example: ['Kick.com', 'WebSocket', 'ChatMessageEvent'],
     category: 'realtimeCategory',
     stars: 3,
     icon: hookIcon,
@@ -153,6 +250,23 @@ export const showcaseProjects: ShowcaseProject[] = [
     featured: false,
   },
 ];
+
+export function fullName(project: ShowcaseProject): string {
+  return `${project.owner ?? 'nglmercer'}/${project.repo}`;
+}
+
+export function repoUrl(name: string): string {
+  const project = showcaseProjects.find((entry) => entry.repo === name);
+  return 'https://github.com/' + (project ? fullName(project) : 'nglmercer/' + name);
+}
+
+export function siteLabel(url: string): string {
+  const host = new URL(url).hostname;
+  if (host.endsWith('npmjs.com') || host === 'npm.im') return 'npm';
+  if (host === 'addons.mozilla.org') return 'Firefox';
+  if (host.endsWith('.github.io')) return 'GitHub Pages';
+  return host.replace(/^www\./, '');
+}
 
 /** Merged upstream changes, verified against the upstream git history. */
 export const showcaseContributions: ShowcaseContribution[] = [

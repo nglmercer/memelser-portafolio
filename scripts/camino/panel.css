@@ -1,0 +1,120 @@
+:is(.camino-panel, .camino-dock) {
+  position: fixed;
+  z-index: 2;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  width: min(320px, calc(100% - 24px));
+  box-sizing: border-box;
+  padding: 12px 16px;
+  border: 1px solid #e0bd8559;
+  border-radius: 12px;
+  background: #191f20f5;
+  color: #f9f2df;
+  font: 14px / 1.4 system-ui, sans-serif;
+  box-shadow: 0 9px 30px #0007;
+  color-scheme: dark;
+}
+
+.camino-panel:not([open]) { width: auto; padding-block: 5px; }
+.camino-panel summary { min-height: 32px; line-height: 32px; cursor: pointer; font-weight: 700; }
+.camino-panel summary span { margin-left: 7px; font-size: 12px; font-weight: 550; color: #ffcc80; }
+.camino-content { display: grid; gap: 7px; padding-top: 4px; }
+:is(.camino-panel, .camino-dock) p, .camino-panel ul { margin: 0; }
+.camino-status { font-size: 12px; color: #e0dbcb; }
+.camino-metrics { display: flex; flex-wrap: wrap; gap: 5px 12px; align-items: baseline; }
+.camino-metrics strong { color: #ffcc80; font-size: 19px; }
+.camino-panel input[type='range'] { width: 100%; margin: 0; accent-color: #ffcc80; }
+.camino-controls { display: flex; flex-wrap: wrap; gap: 5px; }
+.camino-controls :is(input, button) {
+  min-height: 32px;
+  padding: 2px 7px;
+  border: 1px solid #a59d87;
+  border-radius: 5px;
+  background: #263031;
+  color: #fff8e8;
+  font: inherit;
+}
+.camino-controls button { cursor: pointer; }
+.camino-controls :disabled { cursor: default; opacity: 0.55; }
+.camino-controls #camino-go:enabled { background: #ffcc80; border-color: #ffcc80; color: #231c16; font-weight: 650; }
+:is(.camino-panel, .camino-dock) :focus-visible { outline: 2px solid #ffcc80; outline-offset: 2px; }
+.camino-panel ul { padding-left: 16px; }
+:is(.camino-panel, .camino-dock) a { color: #ffcc80; }
+
+.camino-dock {
+  top: auto;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  width: min(464px, calc(100% - 24px));
+  padding: 10px 12px;
+  background: #191f20eb;
+}
+
+.camino-panorama { position: fixed; inset: 0; margin: 0; }
+.camino-panorama :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; }
+.camino-panorama img { object-fit: cover; }
+.camino-panorama canvas { cursor: grab; touch-action: none; }
+.camino-panorama canvas:active { cursor: grabbing; }
+.camino-panorama canvas:focus-visible { outline: 2px solid #ffcc80; outline-offset: -3px; }
+.camino-panorama figcaption {
+  position: absolute;
+  top: max(12px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  padding: 4px 9px;
+  border-radius: 5px;
+  background: #191f20db;
+  color: #f9f2df;
+  font: 12px / 1.35 system-ui, sans-serif;
+  pointer-events: none;
+}
+
+.camino-dock-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 6px; }
+.camino-dock-title p { font-size: 11px; color: #e0dbcb; }
+.camino-dock-title h1 { margin: 1px 0 0; font-size: clamp(16px, 4.1vw, 21px); line-height: 1.12; }
+#camino-play {
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 0;
+  border-radius: 6px;
+  background: #ffcc80;
+  color: #231c16;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+#camino-play:disabled { background: #3b4445; color: #eee8d9; cursor: default; }
+.camino-help-menu summary {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px solid #a59d87;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.camino-help-menu summary::-webkit-details-marker { display: none; }
+.camino-help-menu[open] summary { background: #3b4445; }
+.camino-help-drawer {
+  position: absolute;
+  inset: auto 0 calc(100% + 6px);
+  max-height: 55dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px;
+  border: 1px solid #e0bd8559;
+  border-radius: 9px;
+  background: #191f20;
+}
+.camino-help-drawer h2 { margin: 0 0 6px; font-size: 15px; }
+.camino-help-drawer p { margin-bottom: 6px; }
+.camino-help-drawer pre { margin: 6px 0; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.camino-dock .camino-disclaimer { margin-top: 6px; font-size: 11px; line-height: 1.3; color: #e0dbcb; }
+.camino-dock .camino-resource-status { margin-top: 5px; font-size: 12px; color: #ffcc80; }
+
+@media (max-width: 640px), (max-height: 540px) {
+  .camino-panel[open] { max-height: 48dvh; overflow-y: auto; overscroll-behavior: contain; }
+  .camino-panel summary { min-height: 34px; line-height: 34px; }
+  .camino-controls :is(input, button) { min-height: 44px; }
+}

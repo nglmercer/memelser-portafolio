@@ -33,8 +33,9 @@ describe('github-data.json', () => {
   });
 
   it('links repos and demos to https', () => {
-    for (const r of d.repos as { url: string; demo: string | null }[]) {
-      expect(r.url.startsWith('https://github.com/nglmercer/')).toBe(true);
+    for (const r of d.repos as { url: string; fullName: string; demo: string | null }[]) {
+      expect(r.url).toBe(`https://github.com/${r.fullName}`);
+      expect(r.fullName).toMatch(/^[\w.-]+\/[\w.-]+$/);
       if (r.demo) expect(r.demo.startsWith('https://')).toBe(true);
     }
   });

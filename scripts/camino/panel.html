@@ -1,0 +1,19 @@
+<details class="camino-panel" open>
+  <summary>Camino del Año <span id="camino-summary-day"></span></summary>
+  <div class="camino-content">
+    <div class="camino-metrics">
+      <strong id="camino-day">Día 1</strong>
+      <span id="camino-count"></span>
+      <span id="camino-streak"></span>
+    </div>
+    <input id="camino-slider" type="range" min="1" max="365" value="1" aria-label="Día de la ruta" disabled>
+    <div class="camino-controls">
+      <button id="camino-prev" type="button" aria-label="Día anterior" disabled>←</button>
+      <input id="camino-date" type="date" aria-label="Fecha" disabled>
+      <button id="camino-next" type="button" aria-label="Día siguiente" disabled>→</button>
+      <button id="camino-go" type="button" disabled>Viajar</button>
+    </div>
+    <ul id="camino-prs" aria-label="PR integrados" hidden></ul>
+    <p id="camino-status" class="camino-status" role="status">Preparando el mundo…</p>
+  </div>
+</details>

@@ -24,6 +24,7 @@
       <h2><span>{{ $t('greeting') }}</span><span>memelser.</span></h2>
       <p class="about-intro"><span>{{ $t('aboutIntro') }}</span></p>
       <p><span>{{ $t('aboutBody') }}</span></p>
+      <a v-if="horizonPreviewUrl" class="camino-link" :href="horizonPreviewUrl">Camino del Año ↗</a>
     </div>
     <div class="practice-list">
       <div>
@@ -83,6 +84,7 @@
 import { onMounted, ref } from 'vue';
 import { usePortraitTilt } from '../composables/usePortraitTilt';
 
+const horizonPreviewUrl = import.meta.env.VITE_HORIZON_PREVIEW_URL || import.meta.env.VITE_CAMINO_PUBLIC_URL;
 const stageRef = ref<HTMLElement | null>(null);
 const portraitRef = ref<HTMLImageElement | null>(null);
 

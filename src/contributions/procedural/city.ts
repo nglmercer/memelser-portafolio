@@ -275,7 +275,7 @@ export function buildCityLayout(model: ActivityModel, seed: string | number = CI
       const variant = variantFor(site, litWindows);
       const { width, depth } = dimensions(variant, site);
       const landmark = landmarkSet.has(dayIndex);
-      const columns = Math.max(2, Math.min(4, Math.round(width * 4.2)));
+      const columns = Math.max(2, Math.ceil(litWindows / CITY_MAX_FLOORS), Math.min(4, Math.round(width * 4.2)));
       const floors = Math.max(1, Math.min(CITY_MAX_FLOORS, Math.ceil(Math.max(1, litWindows) / columns)));
       const height = CITY_BASE_HEIGHT + floors * CITY_FLOOR_HEIGHT;
 
