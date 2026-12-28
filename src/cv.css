@@ -1,4 +1,4 @@
-/* Printable CV: paper sheet on screen, clean A4 in print. */
+/* Printable CV: paper sheet on screen, clean A4 in print (target 1–2 pages). */
 .cv-page {
   max-width: 860px;
   margin: 0 auto;
@@ -41,55 +41,55 @@
   background: #ffffff;
   color: #1a2333;
   border-radius: 8px;
-  padding: clamp(28px, 5vw, 56px);
-  font-size: 0.9375rem;
-  line-height: 1.65;
+  padding: clamp(28px, 5vw, 48px);
+  font-size: 0.9rem;
+  line-height: 1.55;
 }
 .cv-sheet h1 {
-  font-size: 2.2rem;
+  font-size: 2rem;
   letter-spacing: -0.03em;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: #101828;
 }
 .cv-sheet h2 {
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: #526176;
   border-bottom: 1px solid #dbe2ec;
-  padding-bottom: 6px;
-  margin: 0 0 12px;
+  padding-bottom: 5px;
+  margin: 0 0 10px;
 }
 .cv-header {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 32px;
-  margin-bottom: 28px;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+  margin-bottom: 20px;
 }
 .cv-tagline {
-  font-size: 1.05rem;
-  margin: 0 0 8px;
+  font-size: 1rem;
+  margin: 0 0 6px;
 }
 .cv-meta {
-  font-size: 0.875rem;
+  font-size: 0.8125rem;
   color: #526176;
   margin: 0;
 }
 .cv-contact h2 {
-  margin-top: 4px;
+  margin-top: 0;
 }
 .cv-contact p {
-  margin: 0 0 4px;
-  font-size: 0.875rem;
+  margin: 0 0 3px;
+  font-size: 0.8125rem;
   overflow-wrap: anywhere;
 }
 .cv-section {
-  margin-bottom: 24px;
+  margin-bottom: 18px;
   break-inside: avoid;
 }
 .cv-section p {
   margin: 0;
-  max-width: 70ch;
+  max-width: 72ch;
 }
 .cv-skills,
 .cv-projects {
@@ -99,29 +99,30 @@
 }
 .cv-skills li {
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 16px;
-  padding: 4px 0;
+  grid-template-columns: 180px 1fr;
+  gap: 12px;
+  padding: 3px 0;
 }
 .cv-skills span {
   color: #3d4b63;
 }
 .cv-projects li {
-  padding: 5px 0;
+  padding: 4px 0;
 }
 .cv-tags {
   display: block;
-  font-size: 0.8125rem;
+  font-size: 0.75rem;
   color: #526176;
+  margin-top: 1px;
 }
 .cv-languages {
-  margin-top: 10px;
-  font-size: 0.875rem;
+  margin-top: 8px;
+  font-size: 0.8125rem;
 }
 
 @page {
   size: A4;
-  margin: 14mm;
+  margin: 12mm;
 }
 @media print {
   .no-print {
@@ -134,13 +135,44 @@
   .cv-sheet {
     border-radius: 0;
     padding: 0;
-    font-size: 11pt;
+    font-size: 10pt;
+    line-height: 1.45;
   }
   .cv-sheet h1 {
-    font-size: 22pt;
+    font-size: 18pt;
+  }
+  .cv-sheet h2 {
+    font-size: 9pt;
+    margin-bottom: 6px;
+  }
+  .cv-header {
+    gap: 16px;
+    margin-bottom: 12px;
+  }
+  .cv-section {
+    margin-bottom: 12px;
+  }
+  .cv-skills li {
+    grid-template-columns: 140px 1fr;
+    gap: 8px;
+    padding: 1px 0;
+  }
+  .cv-projects li {
+    padding: 2px 0;
+  }
+  .cv-tags {
+    font-size: 8.5pt;
   }
   .cv-sheet a {
     color: inherit;
     text-decoration: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .cv-header,
+  .cv-skills li {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }

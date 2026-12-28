@@ -16,14 +16,14 @@
         <div>
           <h1>Hernan Laime Condori</h1>
           <p class="cv-tagline">memelser · {{ $t('aboutIntro') }}</p>
-          <p class="cv-meta">{{ $t('location') }} · @nglmercer</p>
+          <p class="cv-meta">{{ $t('location') }} · @nglmercer · memeserver.uk</p>
         </div>
         <div class="cv-contact">
           <h2>{{ $t('cvContact') }}</h2>
           <p><a href="mailto:nglmercer@gmail.com">nglmercer@gmail.com</a></p>
           <p><a href="tel:+51918722242">+51 918 722 242</a></p>
           <p>github.com/nglmercer</p>
-          <p>{{ $t('contactText') }}</p>
+          <p>memeserver.uk</p>
         </div>
       </header>
       <section class="cv-section">
@@ -33,10 +33,13 @@
       <section class="cv-section">
         <h2>{{ $t('cvSkills') }}</h2>
         <ul class="cv-skills">
-          <li><strong>{{ $t('webPractice') }}</strong><span>TypeScript · Vue · APIs · WebSockets</span></li>
-          <li><strong>{{ $t('desktopPractice') }}</strong><span>Rust · NAPI-RS · Node.js · Webviews</span></li>
+          <li><strong>{{ $t('cvSkillCore') }}</strong><span>Rust · TypeScript · Vue 3</span></li>
+          <li>
+            <strong>{{ $t('desktopPractice') }}</strong>
+            <span>Native Desktop / Winit / Wry · NAPI-RS · Node.js / Bun · SQLite</span>
+          </li>
+          <li><strong>{{ $t('cvSkillSystems') }}</strong><span>WebSockets · WASM · CI / Tooling</span></li>
           <li><strong>{{ $t('livePractice') }}</strong><span>{{ $t('liveSkills') }}</span></li>
-          <li><strong>Tooling</strong><span>Vitest · Vite · Three.js · Cloudflare Workers/KV</span></li>
         </ul>
         <p v-if="topLanguages.length" class="cv-languages">
           <strong>{{ $t('githubLanguages') }}:</strong> {{ topLanguages.join(' · ') }}
@@ -69,14 +72,14 @@
 <script setup lang="ts">
 import { computed, onMounted } from 'vue';
 import { useI18n } from 'vue-i18n';
-import { repoUrl, showcaseContributions, showcaseProjects } from '../data/portfolio';
+import { cvContributions, repoUrl, showcaseProjects } from '../data/portfolio';
 import { useGithub } from '../composables/useGithub';
 import '../cv.css';
 
 const { t } = useI18n();
 const github = useGithub();
 const projects = showcaseProjects.filter((project) => project.featured);
-const contributions = showcaseContributions;
+const contributions = cvContributions;
 
 const topLanguages = computed(() => (github.data.value ? Object.keys(github.data.value.languages).slice(0, 6) : []));
 
@@ -85,7 +88,7 @@ function tagLabel(tag: string): string {
   return tag;
 }
 
-function latest(item: (typeof showcaseContributions)[number]): string {
+function latest(item: (typeof cvContributions)[number]): string {
   return (
     item.items
       .map((entry) => entry.date)
