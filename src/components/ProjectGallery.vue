@@ -10,7 +10,7 @@
       </a>
     </div>
     <div class="work-grid">
-      <article v-for="project in projects" :key="project.repo" class="work-item">
+      <article v-for="project in featured" :key="project.repo" class="work-item">
         <button
           type="button"
           class="art-button"
@@ -33,6 +33,33 @@
         </div>
       </article>
     </div>
+    <template v-if="!compact && secondary.length">
+      <h3 class="more-heading">{{ $t('moreProjects') }}</h3>
+      <div class="work-grid more-grid">
+        <article v-for="project in secondary" :key="project.repo" class="work-item">
+          <button
+            type="button"
+            class="art-button"
+            :aria-label="$t('projectDetails') + ' · ' + project.repo"
+            aria-haspopup="dialog"
+            @click="show(project)"
+          >
+            <WorkPreview :project="project" aria-hidden="true" />
+            <span class="enlarge">
+              <svg class="icon" viewBox="0 0 24 24"><path d="M14 4h6v6M4 14v6h6M20 4l-6 6M4 20l6-6" /></svg>
+            </span>
+          </button>
+          <h3><button type="button" @click="show(project)">{{ project.name ?? project.repo }}</button></h3>
+          <p>{{ $t(project.description) }}</p>
+          <div class="work-links">
+            <a v-if="site(project)" :href="site(project)" target="_blank" rel="noopener noreferrer">
+              {{ project.demo ? $t('liveDemo') : siteLabel(site(project)!) }} ↗
+            </a>
+            <a :href="repoUrl(project.repo)" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          </div>
+        </article>
+      </div>
+    </template>
     <dialog
       ref="modal"
       class="viewer"
@@ -69,7 +96,9 @@ import { fullName, repoUrl, showcaseProjects, siteLabel, type ShowcaseProject } 
 import WorkPreview from './WorkPreview.vue';
 const props = defineProps<{ store: GithubStore; compact?: boolean }>();
 const emit = defineEmits<{ (e: 'all'): void }>();
-const projects = computed(() => (props.compact ? showcaseProjects.slice(0, 3) : showcaseProjects));
+const featuredAll = computed(() => showcaseProjects.filter((project) => project.featured));
+const secondary = computed(() => showcaseProjects.filter((project) => !project.featured));
+const featured = computed(() => (props.compact ? featuredAll.value.slice(0, 3) : featuredAll.value));
 const modal = ref<HTMLDialogElement | null>(null);
 const selected = ref<ShowcaseProject | null>(null);
 function stars(project: ShowcaseProject) {

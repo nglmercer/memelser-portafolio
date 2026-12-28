@@ -6,20 +6,20 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: 'Lenguajes y runtimes',
     toolchainCategory: 'Herramientas de desarrollo',
     projectVm:
-      'Una máquina virtual de JavaScript escrita desde cero en Rust, con modelo de capacidades explícito. Se integra en Node.js, Rust y WebAssembly.',
+      'Máquina virtual de JavaScript aislada, escrita en Rust: ejecuta JS no confiable con permisos explícitos desde Node, Rust o WebAssembly.',
     projectSonic:
       'Servidor de texto a voz en Rust con el modelo Supertonic 3 (ONNX), aceleración por GPU con respaldo en CPU y API compatible con OpenAI.',
     projectFerrite:
       'Un toolchain web al estilo Vite escrito en Rust: servidor de desarrollo, compilación de TS/JS, resolución de npm y SSR, pensado para funcionar sin Node.js.',
     projectWebDeck:
-      'Un stream deck gratuito que convierte el navegador del teléfono en panel de control del PC, con emparejamiento por QR y permisos por dispositivo.',
+      'Alternativa gratuita al Stream Deck: controla el PC desde el navegador del teléfono por la red local, con emparejamiento por QR.',
     projectPlayer:
       'Reproductor de video web personalizable, con diseño tipo YouTube, streaming HLS, gestos táctiles y sistema de plugins.',
     projectWebview: 'Ventanas nativas y webviews para Node.js, Bun y Deno, con bindings en Rust sobre Tao y Wry.',
     projectTrigger:
       'Motor de reglas basado en eventos para crear lógica condicional con estado en cualquier aplicación TypeScript o Bun.',
     projectKick: 'Librería ligera y sin dependencias para conectarse a los WebSockets de Kick.com.',
-    heroRole: "Desarrollador Rust · TypeScript — streaming, bindings nativos y escritorio. Disponible remoto desde Perú (UTC−5).",
+    heroRole: 'Desarrollador Rust · TypeScript — escritorio nativo, streaming y bindings. Disponible remoto desde Perú (UTC−5).',
     emailMe: "Escríbeme",
     projectSigner: "Transporte TikTok LIVE autohospedado en Rust, con SDKs de TypeScript, Java y Android.",
     projectTray: "Icono de bandeja multiplataforma para Node.js, con bindings nativos en Rust.",
@@ -43,20 +43,20 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: 'Languages and runtimes',
     toolchainCategory: 'Developer tooling',
     projectVm:
-      'A JavaScript virtual machine built from scratch in Rust, with an explicit capability model. Embeds in Node.js, Rust and WebAssembly.',
+      'A sandboxed JavaScript VM written in Rust — run untrusted JS with explicit capabilities from Node, Rust or WebAssembly.',
     projectSonic:
       'A Rust text-to-speech server built on the Supertonic 3 ONNX model, with GPU acceleration, CPU fallback and an OpenAI-compatible API.',
     projectFerrite:
       'A Vite-style web toolchain written in Rust: dev server, TS/JS compilation, npm resolution and SSR, designed to run without Node.js.',
     projectWebDeck:
-      'A free stream deck alternative that turns your phone’s browser into a control panel for your PC, with QR pairing and per-device permissions.',
+      'A free Stream Deck alternative: control your PC from a phone browser over the local network, with QR pairing.',
     projectPlayer:
       'A customizable web video player with a YouTube-inspired design, HLS streaming, touch gestures and a plugin system.',
     projectWebview: 'Native windows and webviews for Node.js, Bun and Deno, built as Rust bindings over Tao and Wry.',
     projectTrigger:
       'An event-driven rule engine for building conditional, stateful logic in any TypeScript or Bun application.',
     projectKick: 'A lightweight, dependency-free library for connecting to Kick.com WebSockets.',
-    heroRole: "Rust · TypeScript developer — streaming, native bindings and desktop apps. Available remotely from Peru (UTC−5).",
+    heroRole: 'Rust · TypeScript developer — native desktop, streaming and bindings. Available remotely from Peru (UTC−5).',
     emailMe: "Email me",
     projectSigner: "Self-hosted TikTok LIVE transport in Rust, with TypeScript, Java and Android SDKs.",
     projectTray: "Cross-platform system tray icon for Node.js, with native Rust bindings.",
@@ -80,20 +80,20 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: 'Linguagens e runtimes',
     toolchainCategory: 'Ferramentas de desenvolvimento',
     projectVm:
-      'Uma máquina virtual de JavaScript escrita do zero em Rust, com modelo de capacidades explícito. Integra-se a Node.js, Rust e WebAssembly.',
+      'VM de JavaScript isolada em Rust: executa JS não confiável com permissões explícitas a partir de Node, Rust ou WebAssembly.',
     projectSonic:
       'Servidor de texto para fala em Rust com o modelo Supertonic 3 (ONNX), aceleração por GPU com fallback em CPU e API compatível com OpenAI.',
     projectFerrite:
       'Um toolchain web no estilo Vite escrito em Rust: servidor de desenvolvimento, compilação de TS/JS, resolução de npm e SSR, projetado para funcionar sem Node.js.',
     projectWebDeck:
-      'Uma alternativa gratuita ao stream deck que transforma o navegador do celular em painel de controle do PC, com pareamento por QR e permissões por dispositivo.',
+      'Alternativa gratuita ao Stream Deck: controle o PC pelo navegador do celular na rede local, com pareamento por QR.',
     projectPlayer:
       'Player de vídeo web personalizável, com design inspirado no YouTube, streaming HLS, gestos de toque e sistema de plugins.',
     projectWebview: 'Janelas nativas e webviews para Node.js, Bun e Deno, com bindings em Rust sobre Tao e Wry.',
     projectTrigger:
       'Motor de regras orientado a eventos para criar lógica condicional com estado em qualquer aplicação TypeScript ou Bun.',
     projectKick: 'Biblioteca leve e sem dependências para conectar aos WebSockets do Kick.com.',
-    heroRole: "Desenvolvedor Rust · TypeScript — streaming, bindings nativos e desktop. Disponível remotamente do Peru (UTC−5).",
+    heroRole: 'Desenvolvedor Rust · TypeScript — desktop nativo, streaming e bindings. Disponível remotamente do Peru (UTC−5).',
     emailMe: "Escreva-me",
     projectSigner: "Transporte TikTok LIVE auto-hospedado em Rust, com SDKs em TypeScript, Java e Android.",
     projectTray: "Ícone de bandeja multiplataforma para Node.js, com bindings nativos em Rust.",
@@ -117,20 +117,20 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: 'Langages et runtimes',
     toolchainCategory: 'Outils de développement',
     projectVm:
-      'Une machine virtuelle JavaScript écrite de zéro en Rust, avec un modèle de capacités explicite. Intégrable dans Node.js, Rust et WebAssembly.',
+      'Une VM JavaScript isolée écrite en Rust — exécute du JS non fiable avec des capacités explicites depuis Node, Rust ou WebAssembly.',
     projectSonic:
       'Serveur de synthèse vocale en Rust basé sur le modèle Supertonic 3 (ONNX), avec accélération GPU, repli CPU et API compatible OpenAI.',
     projectFerrite:
       'Une chaîne d’outils web façon Vite écrite en Rust : serveur de développement, compilation TS/JS, résolution npm et SSR, conçue pour fonctionner sans Node.js.',
     projectWebDeck:
-      'Une alternative gratuite au stream deck qui transforme le navigateur du téléphone en panneau de contrôle du PC, avec appairage par QR et permissions par appareil.',
+      'Une alternative gratuite au Stream Deck : pilotez le PC depuis le navigateur du téléphone sur le réseau local, avec appairage QR.',
     projectPlayer:
       'Un lecteur vidéo web personnalisable au design inspiré de YouTube, avec streaming HLS, gestes tactiles et système de plugins.',
     projectWebview: 'Fenêtres natives et webviews pour Node.js, Bun et Deno, via des bindings Rust sur Tao et Wry.',
     projectTrigger:
       'Un moteur de règles événementiel pour créer une logique conditionnelle avec état dans toute application TypeScript ou Bun.',
     projectKick: 'Une bibliothèque légère et sans dépendances pour se connecter aux WebSockets de Kick.com.',
-    heroRole: "Développeur Rust · TypeScript — streaming, bindings natifs et bureau. Disponible en remote depuis le Pérou (UTC−5).",
+    heroRole: 'Développeur Rust · TypeScript — bureau natif, streaming et bindings. Disponible en remote depuis le Pérou (UTC−5).',
     emailMe: "Écrivez-moi",
     projectSigner: "Transport TikTok LIVE auto-hébergé en Rust, avec SDK TypeScript, Java et Android.",
     projectTray: "Icône de zone de notification multiplataforma pour Node.js, avec bindings Rust natifs.",
@@ -154,19 +154,19 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: 'Sprachen und Laufzeiten',
     toolchainCategory: 'Entwicklerwerkzeuge',
     projectVm:
-      'Eine von Grund auf in Rust geschriebene JavaScript-VM mit explizitem Berechtigungsmodell. Einbettbar in Node.js, Rust und WebAssembly.',
+      'Eine isolierte JavaScript-VM in Rust — führt unvertrauenswürdigen JS-Code mit expliziten Rechten aus Node, Rust oder WebAssembly aus.',
     projectSonic:
       'Ein Text-to-Speech-Server in Rust auf Basis des Supertonic-3-ONNX-Modells, mit GPU-Beschleunigung, CPU-Fallback und OpenAI-kompatibler API.',
     projectFerrite:
       'Eine Vite-ähnliche Web-Toolchain in Rust: Dev-Server, TS/JS-Kompilierung, npm-Auflösung und SSR – gedacht für den Betrieb ohne Node.js.',
     projectWebDeck:
-      'Eine kostenlose Stream-Deck-Alternative: Der Browser des Handys wird zum Bedienfeld für den PC – mit QR-Kopplung und Berechtigungen pro Gerät.',
+      'Kostenlose Stream-Deck-Alternative: steuern Sie den PC vom Handy-Browser im lokalen Netz — mit QR-Kopplung.',
     projectPlayer: 'Ein anpassbarer Web-Videoplayer im YouTube-Stil mit HLS-Streaming, Touch-Gesten und Plugin-System.',
     projectWebview: 'Native Fenster und Webviews für Node.js, Bun und Deno – Rust-Bindings auf Basis von Tao und Wry.',
     projectTrigger:
       'Eine ereignisgesteuerte Regel-Engine für bedingte, zustandsbehaftete Logik in jeder TypeScript- oder Bun-Anwendung.',
     projectKick: 'Eine schlanke, abhängigkeitsfreie Bibliothek für die Verbindung zu den WebSockets von Kick.com.',
-    heroRole: "Rust- und TypeScript-Entwickler — Streaming, native Bindings und Desktop-Apps. Remote verfügbar aus Peru (UTC−5).",
+    heroRole: 'Rust- und TypeScript-Entwickler — natives Desktop, Streaming und Bindings. Remote verfügbar aus Peru (UTC−5).',
     emailMe: "Schreiben Sie mir",
     projectSigner: "Self-hosted TikTok-LIVE-Transport in Rust, mit SDKs in TypeScript, Java und Android.",
     projectTray: "Plattformübergreifendes Tray-Icon für Node.js mit nativen Rust-Bindings.",
@@ -189,17 +189,17 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     moreProjects: '更多项目',
     runtimeCategory: '语言与运行时',
     toolchainCategory: '开发工具',
-    projectVm: '用 Rust 从零实现的 JavaScript 虚拟机，带有显式的能力授权模型，可嵌入 Node.js、Rust 和 WebAssembly。',
+    projectVm: '用 Rust 编写的沙箱 JavaScript 虚拟机——可在 Node、Rust 或 WebAssembly 中以显式权限运行不可信 JS。',
     projectSonic:
       '基于 Supertonic 3（ONNX）模型的 Rust 语音合成服务器，支持 GPU 加速、CPU 回退，并提供兼容 OpenAI 的 API。',
     projectFerrite:
       '用 Rust 编写的类 Vite Web 工具链：开发服务器、TS/JS 编译、npm 解析和 SSR，目标是无需 Node.js 即可运行。',
-    projectWebDeck: '免费的 Stream Deck 替代品：把手机浏览器变成电脑的控制面板，支持二维码配对和按设备授权。',
+    projectWebDeck: '免费的 Stream Deck 替代方案：通过局域网用手机浏览器控制电脑，支持二维码配对。',
     projectPlayer: '可高度定制的网页视频播放器，设计参考 YouTube，支持 HLS 流媒体、触摸手势和插件系统。',
     projectWebview: '为 Node.js、Bun 和 Deno 提供原生窗口与 webview，基于 Tao 和 Wry 的 Rust 绑定。',
     projectTrigger: '事件驱动的规则引擎，可在任何 TypeScript 或 Bun 应用中构建带状态的条件逻辑。',
     projectKick: '轻量且无依赖的库，用于连接 Kick.com 的 WebSocket。',
-    heroRole: "Rust · TypeScript 开发者——直播、原生绑定与桌面应用。常驻秘鲁（UTC−5），支持远程。",
+    heroRole: 'Rust · TypeScript 开发者——原生桌面、直播与绑定。常驻秘鲁（UTC−5），支持远程。',
     emailMe: "联系我",
     projectSigner: "用 Rust 实现的自托管 TikTok LIVE 传输，附 TypeScript、Java 和 Android SDK。",
     projectTray: "跨平台系统托盘图标库，面向 Node.js，基于 Rust 原生绑定。",
@@ -223,13 +223,13 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: '言語とランタイム',
     toolchainCategory: '開発ツール',
     projectVm:
-      'Rust でゼロから作った JavaScript 仮想マシン。明示的なケイパビリティモデルを備え、Node.js・Rust・WebAssembly に組み込めます。',
+      'Rust 製のサンドボックス JavaScript VM。明示的な権限で、信頼できない JS を Node・Rust・WebAssembly から実行できます。',
     projectSonic:
       'Supertonic 3（ONNX）モデルを使う Rust 製の音声合成サーバー。GPU 高速化、CPU へのフォールバック、OpenAI 互換 API に対応します。',
     projectFerrite:
       'Rust 製の Vite 風 Web ツールチェーン。開発サーバー、TS/JS コンパイル、npm 解決、SSR を備え、Node.js なしでの動作を目指しています。',
     projectWebDeck:
-      '無料のストリームデック代替。スマートフォンのブラウザを PC の操作パネルにし、QR ペアリングとデバイスごとの権限に対応します。',
+      '無料の Stream Deck 代替。LAN 上のスマホブラウザから PC を操作し、QR ペアリングに対応します。',
     projectPlayer:
       'YouTube 風のデザインで自由にカスタマイズできる Web 動画プレーヤー。HLS 配信、タッチジェスチャー、プラグインに対応します。',
     projectWebview:
@@ -237,7 +237,7 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     projectTrigger:
       'イベント駆動のルールエンジン。TypeScript や Bun のアプリで、状態を持つ条件ロジックを組み立てられます。',
     projectKick: 'Kick.com の WebSocket に接続するための、軽量で依存関係のないライブラリです。',
-    heroRole: "Rust / TypeScript 開発者 — 配信、ネイティブバインディング、デスクトップアプリ。ペルー（UTC−5）からリモート対応可。",
+    heroRole: 'Rust / TypeScript 開発者 — ネイティブデスクトップ、配信、バインディング。ペルー（UTC−5）からリモート対応可。',
     emailMe: "メールする",
     projectSigner: "Rust 製のセルフホスト型 TikTok LIVE トランスポート。TypeScript / Java / Android SDK 付き。",
     projectTray: "Node.js 向けクロスプラットフォームのトレイ アイコン。Rust ネイティブ バインディング。",
@@ -261,19 +261,19 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: '언어와 런타임',
     toolchainCategory: '개발 도구',
     projectVm:
-      'Rust로 처음부터 만든 JavaScript 가상 머신입니다. 명시적 권한 모델을 갖추고 Node.js, Rust, WebAssembly에 임베드할 수 있습니다.',
+      'Rust로 만든 샌드박스 JavaScript VM — Node, Rust, WebAssembly에서 명시적 권한으로 신뢰할 수 없는 JS를 실행합니다.',
     projectSonic:
       'Supertonic 3(ONNX) 모델 기반의 Rust 음성 합성 서버입니다. GPU 가속, CPU 대체 실행, OpenAI 호환 API를 지원합니다.',
     projectFerrite:
       'Rust로 작성한 Vite 스타일 웹 툴체인입니다. 개발 서버, TS/JS 컴파일, npm 해석, SSR을 갖추고 Node.js 없이 동작하도록 설계했습니다.',
     projectWebDeck:
-      '휴대폰 브라우저를 PC 제어판으로 바꿔 주는 무료 스트림 덱 대안입니다. QR 페어링과 기기별 권한을 지원합니다.',
+      '무료 Stream Deck 대안: 로컬 네트워크의 폰 브라우저로 PC를 제어하고 QR 페어링을 지원합니다.',
     projectPlayer:
       'YouTube에서 영감을 받은 디자인의 맞춤형 웹 비디오 플레이어입니다. HLS 스트리밍, 터치 제스처, 플러그인 시스템을 지원합니다.',
     projectWebview: 'Node.js, Bun, Deno용 네이티브 창과 웹뷰입니다. Tao와 Wry 위에 만든 Rust 바인딩입니다.',
     projectTrigger: '이벤트 기반 규칙 엔진으로, TypeScript나 Bun 앱에서 상태를 가진 조건부 로직을 만들 수 있습니다.',
     projectKick: 'Kick.com WebSocket에 연결하는 가볍고 의존성 없는 라이브러리입니다.',
-    heroRole: "Rust · TypeScript 개발자 — 스트리밍, 네이티브 바인딩, 데스크톱 앱. 페루(UTC−5)에서 원격 근무 가능.",
+    heroRole: 'Rust · TypeScript 개발자 — 네이티브 데스크톱, 스트리밍, 바인딩. 페루(UTC−5)에서 원격 근무 가능.',
     emailMe: "이메일 보내기",
     projectSigner: "Rust로 만든 셀프호스팅 TikTok LIVE 전송. TypeScript, Java, Android SDK 포함.",
     projectTray: "Node.js용 크로스 플랫폼 시스템 트레이 아이콘. Rust 네이티브 바인딩.",
@@ -297,18 +297,18 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: 'اللغات وبيئات التشغيل',
     toolchainCategory: 'أدوات التطوير',
     projectVm:
-      'آلة افتراضية لجافاسكربت كُتبت من الصفر بلغة Rust مع نموذج صلاحيات صريح، ويمكن تضمينها في Node.js وRust وWebAssembly.',
+      'آلة افتراضية لجافاسكربت معزولة مكتوبة بـ Rust — تشغيل JS غير موثوق بصلاحيات صريحة من Node أو Rust أو WebAssembly.',
     projectSonic:
       'خادم تحويل نص إلى كلام بلغة Rust يعتمد على نموذج Supertonic 3 (ONNX)، مع تسريع بوحدة الرسوميات وبديل على المعالج وواجهة متوافقة مع OpenAI.',
     projectFerrite:
       'سلسلة أدوات ويب على غرار Vite مكتوبة بلغة Rust: خادم تطوير وترجمة TS/JS وتحليل npm وSSR، مصمّمة للعمل دون Node.js.',
     projectWebDeck:
-      'بديل مجاني لـ Stream Deck يحوّل متصفح الهاتف إلى لوحة تحكم للحاسوب، مع الاقتران برمز QR وصلاحيات لكل جهاز.',
+      'بديل مجاني لـ Stream Deck: تحكّم بالحاسوب من متصفح الهاتف عبر الشبكة المحلية مع اقتران QR.',
     projectPlayer: 'مشغّل فيديو ويب قابل للتخصيص بتصميم مستوحى من YouTube، يدعم بث HLS وإيماءات اللمس ونظام إضافات.',
     projectWebview: 'نوافذ أصلية وwebview لـ Node.js وBun وDeno، عبر روابط Rust فوق Tao وWry.',
     projectTrigger: 'محرك قواعد قائم على الأحداث لبناء منطق شرطي ذي حالة في أي تطبيق TypeScript أو Bun.',
     projectKick: 'مكتبة خفيفة بلا اعتماديات للاتصال بـ WebSockets الخاصة بـ Kick.com.',
-    heroRole: "مطوّر Rust وTypeScript — البث والربط الأصلي وتطبيقات سطح المكتب. متاح عن بُعد من بيرو (UTC−5).",
+    heroRole: 'مطوّر Rust وTypeScript — سطح مكتب أصلي وبث وربط. متاح عن بُعد من بيرو (UTC−5).',
     emailMe: "راسلني",
     projectSigner: "نقل TikTok LIVE ذاتي الاستضافة بـ Rust، مع SDK لـ TypeScript وJava وAndroid.",
     projectTray: "أيقونة صينية نظام متعددة المنصات لـ Node.js بربط أصلي بـ Rust.",
@@ -332,19 +332,19 @@ export const portfolioTranslations: Record<string, Record<string, string>> = {
     runtimeCategory: 'भाषाएँ और रनटाइम',
     toolchainCategory: 'डेवलपर टूल',
     projectVm:
-      'Rust में शुरू से बनी JavaScript वर्चुअल मशीन, जिसमें स्पष्ट क्षमता-मॉडल है। इसे Node.js, Rust और WebAssembly में एम्बेड किया जा सकता है।',
+      'Rust में लिखी सैंडबॉक्स्ड JavaScript VM — Node, Rust या WebAssembly से स्पष्ट क्षमताओं के साथ अविश्वसनीय JS चलाएँ।',
     projectSonic:
       'Supertonic 3 (ONNX) मॉडल पर आधारित Rust टेक्स्ट-टू-स्पीच सर्वर, GPU त्वरण, CPU फ़ॉलबैक और OpenAI-संगत API के साथ।',
     projectFerrite:
       'Rust में लिखा Vite-शैली का वेब टूलचेन: डेव सर्वर, TS/JS कंपाइलेशन, npm रिज़ॉल्यूशन और SSR, जिसे Node.js के बिना चलने के लिए बनाया गया है।',
     projectWebDeck:
-      'मुफ़्त स्ट्रीम डेक विकल्प, जो फ़ोन के ब्राउज़र को PC का कंट्रोल पैनल बना देता है। QR पेयरिंग और हर डिवाइस के लिए अलग अनुमतियाँ।',
+      'मुफ़्त Stream Deck विकल्प: लोकल नेटवर्क पर फ़ोन ब्राउज़र से PC नियंत्रित करें, QR पेयरिंग के साथ।',
     projectPlayer:
       'YouTube से प्रेरित डिज़ाइन वाला कस्टमाइज़ करने योग्य वेब वीडियो प्लेयर, HLS स्ट्रीमिंग, टच जेस्चर और प्लगइन सिस्टम के साथ।',
     projectWebview: 'Node.js, Bun और Deno के लिए नेटिव विंडो और वेबव्यू, Tao और Wry पर बने Rust बाइंडिंग के रूप में।',
     projectTrigger: 'इवेंट-आधारित रूल इंजन, जिससे किसी भी TypeScript या Bun ऐप में स्टेट वाला कंडीशनल लॉजिक बनाया जा सकता है।',
     projectKick: 'Kick.com के WebSocket से जुड़ने के लिए हल्की, बिना निर्भरता वाली लाइब्रेरी।',
-    heroRole: "Rust · TypeScript डेवलपर — स्ट्रीमिंग, नेटिव बाइंडिंग और डेस्कटॉप ऐप्स। पेरू (UTC−5) से रिमोट उपलब्ध।",
+    heroRole: 'Rust · TypeScript डेवलपर — नेटिव डेस्कटॉप, स्ट्रीमिंग और बाइंडिंग। पेरू (UTC−5) से रिमोट उपलब्ध।',
     emailMe: "मुझे लिखें",
     projectSigner: "Rust में सेल्फ-होस्टेड TikTok LIVE ट्रांसपोर्ट, TypeScript, Java और Android SDK के साथ।",
     projectTray: "Node.js के लिए क्रॉस-प्लेटफ़ॉर्म सिस्टम ट्रे आइकन, Rust नेटिव बाइंडिंग के साथ।",
